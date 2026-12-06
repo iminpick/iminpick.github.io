@@ -1,9 +1,12 @@
 <!doctype html>
 <html lang="ko"><head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-2TJaC7qjFI2j9ZUjlmSs7LLdRWVE0OAW6jYgG5ZPs68='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-kOss+Utr23PJqlBqFWQRglcEVHpMMjWcxZcUD4My2r8='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex,nofollow">
 <meta property="og:image" content="https://iminpick.github.io/assets/coast.webp">
+<link rel="canonical" href="https://iminpick.github.io/">
+<meta property="og:url" content="https://iminpick.github.io/">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>아임인픽 | 취향 테스트와 퀴즈</title>
 <meta name="description" content="막차 전 바닷마을 산책부터 친구들과 하는 협동 게임까지, 내 취향을 골라 보고 친구와 비교해 보세요">
@@ -28,7 +31,14 @@ nav{gap:7px;flex-wrap:wrap;margin-bottom:14px}nav button{font-size:15px;font-wei
 footer{padding:42px 0 50px;gap:18px;flex-wrap:wrap;font-size:13px;color:#525d61}footer a{text-decoration:underline;text-underline-offset:4px}
 @media(max-width:830px){.grid{grid-template-columns:1fr}.photo{min-height:310px}.copy p{font-size:14px}.hero{grid-template-columns:47fr 53fr}}
 @media(max-width:640px){body{padding:0 18px}header{height:69px}.logo{font-size:21px}.mark{width:26px;height:26px}.hero{display:flex;flex-direction:column-reverse;border-radius:20px}.photo{min-height:0;aspect-ratio:2.08}.photo img{object-position:center 57%}.copy{padding:19px 21px 22px;align-self:stretch}.tag{font-size:12px}h1{font-size:29px;line-height:1.16;margin:9px 0}.copy p{font-size:14px}.ticket{margin-top:16px;font-size:14px;padding:12px 17px;gap:16px}.section{margin:30px 0 13px}h2{font-size:21px}nav{gap:5px;margin:0 -18px 3px;flex-wrap:nowrap;overflow:auto;padding:2px 18px 7px;scrollbar-width:none}nav button{padding:10px clamp(6px,2vw,12px);font-size:14px}.card{gap:12px;padding:17px 0}.card strong{font-size:16px}.card small{font-size:13px}.badge{height:45px;width:45px;border-radius:14px;font-size:24px}.arr{font-size:17px}footer{padding:28px 0 34px}}
-</style></head>
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:30px 23px;padding-top:8px}
+.card{display:block;padding:0;border:0;align-self:start;overflow:hidden}.card .scene{margin-bottom:14px;aspect-ratio:1.64;border-radius:13px}
+.card strong{font-size:19px;line-height:1.38;letter-spacing:-.75px}.card small{font-size:15px;line-height:1.55;color:#575f5e;margin-top:5px}
+.card:hover .scene:before{scale:1.045}.card:hover strong{color:#ae3d1c}.section{margin-bottom:15px}
+@media(max-width:830px){.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 18px}}
+@media(max-width:600px){.grid{grid-template-columns:1fr;gap:0;padding-top:0}.card{display:grid;grid-template-columns:31% 1fr;gap:16px;align-items:center;padding:16px 0;border-bottom:1px solid #e4e2db}.card .scene{margin:0;aspect-ratio:1.21;border-radius:10px}.card strong{font-size:17px}.card small{font-size:14px;line-height:1.5}.section{margin-top:27px;margin-bottom:10px}}
+</style><link rel="stylesheet" href="assets/scenes.css?v=a713114628">
+</head>
 <body>
 <header><a class="logo" href="./"><span class="mark" aria-hidden="true"></span>아임인픽</a>
 <button class="random" id="random"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h3c5 0 7 12 12 12h3m-3-3 3 3-3 3M3 18h3c2 0 3-2 4-3.5M14 9c1-2 2-3 4-3h3m-3-3 3 3-3 3"/></svg>랜덤으로 하나</button></header>
@@ -36,28 +46,27 @@ footer{padding:42px 0 50px;gap:18px;flex-wrap:wrap;font-size:13px;color:#525d61}
 <a href="travel/?from=hub" class="hero">
 <div class="copy"><span class="tag">여행 취향 · 네 번의 선택</span>
 <h1>막차까지 두 시간,<br>어디로 갈까요?</h1>
-<p>처음 온 바닷마을에서 내 코스를 골라 보세요</p>
+<p>친구가 등대만 보고 가자고 해요<br>지금 가면 막차를 탈 수 있을까요?</p>
 <span class="ticket">여행 시작하기 <b>→</b></span></div>
 <div class="photo"><img src="assets/coast.webp" fetchpriority="high" alt="바닷가 철길을 달리는 주황색 열차"></div></a>
-<div class="section"><h2>골라서 해 보세요<span id="total" aria-live="polite"></span></h2></div>
+<div class="section"><h2>친구랑 해 보세요<span id="total" aria-live="polite"></span></h2></div>
 <nav id="filters" aria-label="주제"></nav><div class="grid" id="list"></div>
 <noscript>테스트를 하려면 브라우저에서 자바스크립트를 켜 주세요</noscript>
 </main><footer><span>아임인픽 · 재미로 보는 취향과 퀴즈</span><a href="privacy/">개인정보 처리방침 · 문의</a></footer>
-<script src="assets/core.js"></script>
+<script src="assets/core.js?v=5de8d37f04"></script>
 <script>
 const topics={all:"전체",hobby:"취미",love:"연애",self:"일상",work:"학교·직장",quiz:"퀴즈"};
-const marks={travel:"🚃",gaming:"🎮",sports:"👟",photo:"📷",cooking:"🍳",groupchat:"💬",love:"💌",spell:"✏️",work:"💼",receipt:"🧾",unpicked:"🃏",quit:"🗓️",money:"👛",family:"🏠",campus:"🎓",food:"🍜",battery:"🔋",proverb:"📚",kakao:"🔍",some7:"💞"};
-const tones={hobby:"#e3eff9",love:"#fce2e3",work:"#e6e7fa",quiz:"#ffedc6",self:"#deefdf"};
 const $=x=>document.getElementById(x);
 let shown=[];
 function draw(cat){
  shown=PICK.CATALOG.filter(c=>cat==="all"||c.cat===cat);
- if(cat==="all")shown.push(shown.shift());
+
  $("total").textContent=shown.length+"개";
  for(const b of $("filters").children)b.setAttribute("aria-pressed",b.dataset.cat===cat);
  $("list").replaceChildren(...shown.map(c=>{
-  const a=document.createElement("a");a.className="card";a.href=c.id+"/?from=hub";a.style.setProperty("--tone",tones[c.cat]);
-  a.innerHTML='<span class="badge" aria-hidden="true">'+marks[c.id]+'</span><span><strong>'+c.t+'</strong><small>'+c.s+'</small></span><span class="arr" aria-hidden="true">→</span>';return a;
+  const a=document.createElement("a");a.className="card";a.href=c.id+"/?from=hub";
+  const label=document.createElement("span"),title=document.createElement("strong"),sub=document.createElement("small");
+  title.textContent=c.t;sub.textContent=c.s;label.append(title,sub);a.append(PICK.scene(c.id),label);return a;
  }));
 }
 for(const [id,label] of Object.entries(topics)){

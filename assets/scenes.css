@@ -1,0 +1,5 @@
+.scene{display:block;flex:none;position:relative;width:100%;aspect-ratio:1.85;overflow:hidden;container-type:size;background:#ece9df}
+.scene:before{content:"";position:absolute;left:50%;top:50%;width:max(206cqw,309cqh);aspect-ratio:1;background-size:100% 100%;transform:translate(calc(-25% - var(--col)*50%),calc(-16.66667% - var(--row)*33.33333%));transform-origin:calc(25% + var(--col)*50%) calc(16.66667% + var(--row)*33.33333%);transition:scale .35s}
+.scene.sheet1:before{background-image:url("./scenes-1.webp")}.scene.sheet2:before{background-image:url("./scenes-2.webp")}.scene.sheet3:before{background-image:url("./scenes-3.webp")}
+.scene.coast:before{inset:0;width:100%;height:100%;transform:none;background:url("./coast.webp") center 58%/cover}
+@media(prefers-reduced-motion:reduce){.scene:before{transition:none!important}}

@@ -1,26 +1,26 @@
 (function(){
 const trend = {};
 const CATALOG=[
- {id:"travel",t:"막차까지 두 시간, 어디로 갈까요?",s:"바닷마을에서 완성하는 내 여행 코스",cat:"hobby"},
- {id:"gaming",t:"게임 한 판, 나는 무슨 담당일까요?",s:"친구들과 마지막 열차를 잡아 보세요",cat:"hobby"},
- {id:"sports",t:"비가 와도 운동하러 가는 이유는?",s:"운동 가방을 챙기게 만드는 한 가지",cat:"hobby"},
- {id:"photo",t:"사진첩에 딱 한 장만 남긴다면?",s:"같은 축제, 여섯 번의 다른 선택",cat:"hobby"},
- {id:"cooking",t:"냉장고를 열면 뭐가 나올까요?",s:"남은 밥 한 공기로 여는 심야 식당",cat:"hobby"},
- {id:"groupchat",t:"우리 단톡방에서 제 역할은 뭘까요?",s:"약속이 틀어졌을 때 먼저 쓰는 한마디",cat:"self"},
- {id:"spell",t:"맞춤법 10문제, 몇 개 맞힐까요?",s:"헷갈린 표현은 마지막에 다시 보세요",cat:"quiz"},
- {id:"love",t:"연애할 때 나는 어떤 쪽일까요?",s:"답장을 쓰다가 가장 오래 멈춘 순간",cat:"love"},
- {id:"work",t:"회사에서 나는 어떤 캐릭터일까요?",s:"회의에서 내 이름이 불렸을 때",cat:"work"},
- {id:"receipt",t:"2026 연애 정산서",s:"올해 마음 쓴 일을 가상 영수증 한 장으로",cat:"love"},
- {id:"unpicked",t:"고르지 않은 답에 뭐가 남았을까요?",s:"매번 슬쩍 피한 선택지만 모아 봐요",cat:"self"},
- {id:"quit",t:"요즘 내 퇴사 지수는 몇 %일까요?",s:"일요일 저녁부터 출근길까지, 재미로 보는 점수",cat:"work"},
- {id:"money",t:"나는 돈을 어떻게 쓸까요?",s:"장바구니에서 결제까지 가는 길",cat:"self"},
- {id:"family",t:"우리 집에서 나는 어떤 자식일까요?",s:"가족끼리 같은 질문에 답해 보세요",cat:"self"},
- {id:"campus",t:"대학에서 나는 어떤 유형일까요?",s:"강의실 자리부터 시험 기간까지",cat:"work"},
- {id:"food",t:"나랑 닮은 야식은?",s:"오늘 밤 내 취향에 이름을 붙여 봐요",cat:"self"},
- {id:"battery",t:"나는 뭘로 충전될까요?",s:"약속이 취소돼서 하루가 통째로 비었어요",cat:"self"},
- {id:"proverb",t:"속담 10문제, 몇 개 아세요?",s:"한 문제씩 풀고 바로 답을 확인하세요",cat:"quiz"},
- {id:"kakao",t:"카톡에서 누가 먼저 말을 걸까요?",s:"이 기기에서만 분석해요 · 예시 대화 제공",cat:"love",manual:true},
- {id:"some7",t:"썸 7일, 사귈 수 있을까요?",s:"대화로 이어지는 7일과 여덟 가지 결말",cat:"love",manual:true}
+ {id:"groupchat",t:"단톡방에서 저는 뭐 담당일까요?",s:"안 읽은 톡 300개, 마지막 톡은 “난 찬성”이에요",cat:"self"},
+ {id:"gaming",t:"친구랑 게임할 때 내 별명은?",s:"“진짜 막판”을 외친 지 한 시간째예요",cat:"hobby"},
+ {id:"work",t:"회사에서 제 별명은 뭘까요?",s:"회의를 끝내려고 한마디 했더니 제 일이 됐어요",cat:"work"},
+ {id:"love",t:"이거 데이트 신청 맞죠?",s:"“두 장 생겼어”라는 말에 뭐라고 답하시겠어요?",cat:"love"},
+ {id:"photo",t:"친구끼리 사진 찍을 때 내 역할은?",s:"친구 사진은 80장, 제 사진은 발목이 잘렸어요",cat:"hobby"},
+ {id:"spell",t:"맞춤법 10문제, 몇 개 맞히실까요?",s:"친구에게 보내는 메시지, 자동 완성 없이 써 보세요",cat:"quiz"},
+ {id:"food",t:"저랑 닮은 야식은 뭘까요?",s:"“난 한 입만”이라던 친구가 젓가락을 꺼냈어요",cat:"self"},
+ {id:"sports",t:"헬스장에 가면 뭐부터 하세요?",s:"운동 10분, 기구 앞에서 눈치만 20분째예요",cat:"hobby"},
+ {id:"money",t:"제 지갑에 붙은 별명은 뭘까요?",s:"무료 배송까지 딱 2천 원, 양말을 담으실 건가요?",cat:"self"},
+ {id:"receipt",t:"2026 연애 정산서",s:"답장 기다린 시간도 영수증에 찍힐까요?",cat:"love"},
+ {id:"campus",t:"대학 생활에 별명을 붙인다면요?",s:"팀플 첫날의 침묵, 누가 제일 먼저 못 참을까요?",cat:"work"},
+ {id:"cooking",t:"야식 한 입만 줘도 될까요?",s:"밥은 한 공기인데 친구가 숟가락을 두 개 꺼냈어요",cat:"hobby"},
+ {id:"battery",t:"신발까지 신었는데 약속이 취소됐어요",s:"그대로 나가시나요, 양말부터 벗으시나요?",cat:"self"},
+ {id:"family",t:"우리 집에서 제 담당은 뭘까요?",s:"가족사진 한 장 찍을 때도 맡은 일이 따로 있어요",cat:"self"},
+ {id:"quit",t:"몸은 출근했는데 마음도 왔을까요?",s:"팀장님이 내년 계획을 물어보셨어요 · 퇴사 지수",cat:"work"},
+ {id:"proverb",t:"속담 10문제, 몇 개 맞히실까요?",s:"입으로는 술술 나오는데 빈칸 앞에서 멈칫하셨나요?",cat:"quiz"},
+ {id:"unpicked",t:"안 고른 답은 어디로 갔을까요?",s:"두고 온 선택 아홉 개로 별명을 붙여 드려요",cat:"self"},
+ {id:"travel",t:"막차까지 두 시간, 어디로 갈까요?",s:"등대 한 바퀴만 더 돌고도 막차를 탈 수 있을까요?",cat:"hobby"},
+ {id:"some7",t:"썸 7일, 팝콘은 반반",s:"지우가 영화 표를 두 장 샀어요 · 엔딩 8개",cat:"love",manual:true},
+ {id:"kakao",t:"우리 톡방 웃음 담당은?",s:"누가 먼저 말을 걸고 누가 ㅋㅋ를 길게 쓸까요?",cat:"love",manual:true}
 ];
 let PAGE="",source="direct";
 const key="pick_tab_v1", state={done:[],vote:{},counts:[0,0,0,0]};
@@ -50,7 +50,7 @@ function shuffle(arr){
 const $=id=>document.getElementById(id);
 function show(id){document.querySelectorAll(".screen").forEach(s=>s.classList.remove("on"));$(id).classList.add("on");window.scrollTo(0,0)}
 let tt;function toast(m){let t=$("toast");if(!t){t=document.createElement("div");t.id="toast";t.className="toast";document.body.appendChild(t)}t.textContent=m;t.classList.add("on");clearTimeout(tt);tt=setTimeout(()=>t.classList.remove("on"),1900)}
-function buzz(p){try{navigator.vibrate&&navigator.vibrate(p)}catch(e){}}
+function buzz(p){try{if(navigator.userActivation?.hasBeenActive)navigator.vibrate?.(p)}catch(e){}}
 function param(k){try{return new URLSearchParams(location.search).get(k)}catch(e){return null}}
 function setUrl(q){try{history.replaceState(null,"",location.pathname)}catch(e){}}
 function pageUrl(q){try{if(location.protocol.startsWith("http"))return location.origin+location.pathname.replace(/index\.html$/,"")+(q||"")}catch(e){}return ""}
@@ -58,19 +58,78 @@ function copyText(t){try{navigator.clipboard.writeText(t).then(()=>toast("복사
 function share(text,q){
   track("share");const url=pageUrl(q);
   if(!url)return toast("공유는 사이트에서 열었을 때 돼요");
-  try{if(navigator.share)navigator.share({text,url}).catch(()=>{});else copyText(text+" "+url)}catch(e){copyText(text+" "+url)}
+  try{if(navigator.share)navigator.share({text,url}).catch(e=>{if(e.name!=="AbortError")copyText(text+" "+url)});else copyText(text+" "+url)}catch(e){copyText(text+" "+url)}
 }
 function copyLink(q){track("copy");const url=pageUrl(q);if(!url)return toast("링크는 사이트에서 열었을 때 돼요");copyText(url)}
-function saveImage(lines,file,bg){
+async function saveImage(lines,file,bg){
   track("save");
-  try{const W=1080,H=1920,c=document.createElement("canvas");c.width=W;c.height=H;const x=c.getContext("2d");
-    x.fillStyle=bg||"#000";x.fillRect(0,0,W,H);let y=300;
-    lines.forEach(l=>{x.fillStyle=l.color||"#fff";x.font=(l.weight||800)+" "+(l.size||64)+"px sans-serif";y+=(l.gap||0);y=wrap(x,l.t,90,y,900,(l.size||64)*1.35)+(l.size||64)*1.35});
-    x.fillStyle="#666";x.font="700 38px sans-serif";x.fillText(location.hostname,90,1800);
+  try{
+    const c=document.createElement("canvas");c.width=1080;c.height=1920;
+    const x=c.getContext("2d"),ink="#152634",paper=bg||"#fffaf0";
+    const tone=({hobby:"#80d7c9",self:"#ffad7f",work:"#acbfff",quiz:"#ffdb68",love:"#ffabc1"})[CATALOG.find(k=>k.id===PAGE)?.cat]||"#ffad7f";
+    function box(left,top,w,h,r,color){x.fillStyle=color;x.beginPath();x.roundRect(left,top,w,h,r);x.fill()}
+    function font(size,w=800){x.font=w+" "+size+'px "Apple SD Gothic Neo","Malgun Gothic",sans-serif'}
+    function label(t,a,b,size,w,col){font(size,w);x.fillStyle=col;x.fillText(t,a,b)}
+    x.textBaseline="top";x.fillStyle=paper;x.fillRect(0,0,1080,1920);
+    const i=photos.indexOf(PAGE==="some7"?"love":PAGE);
+    const photo=new Image();
+    photo.src="../assets/"+(i<0?"coast.webp":"scenes-"+(Math.floor(i/6)+1)+".webp");
+    let photoReady=false;
+    try{
+      await photo.decode();
+      const w=photo.naturalWidth/(i<0?1:2),h=photo.naturalHeight/(i<0?1:3);
+      const cropW=Math.min(w,h*2.4)*.96,cropH=cropW/2.4;
+      const sx=(i<0?0:i%2)*w+(w-cropW)/2,sy=(i<0?0:Math.floor(i%6/2))*h+(h-cropH)/2;
+      x.drawImage(photo,sx,sy,cropW,cropH,0,0,1080,450);
+      photoReady=true;
+    }catch{}
+    const lineY=photoReady?515:195;
+    box(91,lineY,58,58,17,ink);x.beginPath();x.strokeStyle=tone;x.lineWidth=8;
+    x.lineJoin="round";x.lineCap="round";x.moveTo(105,lineY+30);x.lineTo(117,lineY+40);x.lineTo(137,lineY+17);x.stroke();
+    label("아임인픽",168,lineY+5,44,900,ink);
+    x.textAlign="right";label("나의 결과",986,lineY+9,36,700,"#42515d");x.textAlign="left";
+    const split=(txt,width)=>{
+      const out=[];
+      for(const part of String(txt).split("\n")){
+        let line="";
+        for(const word of part.split(/\s+/)){
+          const next=line?line+" "+word:word;
+          if(x.measureText(next).width<=width){line=next;continue}
+          if(line)out.push(line);line="";
+          for(const ch of word){if(x.measureText(line+ch).width>width){out.push(line);line=""}line+=ch}
+        }
+        out.push(line);
+      }
+      return out;
+    };
+    let layout,height,scale=1;
+    do{
+      height=0;
+      layout=lines.map((l,i)=>{
+        const size=Math.round(Math.min(l.size||54,i===0?45:128)*scale),w=l.weight||800;
+        font(size,w);const rows=split(l.t,884),lh=Math.ceil(size*1.39);
+        const gap=i?Math.round(Math.max(20,Math.min(68,l.gap||32))*scale):0;
+        height+=rows.length*lh+gap;
+        return {size,w,rows,lh,gap};
+      });
+      scale*=.95;
+    }while(height>920&&scale>.1);
+    let y=lineY+104+(920-height)/2;
+    const biggest=Math.max(...layout.map(l=>l.size));
+    layout.forEach(({rows,size,w,lh,gap},i)=>{
+      y+=gap;
+      for(const line of rows){
+        font(size,w);
+        if(size===biggest)box(88,y+size*.75,x.measureText(line).width+14,size*.32,6,tone);
+        label(line,94,y,size,w,i===0?"#465967":ink);y+=lh;
+      }
+    });
+    box(94,1602,892,3,1,"#c2c4bb");
+    label("친구라면 어떤 결과가 나올까요?",94,1652,43,800,ink);
+    label(location.hostname,94,1731,35,600,"#42515d");
     const a=document.createElement("a");a.download=(file||"pick")+".png";a.href=c.toDataURL("image/png");a.click();toast("이미지 저장을 요청했어요");
   }catch(e){toast("여기서는 저장이 막혀 있어요")}
 }
-function wrap(x,t,lx,y,max,lh){let line="";for(const w of String(t)){if(w==="\n"){x.fillText(line,lx,y);line="";y+=lh;continue}const s=line+w;if(x.measureText(s).width>max){x.fillText(line,lx,y);line=w;y+=lh}else line=s}x.fillText(line,lx,y);return y}
 function renderNext(el){
  if(!el)return;
  const retry=$("again");
@@ -112,17 +171,32 @@ function renderNext(el){
  });
  update();
 }
+const photos=["groupchat","gaming","work","love","photo","spell","food","sports","money","receipt","campus","cooking","battery","family","quit","proverb","unpicked","kakao"];
+function scene(id){
+  const frame=document.createElement("span");
+  frame.className="scene";frame.setAttribute("aria-hidden","true");
+  const i=photos.indexOf(id==="some7"?"love":id);
+  if(i<0)frame.classList.add("coast");
+  else{
+    frame.classList.add("sheet"+(1+Math.floor(i/6)));
+    frame.style.setProperty("--col",i%2);frame.style.setProperty("--row",Math.floor(i%6/2));
+  }
+  return frame;
+}
 function init(o){
  PAGE=o.id;
  const f=param("from");
  if(f==="hub"||CATALOG.some(c=>c.id===f&&!c.manual)||/^(ig|pilot)-(friends|family|group|game|campus|receipt|spell|quiz|travel|sports|gaming|cooking|photo)-w[1-9][0-9]{0,2}$/.test(f))source="from:"+f;
- else if(param("r")||param("s")||param("e"))source="friend";
+ else if(/^#pick=[a-z0-9]{1,7}-[0-9]$/.test(location.hash)||param("r")||param("s")||param("e"))source="friend";
  const start=document.querySelector(".wrap .hd")?.parentNode||$("s-start");
  if(start){
   const nav=document.createElement("nav");nav.className="picknav";
   nav.innerHTML='<a href="../">← 아임인픽</a><a href="../privacy/">개인정보 처리방침</a>';
   start.prepend(nav);
+  if(start.id==="s-start"){
+    nav.after(scene(o.id));start.classList.add("cover");
+  }
  }
 }
-window.PICK={init,track,shuffle,show,toast,buzz,param,setUrl,share,copyLink,saveImage,renderNext,$,CATALOG};
+window.PICK={scene,init,track,shuffle,show,toast,buzz,param,setUrl,share,copyLink,saveImage,renderNext,$,CATALOG};
 })();

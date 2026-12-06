@@ -2,55 +2,54 @@
 <html lang="ko">
 <head>
 <meta charset="UTF-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-iA+lKDuD7IVm1PJ5EhlhGsG4chOeefNf/4T3Pt4N6Bg='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-FkZMDMXvys1vKGCz8q8bpge2AhQ+XLrUlFxAZ7C0cQ0='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex,nofollow">
+<meta property="og:image" content="https://iminpick.github.io/assets/cards/cooking.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<link rel="canonical" href="https://iminpick.github.io/cooking/">
+<meta property="og:url" content="https://iminpick.github.io/cooking/">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>냉장고를 열면 뭐가 나올까요?</title>
-<meta name="description" content="냉장고에서 네 가지를 고르면 오늘만 파는 메뉴가 완성돼요">
-<meta property="og:title" content="냉장고를 열면 뭐가 나올까요?">
-<meta property="og:description" content="냉장고에서 네 가지를 고르면 오늘만 파는 메뉴가 완성돼요">
-<link rel="stylesheet" href="../assets/core.css">
+<title>야식 한 입만 줘도 될까요?</title>
+<meta name="description" content="밥은 한 공기인데 친구가 숟가락을 두 개 꺼냈어요">
+<meta property="og:title" content="야식 한 입만 줘도 될까요?">
+<meta property="og:description" content="밥은 한 공기인데 친구가 숟가락을 두 개 꺼냈어요">
+<link rel="stylesheet" href="../assets/core.css?v=f71ccc77c4">
 <style>
 :root{--a:#ffbc73;--aon:#101010}
 .q{margin:36px 0 6px}
 #ctx{font-size:14px;color:#666;margin-bottom:auto;min-height:20px}
 .tname{font-size:24px;font-weight:800;margin-top:30px}
 
-.hobby-art{display:block;position:relative;isolation:isolate;overflow:hidden;aspect-ratio:2.5;
-  width:100%;max-height:175px;margin:28px 0;border-radius:16px}
-.hobby-art::before,.hobby-art::after{content:"";position:absolute}
-#ctx{color:#bcbcbc;margin:6px 0 auto;padding-bottom:22px}
+#s-quiz #count,#s-quiz .progress{order:-2}
+#s-quiz #ctx{order:-1;margin:20px 0 0;padding:11px 14px;border-left:3px solid var(--a);
+  background:#1b1b21;color:#e4e4ed;line-height:1.6;font-size:15px;white-space:pre-line}
+#s-quiz #ctx:empty{display:none}
+#s-quiz .q{margin:18px 0 auto;padding-bottom:26px;font-size:clamp(25px,7.5vw,30px)}
+#s-result .tname:empty{display:none}
+#s-result .hit{font-size:clamp(25px,6.8vw,29px)}
+#s-result .list p:first-child{color:var(--a);font-weight:700}
 #count{color:var(--a);letter-spacing:1px}
 #s-start .small{color:#bcbcbc}
 #s-start #pre{color:var(--a);font-weight:700}
 #s-result .list p{word-break:keep-all;overflow-wrap:anywhere}
-@media(max-height:590px){.hobby-art{max-height:100px;margin:18px 0}}
-
-.hobby-art{background:repeating-linear-gradient(90deg,#683c30 0 38px,#592f25 38px 40px)}
-.hobby-art::before{width:46%;aspect-ratio:1;left:27%;top:50%;transform:translateY(-50%);
-  border-radius:50%;background:radial-gradient(circle at 52% 49%,#ffa637 0 12%,transparent 13%),
-  radial-gradient(ellipse 25% 19% at 49% 49%,#fff 0 95%,transparent 100%),
-  radial-gradient(circle at 28% 40%,#acc37b 0 6%,transparent 6.4%),
-  radial-gradient(ellipse at 69% 62%,#c76539 0 15%,transparent 15.5%),
-  repeating-radial-gradient(circle,#efe6ce 0 34%,#2f535a 35% 50%,#e1c8aa 51% 65%);
-  box-shadow:0 0 0 5px #f8eacb,5px 10px 14px #26182168}
-.hobby-art::after{width:2%;height:85%;left:81%;top:8%;transform:rotate(12deg);
-  background:#f2c996;border-radius:8px;box-shadow:12px -2px 0 #f2c996}
 
 </style>
-<link rel="stylesheet" href="../assets/pick.css">
+<link rel="stylesheet" href="../assets/pick.css?v=33bcac4d8d">
 </head>
 <body class="hobby">
-<div class="tline" id="tl" style="display:none"></div>
-<div class="app">
+
+<div class="app quick">
 <section class="screen on" id="s-start">
-  <p class="small" id="pre">오늘만 여는 심야 식당</p>
-  <h1 class="big" id="hook" style="margin-top:14px">밥 한 공기가 남았어요<br>오늘의 메뉴는요?</h1>
-  <p class="small" style="margin-top:16px">냉장고에서 네 가지를 고르면 오늘만 파는 메뉴가 완성돼요<span class="hobby-art" aria-hidden="true"></span></p>
-  <div style="margin-top:auto"><button class="go" id="go">시작</button></div>
+  <p class="small" id="pre">자정에 여는 자취방 식당</p>
+  <h1 class="big" id="hook" style="margin-top:14px">“난 배 안 고파<br>진짜 한 입만 먹을게”</h1>
+  <p class="small" id="intro" style="margin-top:16px">밥은 한 공기인데 친구가 숟가락을 두 개 꺼냈어요</p>
+  <div id="guess" hidden><h2 id="guessQ"></h2><div id="optsGuess" class="choices"></div><p id="revealGuess" role="status"></p></div>
+  <div style="margin-top:auto"><button class="go" id="go">시작하기</button></div>
 </section>
 <section class="screen" id="s-quiz">
-  <span class="count" id="count"></span>
+  <span class="count" id="count"></span><div class="progress"><i id="steps"></i></div>
   <h2 class="big q" id="q"></h2>
   <p id="ctx"></p>
   <div class="choices" id="choices"></div>
@@ -59,55 +58,76 @@
 <section class="screen reveal" id="s-result">
   <p class="small">결과</p>
   <p class="hit" id="hit"></p>
+  <div id="compare" role="status" hidden></div>
   <div id="extra"></div>
   <p class="tname" id="tname"></p>
   <div class="list" id="list"></div>
 
-  <div><button class="go" id="share">오늘의 메뉴 보내기</button><div class="row"><button class="sub" id="save">이미지 저장</button><button class="sub" id="copy">링크 복사</button></div></div>
+  <div><button class="go" id="share">한 입만 달라는 친구에게 보내기</button><div class="row"><button class="sub" id="save">이미지 저장</button><button class="sub" id="copy">링크 복사</button></div></div>
+  <section class="challenge" id="challenge" hidden>
+    <strong>친구가 내 답을 맞힐까요?</strong>
+    <p id="hintQ"></p><p id="hintA"></p>
+    <button class="sub" id="invite">한 문제만 보내기 ↗</button>
+    <small>이 문제에서 고른 답 하나만 링크에 담겨요</small>
+  </section>
   <div class="next" id="next"></div>
   <button class="again" id="again">다시 하기</button>
-  <p class="foot">취향에 따라 달라지는 가벼운 테스트예요</p>
+  <p class="foot">결과 링크를 받은 친구가 끝까지 하면 두 분의 결과가 함께 나와요</p>
 </section>
 </div>
-<script src="../assets/core.js"></script>
-<script src="../assets/quick.js"></script>
+<script src="../assets/core.js?v=5de8d37f04"></script>
+<script src="../assets/quick.js?v=37ee69e628"></script>
 <script>
 
-const outcomes = [["포슬포슬 달걀 주먹밥", "달걀볶음을 가운데 숨기면 한입 베어 물 때 노란 속이 보여요"], ["참치 폭탄 주먹밥", "참치를 잔뜩 넣은 김에 한 알은 왕주먹만 하게 빚어 보세요"], ["알알이 옥수수 주먹밥", "주먹밥 옆에 따로 남긴 옥수수 세 알로 작은 발자국을 찍어 보세요"], ["구름 달걀 덮밥", "밥을 둥글게 담고 달걀을 가장자리까지 포근하게 덮어 보세요"], ["참치 섬 덮밥", "밥 가운데를 오목하게 눌러 참치가 산처럼 올라가는 자리를 만들어요"], ["노란 옥수수 덮밥", "옥수수로 밥 위에 웃는 얼굴을 만들어 보세요, 오늘은 손님이 한 분뿐이니까요"]];
+const outcomes = [["속이 빈 달걀 주먹밥", "몽글몽글하게 잘 빚었는데 달걀만 쏙 빠졌어요, 친구 입가가 노래요", "너 주먹밥 한 입이면 몇 개냐? 정직하게 말해 봐"], ["참치 몰빵 왕주먹밥", "참치 많이 든 건 표시해 뒀어요, 친구도 그 표시부터 찾네요", "너도 제일 큰 거 먼저 고를 거지?"], ["라면을 부른 옥수수 주먹밥", "바닥에 떨어진 옥수수 한 알까지 주웠는데 친구가 ‘이제 라면 먹을까?’ 하고 물어요", "너 이거 먹고 라면도 끓일 거지?"], ["이불 뺏긴 달걀 덮밥", "밥이 안 보이게 달걀을 덮었는데 친구가 이불 걷듯 한쪽부터 걷어 갔어요", "너 덮밥에 달걀만 쏙 가져가 본 적 있지?"], ["반반의 함정 참치 덮밥", "정확히 반을 나눴어요, 왼쪽은 참치고 오른쪽은 맨밥이에요", "야 너 정말 반만 먹는다고 했을 때 어느 쪽 먹을래?"], ["옥수수 발굴 덮밥", "친구가 옥수수만 골라 먹는 동안 밥에 작은 구멍이 서른 개쯤 생겼어요", "야식 한 입만 달라더니 반찬만 골라 먹는 거 너지?"]];
 const shared = PICK.param("r");
-const friendResult = /^[0-9]{1,2}$/.test(shared) ? outcomes[Number(shared)] : null;
+const friendId = /^(?:0|[1-9][0-9]?)$/.test(shared) && Number(shared) < outcomes.length
+  ? Number(shared) : -1;
+const questions = [{"q": "찬밥 한 공기예요\u003cbr>친구의 한 입을 어떻게 막을까요?", "ctx": "", "o": [["주먹밥으로 빚어서 개수를 세어 놔요", 0], ["큰 그릇에 덮밥으로 만들어 제 쪽으로 당겨요", 1]]}, {"q": "친구가 냉장고를 열었어요\u003cbr>“이것도 넣어 줘”", "ctx": "", "o": [["몽글몽글한 달걀볶음을 올려요", 0], ["참치 한 캔을 아낌없이 써요", 1], ["톡톡 터지는 옥수수를 듬뿍 넣어요", 2]]}, {"q": "친구가 앞치마까지 매고 있어요\u003cbr>양념은 뭘 맡길까요?", "ctx": "", "o": [["간장에 참기름 몇 방울만 부탁해요", 0], ["고추장에 마요네즈를 섞어 달라고 해요", 1], ["새콤하게 유자 간장을 만들어 달라고 해요", 2]]}, {"q": "“이 정도가 내 한 입인데?”\u003cbr>친구가 국자를 들고 왔어요", "ctx": "", "o": [["국자를 뺏고 티스푼을 건네요", 0], ["아예 반을 덜어 주고 설거지를 맡겨요", 1], ["다음 야식은 친구가 산다는 녹음을 남겨요", 2]]}];
+const replies = [["친구가 제일 큰 주먹밥 옆에 자기 숟가락을 놨어요", "그릇을 당긴 만큼 친구가 의자를 당겨 왔어요"], ["달걀 익는 냄새가 나자 친구가 식탁까지 닦고 있어요", "참치 캔 따는 소리에 친구가 자기 밥그릇까지 꺼냈어요", "옥수수 세 숟갈 중 하나가 친구 입으로 갔어요"], ["간은 친구가 봤고, 확인한다며 두 번 더 봤어요", "친구가 소스를 맛보더니 밥 더 없냐고 물어보네요", "상큼해서 배가 다시 고파졌다는 소식이에요"]];
+replies.forEach((choices, index) => {
+  questions[index + 1].ctx = answers => choices[answers[index].data];
+});
 
-const questions = [{"q": "뚜껑을 열어 보니 밥이 딱 한 공기예요", "ctx": "", "o": [["한입 크기 주먹밥을 빚어요", 0], ["넓은 그릇에 덮밥을 담아요", 1]]}, {"q": "냉장고 맨 앞칸에 세 가지가 있어요", "ctx": "", "o": [["폭신한 달걀볶음이요", 0], ["기름을 뺀 참치요", 1], ["톡톡 터지는 옥수수요", 2]]}, {"q": "한 숟갈만 더한다면요?", "ctx": "", "o": [["고소한 참기름 간장이요", "참기름 간장"], ["매콤한 고추장 마요예요", "고추장 마요"], ["새콤한 유자 간장이요", "유자 간장"]]}, {"q": "마지막에 뭐가 씹히면 좋을까요?", "ctx": "", "o": [["바삭한 김이요", "바삭하게 부순 김"], ["오독오독한 단무지요", "잘게 썬 단무지"], ["꼬들꼬들한 무말랭이요", "한입 크기로 자른 무말랭이"]]}];
-const styles = ["주먹밥", "덮밥"];
-const fillings = ["달걀", "참치", "옥수수"];
-questions[1].ctx = answers => "오늘은 " + styles[answers[0].data] + "을 만들어요";
-questions[2].ctx = answers => fillings[answers[1].data] + " " + styles[answers[0].data] + "에 어울릴 양념을 골라 보세요";
-questions[3].ctx = answers => fillings[answers[1].data] + "에 " + answers[2].data + " 한 숟갈을 더했어요";
 quickTest({
   id: "cooking",
   limit: 0,
   shuffle: true,
   questions,
   friend() {
-    if (!friendResult) return null;
-    return ["친구의 결과는 ‘" + friendResult[0] + "’", "밥 한 공기로 뭘 만드시겠어요?"];
+    if (friendId < 0) return null;
+    return ["친구의 결과는 ‘" + outcomes[friendId][0] + "’", "친구의 한 입은 어느 정도일까요?"];
   },
   compute(answers) {
     const picks = answers.map(answer => answer.data);
     const result = picks[0] * 3 + picks[1];
-    const personal = [picks[2] + " 한 숟갈에 " + picks[3] + "까지 올렸어요"];
-    const [title, ...details] = outcomes[result];
-    const lines = [...personal, ...details];
+    const sauce = ["참기름 간장", "고추장 마요", "유자 간장"][picks[2]];
+    const deal = [
+      "한 입의 크기를 티스푼으로 정했더니 친구가 산처럼 쌓아 올리기 시작했어요",
+      "식사는 반씩, 설거지는 친구 몫이에요, 덕분에 냄비를 하나 더 꺼냈어요",
+      "다음 야식은 친구가 사기로 했어요, 녹음 파일 이름은 ‘한입값’이에요"
+    ][picks[3]];
+    const personal = [deal, "친구가 만든 " + sauce + " 한 숟갈까지 얹어서 완성했어요"];
+    const [title, twist, challenge] = outcomes[result];
+    const lines = [...personal, twist];
+    let compareText = "";
+    if (friendId >= 0) {
+      const pair = ["두 분 다 달걀을 가운데 숨겨 두고 서로의 주먹밥을 먼저 집으셨네요", "달걀 한 알과 참치 한 캔을 누가 더 많이 냈는지 따지다 밥이 식었어요", "두 분이 동시에 제일 큰 주먹밥을 잡았어요, 이제부터 눈치 싸움이에요", "달걀인 줄 알고 베어 물었더니 옥수수예요, 남은 한 알도 반으로 가르셨어요", "한 분이 참치를 꺼내자마자 다른 분이 옥수수를 부었어요, 벌써 새 메뉴가 생겼네요", "두 분이 옥수수 개수를 세는 동안 주먹밥이 다 풀어졌어요", "달걀을 속에 숨길지 위에 덮을지 정하다가 결국 반씩 나누셨네요", "달걀 덮밥 한가운데 커다란 참치 주먹밥이 올라갔어요", "달걀과 옥수수가 섞였어요, 노란색만 골라 먹자던 작전은 실패예요", "서로 달걀을 더 덮어 달라고 하시는데 남은 건 노른자 한쪽뿐이에요", "참치 덮밥에 달걀 주먹밥을 하나 풀었더니 그제야 두 분 다 숟가락을 드셨어요", "참치 한 캔을 사이에 두고 누가 먼저 땄는지 주장하고 계세요", "옥수수 한 알마다 참치 한 점씩 바꾸자고요? 일단 계산기부터 꺼내세요", "두 분이 반씩 바꿔 드셨더니 한쪽은 달걀과 참치, 다른 쪽은 맨밥이 됐어요", "참치 반 밥 반을 두 분 다 원하세요, 빈 캔까지 탈탈 털고 계시네요", "한 분이 달걀을 숨기고 다른 분이 옥수수를 덮었어요, 찾는 재미가 있네요", "참치 왕주먹밥이 옥수수밭 한가운데 착륙했어요", "한 분이 뭉친 옥수수 주먹밥을 다른 분이 숟가락으로 다시 펴고 계세요", "달걀 반 옥수수 반으로 나눴는데 누가 어느 쪽인지 벌써 헷갈리세요", "참치와 옥수수까지 만났으니 마요네즈를 찾으러 가실 차례예요", "두 분 다 옥수수만 쏙쏙 골라 드셨네요, 밥이 도로 한 공기예요"];
+      const hi = Math.max(friendId, result), lo = Math.min(friendId, result);
+      const key = hi * (hi + 1) / 2 + lo;
+      compareText = pair[key];
+    }
     return {
-      hit: "오늘 밤 한 그릇 한정" + "<br><u>" + title + "</u>",
-      lines,
+      hit: "오늘 밤 두 분이 나눌 야식은" + "<br><u>" + title + "</u>",
+      lines, compareText,
       q: "?r=" + result,
-      share: "심야 식당 열었어 ㅋㅋ 오늘 메뉴는 ‘{title}’야, 너희 가게는 뭐 팔아?".replace("{title}", title),
+      share: "나 ‘" + title + "’ 나왔어 ㅋㅋ " + challenge,
       img: [
-        {t: "오늘만 여는 심야 식당", size: 46, color: "#ffbc73"},
+        {t: "자정에 여는 자취방 식당", size: 46, color: "#ffbc73"},
         {t: title, size: 82, gap: 48},
-        {t: lines[0], size: 46, weight: 600, gap: 58, color: "#eee"},
-        {t: "밥 한 공기로 뭘 만드시겠어요?", size: 43, weight: 600, gap: 72, color: "#ffbc73"}
+        {t: personal[0], size: 46, weight: 600, gap: 52, color: "#eee"},
+        {t: twist, size: 44, weight: 600, gap: 38, color: "#eee"},
+        {t: "친구의 한 입은 어느 정도일까요?", size: 43, weight: 600, gap: 66, color: "#ffbc73"}
       ]
     };
   }

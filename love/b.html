@@ -2,13 +2,19 @@
 <html lang="ko">
 <head>
 <meta charset="UTF-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-mFy0GL3wqW+MM4LwDVFA7G5b/xcpNM0blCY+csggqCQ='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-dUi1eA1QpTcjyPUGIg7tI5GH9FcQW2nn+jpij3oMW7U='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex,nofollow">
+<meta property="og:image" content="https://iminpick.github.io/assets/cards/love.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<link rel="canonical" href="https://iminpick.github.io/love/b.html">
+<meta property="og:url" content="https://iminpick.github.io/love/b.html">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>연애 직감 테스트</title>
-<meta name="description" content="생각나는 대로 골라주세요, 몇 초 고민했는지까지 보여드려요">
-<meta property="og:title" content="연애 직감 테스트">
-<meta property="og:description" content="몇 초 고민했는지까지 보여드려요">
+<title>이거 데이트 신청 맞죠? · 연애 직감 테스트</title>
+<meta name="description" content="영화표 두 장이 생겼다는 톡에 뭐라고 답하시겠어요? 열 번의 답장으로 보는 연애 직감 테스트">
+<meta property="og:title" content="이거 데이트 신청 맞죠? · 연애 직감 테스트">
+<meta property="og:description" content="영화표 두 장이 생겼다는 톡에 뭐라고 답하시겠어요? 열 번의 답장으로 보는 연애 직감 테스트">
 <style>
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
 html,body{height:100%;background:#000;color:#fff}
@@ -23,8 +29,8 @@ button{font:inherit;border:0;cursor:pointer;color:inherit;background:none}
 .go:active{opacity:.7}
 .line{position:fixed;top:0;left:0;height:3px;width:100%;background:#fff;transform-origin:left}
 .line.hurry{background:#ff3b30}
-.count{font-size:13px;color:#555;font-weight:700}
-.q{margin:40px 0 auto}
+.count{font-size:13px;color:#aaa;font-weight:700}
+.q{margin:32px 0 auto;padding-bottom:32px}
 .choices{display:grid;gap:10px}
 .ch{width:100%;padding:22px 18px;font-size:19px;font-weight:700;text-align:left;border:1px solid #333;border-radius:14px;transition:background .1s}
 .ch:active,.ch.pick{background:#fff;color:#000;border-color:#fff}
@@ -59,7 +65,7 @@ button{font:inherit;border:0;cursor:pointer;color:inherit;background:none}
 
 #stage:empty{display:none}
 </style>
-<link rel="stylesheet" href="../assets/pick.css">
+<link rel="stylesheet" href="../assets/pick.css?v=33bcac4d8d">
 </head>
 <body>
 <div class="line" id="line" style="display:none"></div>
@@ -68,8 +74,8 @@ button{font:inherit;border:0;cursor:pointer;color:inherit;background:none}
 <section class="screen on" id="s-start">
   <div id="stage"></div>
   <p class="small" id="pre">연애 직감 테스트</p>
-  <h1 class="big" id="hook" style="margin-top:14px">생각나는 대로 골라주세요<br>고민한 시간은 다 티가 나요</h1>
-  <p class="small" id="sub" style="margin-top:16px">시간 제한은 없어요<br>고민한 시간은 이 기기에서만 계산해요</p>
+  <h1 class="big" id="hook" style="margin-top:14px">이거 데이트 신청<br>맞죠?</h1>
+  <p class="small" id="sub" style="margin-top:16px">영화표 두 장이 생겼다는 톡이 왔어요<br>어떻게 답하실지 열 번 골라 보세요<br>시간 제한 없이 이 기기에서만 시간을 재요</p>
   <button class="go" id="go">시작</button>
 </section>
 
@@ -87,11 +93,11 @@ button{font:inherit;border:0;cursor:pointer;color:inherit;background:none}
   <p class="small">결과</p>
   <p class="hit" id="hit"></p>
   <div>
-    <p class="type">그래서 당신은</p>
+    <p class="type">가장 오래 고민한 순간</p>
     <p class="tname" id="tname"></p>
   </div>
   <div class="list" id="list"></div>
-  <p class="match" id="match"></p>
+  <p class="match" id="match" style="margin:0 0 20px"></p>
 
   <div>
     <button class="go" id="share">내 결과 공유하기</button>
@@ -106,46 +112,57 @@ button{font:inherit;border:0;cursor:pointer;color:inherit;background:none}
 </div>
 <div class="toast" id="toast"></div>
 
-<script src="../assets/core.js"></script>
+<script src="../assets/core.js?v=5de8d37f04"></script>
 <script>
 const track = window.PICK?.track || (() => {});
 window.PICK?.init({id:"love", v:"b"});
 
 const TEST={
   id:"love-gut",
-  limit:0,
-  share:(t)=>"나 '"+t+"' 나옴 ㅋㅋ 너는 뭐 나오는지 해봐",
-  fromFriend:(t)=>["친구는 '"+t+"' 나왔대요","해봐야 서로 맞는지 나와요"],
+  share:t=>"나 ‘"+t+"’래 ㅋㅋ 근데 너라면 영화표 두 장 생겼단 말에 뭐라고 답해?",
+  fromFriend:t=>["친구는 ‘"+t+"’래요","같은 톡에 뭐라고 답하실래요?"],
   questions:[
-    {q:"썸 타는 사람한테 카톡 옴",ax:"a",o:[["바로 답장","A"],["좀 있다가","W"]]},
-    {q:"좋아하는 사람 생기면",ax:"d",o:[["친구들 다 앎","D"],["나만 앎","I"]]},
-    {q:"첫 데이트 어디 갈지",ax:"a",o:[["내가 이미 찾아둠","A"],["너 가고 싶은 데","W"]]},
-    {q:"서운한 거 생기면",ax:"d",o:[["그날 말함","D"],["그냥 넘김","I"]]},
-    {q:"사흘째 연락 없음",ax:"a",o:[["내가 먼저 함","A"],["나도 안 함","W"]]},
-    {q:"보고 싶다는 말",ax:"d",o:[["그냥 함","D"],["못 함","I"]]},
-    {q:"고백은",ax:"a",o:[["내가 함","A"],["받고 싶음","W"]]},
-    {q:"질투 날 때",ax:"d",o:[["티 냄","D"],["아무렇지 않은 척","I"]]},
-    {q:"싸운 다음 날",ax:"a",o:[["내가 먼저 연락","A"],["걔가 먼저 해야 됨","W"]]},
-    {q:"새벽 2시에 생각남",ax:"d",o:[["보냄","D"],["썼다 지움","I"]]}
+    {q:"“영화표 두 장 생겼어” 그다음 말이 없어요",tag:"영화표 두 장",o:[["“나 토요일에 돼!”","A","초대장이 오기도 전에 참석을 누르셨어요"],["“오 무슨 영화?”","W","일단 장르부터 물어보고 초대는 기다리셨어요"]]},
+    {q:"“근데 너 그 영화 봤다며?” 맞아요, 어제 봤어요",tag:"어제 본 영화",o:[["“너랑 보는 건 처음이잖아”","D","영화는 두 번째여도 옆자리는 처음이라고 하셨어요"],["“마침 결말을 놓쳤어”","I","같이 보고 싶다는 말은 결말 뒤에 숨겨 두셨어요"]]},
+    {q:"토요일 오후로 정했는데 두 자리씩 쭉 빠지고 있어요",tag:"붙어 있는 두 자리",o:[["“어디 앉는 거 좋아해?”","W","예매 창을 켜고도 상대의 취향부터 기다리셨어요"],["“가운데 두 자리 잡아 놨어”","A","썸은 미정인데 자리는 벌써 확정하셨어요"]]},
+    {q:"친구가 물어요 “둘이서만? 이거 데이트야?”",tag:"친구의 한마디",o:[["“그냥 표가 두 장이래”","I","친구한테는 영화표가 주인공이었어요"],["“나도 그랬으면 좋겠어”","D","상대보다 친구가 마음을 먼저 알게 됐어요"]]},
+    {q:"영화가 끝났어요 “이제 뭐 하지?”",tag:"영화 끝나고",o:[["“나 근처에 봐 둔 데 있어”","A","엔딩 크레딧 전에 이미 다음 코스가 있었어요"],["“넌 몇 시까지 괜찮아?”","W","저녁 약속 전에 막차 시간부터 살피셨어요"]]},
+    {q:"식당에서 “너 오늘 왜 이렇게 웃어?” 하고 물어요",tag:"밥 먹다가 눈이 마주친 순간",o:[["“아까 영화가 생각나서”","I","상대 앞에서 웃은 이유는 일단 영화 탓으로 돌리셨어요"],["“너랑 있으니까 좋잖아”","D","웃은 이유를 딱 한 사람으로 좁히셨어요"]]},
+    {q:"집에 가는 길, 내 버스가 벌써 오고 있어요",tag:"도착한 버스",o:[["“나 한 대 보내고 더 걸을래”","A","버스 한 대를 산책 한 번으로 바꾸셨어요"],["“나 이거 타는데 넌 어떻게 가?”","W","한 대 보낼지는 상대의 귀갓길을 듣고 정하시네요"]]},
+    {q:"“오늘 어땠어?” 집에 도착하자마자 톡이 왔어요",tag:"집 앞에서 온 톡",o:[["“솔직히 좀 설렜어”","D","오늘의 감상평은 영화 얘기가 아니었어요"],["“팝콘 반반 하길 잘했어 ㅋㅋ”","I","설렘을 묻는 자리에 팝콘 후기를 남기셨어요"]]},
+    {q:"하루 뒤, 그 사람이 좋아하는 가게가 동네에 열렸어요",tag:"새로 생긴 가게",o:[["“여기 생긴 거 봤어?”","W","가게 주소까지 보내고 약속 잡을 한마디를 남겨 두셨어요"],["“금요일에 여기 같이 갈래?”","A","새 가게 소식에 날짜까지 붙여 보내셨어요"]]},
+    {q:"“근데 우리 토요일에 데이트한 거 맞지?”",tag:"데이트였냐는 질문",o:[["“다음에도 둘이 보면 알려 줄게”","I","대답을 다음 약속에 슬쩍 끼워 두셨어요"],["“응 난 그럴 생각으로 나갔어”","D","드디어 영화표 두 장에 데이트라는 이름을 붙이셨어요"]]}
   ],
-  passive:{a:"W",d:"I"},
-  key:(c)=>(c.A>=c.W?"A":"W")+(c.D>=c.I?"D":"I"),
+  key:c=>(c.A>c.W?"A":"W")+(c.D>c.I?"D":"I"),
   results:{
-    AD:{n:"일단 말하고 보는 쪽",l:["읽씹 당해도 '바쁜가 보다' 하고 하나 더 보내요","밀당하다 답답해서 그냥 전화해요","차여도 사흘이면 멀쩡해요"],g:"WD",b:"WI"},
-    AI:{n:"말 대신 몸이 먼저 가는 쪽",l:["'밥 먹었어?'가 사실상 고백이에요","'지나가다 샀어'를 자주 쓰는데 안 지나갔어요","상대가 눈치 없으면 혼자 서운해해요"],g:"WD",b:"AD"},
-    WD:{n:"시작만 누가 해주면 되는 쪽",l:["썸 땐 조용한데 사귀면 사람이 바뀌어요","'먼저 연락 좀 해주지' 생각만 백 번 해요","한번 정을 주면 오래 가요"],g:"AD",b:"WI"},
-    WI:{n:"혼자 시작해서 혼자 끝내는 쪽",l:["답장 한 줄을 30분 고쳐 써요","스토리는 제일 먼저 보는데 좋아요는 안 눌러요","'그때 말할걸'이 몇 개 있어요"],g:"AI",b:"AD"}
+    AD:{n:"고백까지 예매 완료",l:["약속을 먼저 잡고, 왜 만나고 싶은지도 말하는 쪽이에요","친구가 답장 좀 같이 고르자고 할 때쯤 이미 전송을 끝내셨겠어요"],prompt:"먼저 보자고 한 날, 마음도 같이 말하시겠어요?"},
+    AI:{n:"말로는 우연, 지도엔 별표",l:["만날 핑계는 먼저 만드는데 속마음은 슬쩍 빼 두세요","‘지나가다 봤어’라는 그 가게, 집에 가는 길에서 몇 정거장인가요?"],prompt:"친구가 지도 즐겨찾기를 보면 바로 눈치챌까요?"},
+    WD:{n:"선톡 대기, 답장은 고백",l:["상대가 먼저 운을 떼면 그다음엔 숨길 게 별로 없으세요","‘자?’ 두 글자만 오면 꺼낼 말이 한 화면쯤 될 것 같아요"],prompt:"두 분 다 먼저 오는 톡을 기다리면 누가 먼저 포기할까요?"},
+    WI:{n:"친구들만 아는 로맨스",l:["상대가 한발 다가오기를 기다리고, 대답에도 여지를 남겨 두세요","둘 사이에 오간 건 두 줄인데 친구랑 해석하다가 밤이 새겠어요"],prompt:"친구가 대신 딱 한 줄만 보내 준다면 어떤 말이 좋을까요?"}
   }
 };
-
-
+function recall(a){return a.it.o.find(o=>o[1]===a.v)[2]}
+function hitLine(a){return "‘"+a.it.tag+"’에서 가장 오래 머무셨어요 · "+(a.ms/1000).toFixed(1)+"초"}
+const friendType=PICK.param("r");
+function together(){
+  if(!Object.hasOwn(TEST.results,friendType))return "";
+  if(friendType===curKey)return "친구와 같은 결과예요 ㆍ 두 분 다 영화표 얘기에 같은 답장을 고르셨을까요?";
+  return "친구는 ‘"+TEST.results[friendType].n+"’예요 ㆍ 두 분 중 먼저 만나자고 하는 쪽은 누구인가요?";
+}
+function result(){
+  const c={A:0,W:0,D:0,I:0};ans.forEach(a=>c[a.v]++);
+  curKey=TEST.key(c);setUrl();
+  const slow=ans.slice().sort((x,y)=>y.ms-x.ms)[0];
+  const other=ans.find(a=>a!==slow&&curKey.includes(a.v)&&"AW".includes(a.v)!=="AW".includes(slow.v));
+  return {slow,other,r:TEST.results[curKey]};
+}
 const $=id=>document.getElementById(id);
-let i=0,ans=[],t0=0,raf=0,lock=false,curKey="";
-function setUrl(q){try{history.replaceState(null,"",location.pathname)}catch(e){}}
+let i=0,ans=[],t0=0,lock=false,curKey="";
+function setUrl(){try{history.replaceState(null,"",location.pathname)}catch(e){}}
 function shareUrl(){try{if(location.protocol.startsWith("http"))return location.origin+location.pathname.replace(/[^/]*$/,"")+"?r="+curKey}catch(e){}return ""}
 function show(id){document.querySelectorAll(".screen").forEach(s=>s.classList.remove("on"));$(id).classList.add("on");window.scrollTo(0,0)}
 function toast(m){$("toast").textContent=m;$("toast").classList.add("on");setTimeout(()=>$("toast").classList.remove("on"),1800)}
-function buzz(p){try{navigator.vibrate&&navigator.vibrate(p)}catch(e){}}
+function buzz(p){try{if(navigator.userActivation?.hasBeenActive)navigator.vibrate?.(p)}catch(e){}}
 
 function start(){track("start");i=0;ans=[];show("s-quiz");ask()}
 function ask(){
@@ -156,74 +173,37 @@ function ask(){
   it.o.forEach(([tx,v])=>{const b=document.createElement("button");b.className="ch";b.textContent=tx;b.onclick=()=>pick(v,b);$("choices").appendChild(b)});
   t0=performance.now();
 }
-function tick(){
-  const el=performance.now()-t0;
-  $("line").style.transform="scaleX("+Math.max(0,1-el/TEST.limit)+")";
-  if(el>TEST.limit*.6)$("line").classList.add("hurry");
-  if(el>=TEST.limit)return miss();
-  raf=requestAnimationFrame(tick);
-}
 function pick(v,b){
-  if(lock)return;lock=true;cancelAnimationFrame(raf);
-  const it=TEST.questions[i];ans.push({v,ms:performance.now()-t0,q:it.q,miss:false});buzz(10);
+  if(lock)return;lock=true;
+  const it=TEST.questions[i];ans.push({v,ms:performance.now()-t0,it});buzz(10);
   [...$("choices").children].forEach(c=>c.classList.add(c===b?"pick":"fade"));
   setTimeout(next,180);
 }
-function miss(){
-  lock=true;const it=TEST.questions[i];ans.push({v:TEST.passive[it.ax],ms:TEST.limit,q:it.q,miss:true});buzz([25,40,25]);
-  $("choices").classList.add("miss");setTimeout(()=>$("choices").classList.remove("miss"),300);
-  setTimeout(next,380);
-}
 function next(){i++;i<TEST.questions.length?ask():finish()}
-function finish(){track("finish");
-  $("line").style.display="none";show("s-wait");
-  const c={};ans.forEach(a=>c[a.v]=(c[a.v]||0)+1);["A","W","D","I"].forEach(k=>c[k]=c[k]||0);
-  curKey=TEST.key(c);setUrl("?r="+curKey);
-  const done=ans.filter(a=>!a.miss),slow=done.slice().sort((x,y)=>y.ms-x.ms)[0],misses=ans.filter(a=>a.miss);
-  setTimeout(()=>{buzz([15,60,15]);render(curKey,slow,misses)},1600);
-}
-function hitLine(slow,misses){
-  if(misses.length>=3)return "10개 중에 <u>"+misses.length+"개</u>를 못 골랐어요<br>연애에선 그게 제일 큰 답이에요";
-  if(misses.length)return "<u>'"+misses[0].q+"'</u>에서 아무것도 못 눌렀어요"+(slow&&slow.ms>1500?"<br>그리고 <u>'"+slow.q+"'</u>에선 "+(slow.ms/1000).toFixed(1)+"초 멈췄고요":"");
-  if(slow&&slow.ms>1800)return "<u>'"+slow.q+"'</u>에서 "+(slow.ms/1000).toFixed(1)+"초 멈췄어요<br>이 질문에서 가장 오래 고민하셨어요";
-  return "10개 다 1.8초 안에 골랐어요<br>고민을 별로 안 하는 편이네요";
-}
-function render(key,slow,misses){
-  const r=TEST.results[key];
-  $("hit").innerHTML=hitLine(slow,misses);
-  $("tname").textContent=r.n;
-  $("list").innerHTML=r.l.map(x=>"<p>"+x+"</p>").join("");
-  $("match").innerHTML="잘 맞는 사람 <b>"+TEST.results[r.g].n+"</b><br>만나면 피곤한 사람 <b>"+TEST.results[r.b].n+"</b>";
+function finish(){
+  track("finish");
+  const {slow,other,r}=result();
+  $("hit").textContent=r.n;
+  $("tname").textContent=hitLine(slow);
+  $("list").replaceChildren(...[recall(slow),recall(other),...r.l].map(line=>{const p=document.createElement("p");p.textContent=line;return p}));
+  $("match").textContent=together()||r.prompt;
   PICK.renderNext($("nexts"));
   document.title="나는 '"+r.n+"' | 연애 직감 테스트";
   show("s-result");
-  [...$("s-result").children].forEach((el,k)=>setTimeout(()=>el.classList.add("show"),k*260));
+  [...$("s-result").children].forEach((el,k)=>setTimeout(()=>el.classList.add("show"),k*90));
 }
-function fromFriend(key){const r=TEST.results[key];if(!r)return;const [a,b]=TEST.fromFriend(r.n);$("pre").textContent="친구 결과 도착";$("hook").innerHTML=a+"<br>"+b;$("go").textContent="나도 해보기"}
+function fromFriend(key){const r=TEST.results[key];if(!r)return;const [a,b]=TEST.fromFriend(r.n);$("pre").textContent="친구 결과 도착";$("hook").innerHTML=a+"<br>"+b;$("go").textContent="나도 답장 고르기"}
 
 $("go").onclick=()=>{buzz(10);start()};
 $("share").onclick=()=>{track("share");
-  const url=shareUrl(),txt=TEST.share($("tname").textContent);
+  const url=shareUrl(),txt=TEST.share($("hit").textContent);
   if(!url)return toast("공유는 사이트에서 열었을 때 돼요");
-  try{navigator.share?navigator.share({text:txt,url}).catch(()=>{}):copyText(txt+" "+url)}catch(e){toast("여기선 공유가 막혀 있어")}
+  try{navigator.share?navigator.share({text:txt,url}).catch(()=>{}):copyText(txt+" "+url)}catch(e){toast("여기서는 공유가 막혀 있어요")}
 };
 $("copy").onclick=()=>{track("copy");const url=shareUrl();if(!url)return toast("링크는 사이트에서 열었을 때 돼요");copyText(url)};
 function copyText(t){try{navigator.clipboard.writeText(t).then(()=>toast("복사됐어요"),()=>toast("여기서는 복사가 막혀 있어요"))}catch(e){toast("여기서는 복사가 막혀 있어요")}}
-$("save").onclick=()=>{track("save");
-  try{
-    const W=1080,H=1920,c=document.createElement("canvas");c.width=W;c.height=H;const x=c.getContext("2d");
-    x.fillStyle="#000";x.fillRect(0,0,W,H);x.fillStyle="#fff";x.textAlign="left";
-    x.font="600 40px sans-serif";x.fillStyle="#777";x.fillText("연애 직감 테스트",90,260);
-    x.fillStyle="#fff";x.font="800 72px sans-serif";
-    let y=wrap(x,$("hit").textContent,90,420,900,100);
-    x.font="600 40px sans-serif";x.fillStyle="#777";x.fillText("그래서 나는",90,y+160);
-    x.fillStyle="#fff";x.font="800 64px sans-serif";wrap(x,$("tname").textContent,90,y+250,900,84);
-    x.font="700 40px sans-serif";x.fillStyle="#777";x.fillText("너는 몇 초 멈출 것 같아?",90,1760);
-    const a=document.createElement("a");a.download="연애직감.png";a.href=c.toDataURL("image/png");a.click();toast("저장됐어요");
-  }catch(e){toast("여기서는 저장이 막혀 있어요")}
-};
-function wrap(x,t,lx,y,max,lh){let line="";for(const w of t.split("")){const s=line+w;if(x.measureText(s).width>max){x.fillText(line,lx,y);line=w;y+=lh}else line=s}x.fillText(line,lx,y);return y}
-$("again").onclick=()=>{track("retry");setUrl("");$("s-result").querySelectorAll(".show").forEach(e=>e.classList.remove("show"));show("s-start")};
+$("save").onclick=()=>PICK.saveImage([{t:"연애 직감 테스트",size:45},{t:$("hit").textContent,size:84,gap:48},{t:$("tname").textContent,size:48,gap:52},{t:TEST.results[curKey].prompt,size:48,gap:56}],"love");
+$("again").onclick=()=>{track("retry");setUrl();$("s-result").querySelectorAll(".show").forEach(e=>e.classList.remove("show"));show("s-start")};
 
 let p=null;try{p=new URLSearchParams(location.search).get("r")}catch(e){}
 if(Object.hasOwn(TEST.results,p))fromFriend(p);

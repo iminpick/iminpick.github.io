@@ -2,34 +2,43 @@
 <html lang="ko">
 <head>
 <meta charset="UTF-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-MMf9z50cFiqVL6ROvB0INYQXTQDfFpaHfPjsjidJDRI='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-fbO5lrzFQbIquzXPViITfe2yI16keyCpUIpA88pr/VY='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex,nofollow">
+<meta property="og:image" content="https://iminpick.github.io/assets/cards/spell.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<link rel="canonical" href="https://iminpick.github.io/spell/">
+<meta property="og:url" content="https://iminpick.github.io/spell/">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>맞춤법 10문제, 몇 개 맞힐 수 있을까요?</title>
-<meta name="description" content="메시지에 자주 쓰는 표현 10개를 골랐어요">
-<meta property="og:title" content="맞춤법 10문제, 몇 개 맞힐 수 있을까요?">
-<meta property="og:description" content="메시지에 자주 쓰는 표현 10개를 골랐어요">
-<link rel="stylesheet" href="../assets/core.css">
+<title>맞춤법 10문제, 몇 개 맞히실까요?</title>
+<meta name="description" content="친구에게 보내는 메시지 열 개예요 자동 완성 없이 빈칸을 채워 보세요">
+<meta property="og:title" content="맞춤법 10문제, 몇 개 맞히실까요?">
+<meta property="og:description" content="친구에게 보내는 메시지 열 개예요 자동 완성 없이 빈칸을 채워 보세요">
+<link rel="stylesheet" href="../assets/core.css?v=f71ccc77c4">
 <style>
 :root{--a:#ffffff;--aon:#000}
 .q{margin:36px 0 6px}
 #ctx{font-size:14px;color:#666;margin-bottom:auto;min-height:20px}
 .tname{font-size:24px;font-weight:800;margin-top:30px}
-.senior .big{font-size:34px}.senior .ch{font-size:24px;padding:24px 20px}.senior .small{font-size:17px}.senior .list p{font-size:19px}
+.senior .big{font-size:34px}.senior .ch{font-size:24px;padding:24px 20px}.senior .small{font-size:17px}
+        .recall{margin:18px 0 0;font-size:19px;line-height:1.5}.recall summary{cursor:pointer;font-weight:700;padding:12px 0}
+        .recall p{padding:13px 0;border-top:1px solid #444}.recall small{font-size:17px;color:#ceced4}.recall b{color:#ffcf80;text-decoration:underline}
 </style>
-<link rel="stylesheet" href="../assets/pick.css">
+<link rel="stylesheet" href="../assets/pick.css?v=33bcac4d8d">
 </head>
 <body class="senior">
-<div class="tline" id="tl" style="display:none"></div>
-<div class="app">
+
+<div class="app quick">
 <section class="screen on" id="s-start">
-  <p class="small" id="pre">맞춤법 퀴즈</p>
-  <h1 class="big" id="hook" style="margin-top:14px">헷갈리는 맞춤법<br>10개를 풀어보세요</h1>
-  <p class="small" style="margin-top:16px">시간 제한은 없어요<br>천천히 골라도 돼요</p>
-  <div style="margin-top:auto"><button class="go" id="go">시작</button></div>
+  <p class="small" id="pre">맞춤법 퀴즈 · 10문제</p>
+  <h1 class="big" id="hook" style="margin-top:14px">보내기 직전에<br>한 번 더 보시나요?</h1>
+  <p class="small" id="intro" style="margin-top:16px">친구에게 보내는 메시지 열 개예요<br>자동 완성 없이 빈칸을 채워 보세요</p>
+  <div id="guess" hidden><h2 id="guessQ"></h2><div id="optsGuess" class="choices"></div><p id="revealGuess" role="status"></p></div>
+  <div style="margin-top:auto"><button class="go" id="go">시작하기</button></div>
 </section>
 <section class="screen" id="s-quiz">
-  <span class="count" id="count"></span>
+  <span class="count" id="count"></span><div class="progress"><i id="steps"></i></div>
   <h2 class="big q" id="q"></h2>
   <p id="ctx"></p>
   <div class="choices" id="choices"></div>
@@ -38,48 +47,49 @@
 <section class="screen reveal" id="s-result">
   <p class="small">결과</p>
   <p class="hit" id="hit"></p>
+  <div id="compare" role="status" hidden></div>
   <div id="extra"></div>
   <p class="tname" id="tname"></p>
   <div class="list" id="list"></div>
 
-  <div><button class="go" id="share">가족 단톡방에 보내기</button><div class="row"><button class="sub" id="save">이미지 저장</button><button class="sub" id="copy">링크 복사</button></div></div>
+  <div><button class="go" id="share">친구에게 빈칸 문제 보내기</button><div class="row"><button class="sub" id="save">이미지 저장</button><button class="sub" id="copy">링크 복사</button></div></div>
+  <section class="challenge" id="challenge" hidden>
+    <strong>친구가 내 답을 맞힐까요?</strong>
+    <p id="hintQ"></p><p id="hintA"></p>
+    <button class="sub" id="invite">한 문제만 보내기 ↗</button>
+    <small>이 문제에서 고른 답 하나만 링크에 담겨요</small>
+  </section>
   <div class="next" id="next"></div>
   <button class="again" id="again">다시 하기</button>
-  <p class="foot">재미로 푸는 퀴즈예요<br>답은 저장하지 않아요</p>
+  <p class="foot">시간 제한은 없어요<br>고른 답은 저장하지 않아요</p>
 </section>
 </div>
-<script src="../assets/core.js"></script>
-<script src="../assets/quick.js"></script>
+<script src="../assets/core.js?v=5de8d37f04"></script>
+<script src="../assets/quick.js?v=37ee69e628"></script>
 <script>
 
-const Y={ok:true},N={ok:false},fs=PICK.param("s");
-const validScore = /^(?:[0-9]|10)$/.test(fs);
+const fs=PICK.param("s"),validScore=/^(?:[0-9]|10)$/.test(fs);
+const deck=[["___에 만나서 반가웠어", "오랜만", "오랫만", "‘오래간만’을 줄이면 ‘오랜만’이에요"], ["그거 ___ 끝났어", "금세", "금새", "‘금시에’를 줄인 말이라 ‘금세’예요"], ["여행까지 ___ 남았어?", "며칠", "몇일", "날짜나 날수를 물을 때는 ‘며칠’로 적어요"], ["내일 연락___", "할게", "할께", "약속하는 말은 소리와 달리 ‘-ㄹ게’로 적어요"], ["이번 일에서 네 ___이 커", "역할", "역활", "맡은 일을 뜻하는 말은 ‘역할’이에요"], ["이거 먹어도 ___?", "돼", "되", "‘되어’로 바꿔 보세요, ‘먹어도 되어?’가 돼요"], ["아직 밥 ___ 먹었어", "안", "않", "‘안 먹었어’와 ‘먹지 않았어’를 나란히 기억해 보세요"], ["___일로 전화했어?", "웬", "왠", "‘어찌 된 일’은 ‘웬일’이라고 써요"], ["나 이제 ___?", "어떡해", "어떻해", "‘어떻게 해’를 줄여서 ‘어떡해’라고 해요"], ["내 ___은 우리 가족이 건강하게 지내는 거야", "바람", "바램", "무언가를 바라는 마음은 ‘바람’이에요"]],levels=[["자동 완성 휴가 중", "오늘은 열 문장을 전부 새로 고쳐 쓸 수 있어요"], ["보내기 전 수정 중", "입으로 읽으면 멀쩡한데 손으로 쓰면 헷갈리는 말들이에요"], ["지웠다 썼다", "절반은 이미 맞히셨어요, 나머지는 실제 메시지로 다시 볼까요?"], ["단톡방 교정반", "몇 글자만 다듬으면 열 문장을 바로 보내셔도 되겠어요"], ["한 글자만 다시", "딱 한 문장만 고치면 돼요, 어디였는지 기억나세요?"], ["인간 자동 완성", "오늘은 휴대폰이 고쳐 주기 전에 열 번 다 맞히셨어요"]],topic="맞춤법",challenge="너도 자동 완성 없이 해 봐!";
+const hints=new Map(deck.map(([q,yes,no,hint])=>[q,hint]));
 quickTest({id:"spell",limit:0,shuffle:true,feedback:true,
- friend:()=>validScore?["보낸 사람은 "+fs+"개 맞혔대요","몇 개 맞힐 수 있을까요?"]:null,
- questions:[
-  {q:"___에 만나서 반가웠어",o:[["오랜만",Y],["오랫만",N]]},
-  {q:"그거 ___ 끝났어",o:[["금세",Y],["금새",N]]},
-  {q:"여행까지 ___ 남았어?",o:[["며칠",Y],["몇일",N]]},
-  {q:"내일 연락___",o:[["할게",Y],["할께",N]]},
-  {q:"이번 일에서 네 ___이 커",o:[["역할",Y],["역활",N]]},
-  {q:"이거 먹어도 ___?",o:[["돼",Y],["되",N]]},
-  {q:"아직 밥 ___ 먹었어",o:[["안",Y],["않",N]]},
-  {q:"___일로 전화했어?",o:[["웬",Y],["왠",N]]},
-  {q:"나 이제 ___?",o:[["어떡해",Y],["어떻해",N]]},
-  {q:"내 ___은 우리 가족이 건강하게 지내는 거야",o:[["바람",Y],["바램",N]]}
- ],
+ friend:()=>validScore?["보낸 분은 "+fs+"개 맞혔어요",+fs===10?"함께 만점에 도전해 볼까요?":"어느 문장에서 갈릴까요?"]:null,
+ questions:deck.map(([q,yes,no])=>({q,o:[[yes,{ok:true}],[no,{ok:false}]]})),
  compute(a){
-  const right=a.filter(x=>x.data&&x.data.ok).length,wrong=a.filter(x=>!(x.data&&x.data.ok));
-  let name,lines;
-  if(right===10){name="맞춤법 만점";lines=["열 문장을 모두 맞히셨어요","‘금세’가 어떤 말의 줄임말인지 아세요?","‘금시에’를 줄여서 ‘금세’라고 써요"]}
-  else if(right>=8){name="맞춤법 지킴이";lines=["헷갈린 표현만 아래에 모았어요","다음에 메시지를 보낼 때 떠올려 보세요"]}
-  else if(right>=5){name="절반 이상 맞혔어요";lines=["화살표 뒤에 올바른 표현을 적어 뒀어요","한 번 소리 내어 읽어 보세요"]}
-  else{name="오늘의 맞춤법 복습";lines=["소리만 듣고는 구별이 어려운 표현이 있어요","화살표 뒤에 올바른 표현을 적어 뒀어요"]}
-  const wl=wrong.map(x=>"'"+(x.pick||"선택 안 함")+"' → <b>'"+x.otherText[x.others.findIndex(o=>o&&o.ok)]+"'</b>");
-  return {hit:"10개 중 <u>"+right+"개</u> 맞혔어요",name,lines,
-   html:wl.length?'<div class="list"><p style="color:#888;border:0">틀린 것</p>'+wl.map(x=>"<p>"+x+"</p>").join("")+"</div>":"",
-   q:"?s="+right,share:"맞춤법 10문제 중에 "+right+"개 맞혔어요 ㅎㅎ 몇 개 맞히실지 궁금해요",
-   img:[{t:"맞춤법 10문제",size:46,weight:700,color:"#888"},{t:right+"개 맞힘",size:150,gap:40},{t:name,size:70,gap:20},{t:"몇 개 맞힐 수 있을까요?",size:48,weight:700,color:"#ccc",gap:80}]};
+  const wrong=a.filter(x=>!x.data.ok),right=a.length-wrong.length;
+  const [name,reaction]=levels[right===10?5:right===9?4:right>=7?3:right>=5?2:right>=1?1:0];
+  const lines=[reaction],recall=wrong.length?wrong:a;
+  const one=recall.reduce((m,x)=>x.ms>m.ms?x:m);
+  const compareText=!validScore?"":right===+fs?"같은 점수예요, 같은 문장에서 멈칫했을까요?":"보낸 분과 "+Math.abs(right-fs)+"개 차이예요";
+  const review=wrong.map(x=>{
+   const correct=x.otherText[x.others.findIndex(o=>o.ok)];
+   return '<p>'+x.q.replace("___","<b>"+correct+"</b>")+'<br><small>고른 답 ‘'+x.pick+'’ · '+hints.get(x.q)+'</small></p>';
+  }).join("");
+  if(!wrong.length)lines.push("이번엔 빈칸을 가리고 친구에게 내 보세요<br>“"+one.q+"”");
+  else lines.push("다시 볼 문장에서 굵은 글씨를 가리고 한 번 더 맞혀 보세요");
+  return {hit:"10개 중 <u>"+right+"개</u> 맞혔어요",name,lines,compareText,
+   html:review?'<details class="recall"'+(wrong.length<=2?' open':'')+'><summary>다시 볼 문장 '+wrong.length+'개</summary>'+review+'</details>':"",
+   q:"?s="+right,share:topic+" "+right+"/10! “"+one.q+"” 이 빈칸에 뭐가 들어갈까? "+challenge,
+   img:[{t:topic+" 10문제",size:46,weight:700,color:"#ccc"},{t:right+"개 정답",size:124,gap:32},{t:name,size:68,gap:20},{t:one.q,size:57,gap:64},{t:challenge,size:46,weight:700,color:"#ccc",gap:64}]};
  }});
 
 </script>

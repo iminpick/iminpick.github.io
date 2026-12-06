@@ -2,54 +2,54 @@
 <html lang="ko">
 <head>
 <meta charset="UTF-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-CB78BbW4/Em2/3n5p4Huy+2HPC/a9VkFRrOImpyFhQc='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-IQ+hHIk/5TSWYO4ZNq6kIwN8WguErEcpIB+Pu/gMufw='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex,nofollow">
+<meta property="og:image" content="https://iminpick.github.io/assets/cards/photo.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<link rel="canonical" href="https://iminpick.github.io/photo/">
+<meta property="og:url" content="https://iminpick.github.io/photo/">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>사진첩에 딱 한 장만 남긴다면?</title>
-<meta name="description" content="누구와 언제 셔터를 누를지 여섯 번 골라 보세요, 사진 파일은 필요 없어요">
-<meta property="og:title" content="사진첩에 딱 한 장만 남긴다면?">
-<meta property="og:description" content="누구와 언제 셔터를 누를지 여섯 번 골라 보세요, 사진 파일은 필요 없어요">
-<link rel="stylesheet" href="../assets/core.css">
+<title>친구끼리 사진 찍을 때 내 역할은?</title>
+<meta name="description" content="“너도 나처럼 찍어 달라고!” 오늘 같이 간 친구와 사진 취향을 맞춰 보세요">
+<meta property="og:title" content="친구끼리 사진 찍을 때 내 역할은?">
+<meta property="og:description" content="“너도 나처럼 찍어 달라고!” 오늘 같이 간 친구와 사진 취향을 맞춰 보세요">
+<link rel="stylesheet" href="../assets/core.css?v=f71ccc77c4">
 <style>
 :root{--a:#ffc1d9;--aon:#101010}
 .q{margin:36px 0 6px}
 #ctx{font-size:14px;color:#666;margin-bottom:auto;min-height:20px}
 .tname{font-size:24px;font-weight:800;margin-top:30px}
 
-.hobby-art{display:block;position:relative;isolation:isolate;overflow:hidden;aspect-ratio:2.5;
-  width:100%;max-height:175px;margin:28px 0;border-radius:16px}
-.hobby-art::before,.hobby-art::after{content:"";position:absolute}
-#ctx{color:#bcbcbc;margin:6px 0 auto;padding-bottom:22px}
+#s-quiz #count,#s-quiz .progress{order:-2}
+#s-quiz #ctx{order:-1;margin:20px 0 0;padding:11px 14px;border-left:3px solid var(--a);
+  background:#1b1b21;color:#e4e4ed;line-height:1.6;font-size:15px;white-space:pre-line}
+#s-quiz #ctx:empty{display:none}
+#s-quiz .q{margin:18px 0 auto;padding-bottom:26px;font-size:clamp(25px,7.5vw,30px)}
+#s-result .tname:empty{display:none}
+#s-result .hit{font-size:clamp(25px,6.8vw,29px)}
+#s-result .list p:first-child{color:var(--a);font-weight:700}
 #count{color:var(--a);letter-spacing:1px}
 #s-start .small{color:#bcbcbc}
 #s-start #pre{color:var(--a);font-weight:700}
 #s-result .list p{word-break:keep-all;overflow-wrap:anywhere}
-@media(max-height:590px){.hobby-art{max-height:100px;margin:18px 0}}
-
-.hobby-art{background:linear-gradient(#382964,#cb6790 75%,#ffb898)}
-.hobby-art::before{width:43%;aspect-ratio:1;left:11%;top:9%;border-radius:50%;
-  border:3px solid #ffdfa4;box-shadow:0 0 16px #faa1c588,inset 0 0 14px #ffb4a074;
-  background:radial-gradient(circle,#fff1b8 0 6%,transparent 7%),
-  repeating-conic-gradient(from 0deg,#ffeec5 0deg 1.6deg,transparent 2deg 30deg)}
-.hobby-art::after{inset:0;background:radial-gradient(circle at 78% 26%,#fffad5 0 6%,transparent 6.3%),
- linear-gradient(70deg,transparent 31%,#2c2044 31% 32%,transparent 32%),
- linear-gradient(-70deg,transparent 61%,#2c2044 61% 62%,transparent 62%),
- linear-gradient(transparent 87%,#281e3d 87%)}
 
 </style>
-<link rel="stylesheet" href="../assets/pick.css">
+<link rel="stylesheet" href="../assets/pick.css?v=33bcac4d8d">
 </head>
 <body class="hobby">
-<div class="tline" id="tl" style="display:none"></div>
-<div class="app">
+
+<div class="app quick">
 <section class="screen on" id="s-start">
-  <p class="small" id="pre">축제 사진 취향 테스트</p>
-  <h1 class="big" id="hook" style="margin-top:14px">축제에서 찍은 사진을<br>한 장만 남긴다면요?</h1>
-  <p class="small" style="margin-top:16px">누구와 언제 셔터를 누를지 여섯 번 골라 보세요, 사진 파일은 필요 없어요<span class="hobby-art" aria-hidden="true"></span></p>
-  <div style="margin-top:auto"><button class="go" id="go">시작</button></div>
+  <p class="small" id="pre">놀이공원 사진 품앗이</p>
+  <h1 class="big" id="hook" style="margin-top:14px">친구는 인생샷 80장<br>저는 발목이 잘렸어요</h1>
+  <p class="small" id="intro" style="margin-top:16px">“너도 나처럼 찍어 달라고!” 오늘 같이 간 친구와 사진 취향을 맞춰 보세요</p>
+  <div id="guess" hidden><h2 id="guessQ"></h2><div id="optsGuess" class="choices"></div><p id="revealGuess" role="status"></p></div>
+  <div style="margin-top:auto"><button class="go" id="go">시작하기</button></div>
 </section>
 <section class="screen" id="s-quiz">
-  <span class="count" id="count"></span>
+  <span class="count" id="count"></span><div class="progress"><i id="steps"></i></div>
   <h2 class="big q" id="q"></h2>
   <p id="ctx"></p>
   <div class="choices" id="choices"></div>
@@ -58,54 +58,77 @@
 <section class="screen reveal" id="s-result">
   <p class="small">결과</p>
   <p class="hit" id="hit"></p>
+  <div id="compare" role="status" hidden></div>
   <div id="extra"></div>
   <p class="tname" id="tname"></p>
   <div class="list" id="list"></div>
 
-  <div><button class="go" id="share">같이 사진 찍을 친구에게 보내기</button><div class="row"><button class="sub" id="save">이미지 저장</button><button class="sub" id="copy">링크 복사</button></div></div>
+  <div><button class="go" id="share">제 사진 찍어 준 친구에게 보내기</button><div class="row"><button class="sub" id="save">이미지 저장</button><button class="sub" id="copy">링크 복사</button></div></div>
+  <section class="challenge" id="challenge" hidden>
+    <strong>친구가 내 답을 맞힐까요?</strong>
+    <p id="hintQ"></p><p id="hintA"></p>
+    <button class="sub" id="invite">한 문제만 보내기 ↗</button>
+    <small>이 문제에서 고른 답 하나만 링크에 담겨요</small>
+  </section>
   <div class="next" id="next"></div>
   <button class="again" id="again">다시 하기</button>
-  <p class="foot">취향에 따라 달라지는 가벼운 테스트예요</p>
+  <p class="foot">결과 링크를 받은 친구가 끝까지 하면 두 분의 결과가 함께 나와요</p>
 </section>
 </div>
-<script src="../assets/core.js"></script>
-<script src="../assets/quick.js"></script>
+<script src="../assets/core.js?v=5de8d37f04"></script>
+<script src="../assets/quick.js?v=37ee69e628"></script>
 <script>
 
-const outcomes = [["웃다가 흔들린 얼굴", "사진 끝에 잘린 손 하나만 봐도 누가 무슨 농담을 했는지 기억나요", "친구와 이 사진에 어울리는 한마디를 따로 적어 비교해 보세요"], ["조명 아래 우리 둘", "조명이 가장 예쁜 자리까지 친구를 데려와서 드디어 마음에 드는 한 장을 건졌어요", "다음에는 같은 자리에서 서로의 사진을 한 장씩 찍어 보세요"], ["비에 번진 불빛", "젖은 바닥 위에서 관람차가 한 번 더 돌았어요, 발걸음이 멈춘 딱 그 순간이 남았어요", "다음엔 축제에서 제일 조용했던 곳도 한 장 남겨 보세요"], ["엽서가 된 관람차", "관람차 칸 사이에 달이 쏙 들어왔어요, 한 바퀴를 기다린 보람이 있네요", "지금 찍은 풍경에 동네 이름을 붙이면 축제 포스터가 되겠어요"]];
+const outcomes = [["단톡방 짤 전속 기사", "친구가 지워 달라던 사진을 본인이 제일 많이 써요, 특히 ‘퇴근하고 싶다’는 말 대신요", "네 폰에 있는 내 이상한 사진부터 세어 봐 ㅋㅋ 넌 뭐 나와?"], ["친구 프사 무급 실장님", "친구가 ‘나 오늘 좀 괜찮다’고 하네요, 바닥에 쪼그려 앉았던 무릎이 드디어 보상받았어요", "내가 네 프사 몇 번 바꿔 줬냐 ㅋㅋ 넌 내 발목 지켜 줄 거지?"], ["지나가던 오리 팬 계정", "같이 놀러 간 건 둘인데 오늘 사진에서 제일 자주 등장한 건 한쪽 발을 든 오리예요", "우리 놀러 가면 나보다 동물 사진 더 많은 거 너지?"], ["관람차 공식 사진사", "친구가 ‘와, 여기 어디야?’라고 물었어요, 사진 왼쪽 아래 작은 점이 그 친구예요", "내가 찍어 준 사진에서 너 찾을 수 있겠어?"]];
 const shared = PICK.param("r");
-const friendResult = /^[0-9]{1,2}$/.test(shared) ? outcomes[Number(shared)] : null;
+const friendId = /^(?:0|[1-9][0-9]?)$/.test(shared) && Number(shared) < outcomes.length
+  ? Number(shared) : -1;
+const questions = [{"q": "관람차 앞에 친구가 섰어요\u003cbr>“뭐가 제일 중요해?”", "ctx": "", "o": [["오늘 신은 새 신발까지 다 나오게 찍어요", 0], ["관람차 꼭대기까지 다 들어오게 찍어요", 1]]}, {"q": "친구가 어색하게 손가락으로 브이만 해요", "ctx": "", "o": [["웃긴 얘기 해 놓고 웃자마자 연사로 찍어요", 0], ["팔을 내리고 제 어깨 너머를 보라고 해요", 1]]}, {"q": "지나가던 오리 가족이 사진에 들어왔어요", "ctx": "", "o": [["오리 보고 입 벌린 친구 얼굴을 당겨 찍어요", 0], ["맨 뒤에 종종 걷는 새끼 오리까지 담아요", 1]]}, {"q": "이번엔 제 차례예요\u003cbr>친구가 찍어 준 유일한 한 장에 발목이 잘렸어요", "ctx": "", "o": [["웃겨서 일단 단톡방에 올려요", 0], ["친구를 그 자리에 세우고 예시 사진을 찍어 줘요", 1]]}, {"q": "불이 들어왔어요\u003cbr>지금 한 장 더 찍고 싶은 건요?", "ctx": "", "o": [["솜사탕을 수염처럼 붙인 친구요", 0], ["빗물에 거꾸로 비친 관람차요", 1]]}, {"q": "집에 가는 길에 친구가 물어요\u003cbr>“사진 언제 보내 줄 거야?”", "ctx": "", "o": [["지금 원본 80장을 한꺼번에 보내요", 0], ["딱 세 장만 골라서 색감까지 맞춰 보내요", 1]]}];
+const replies = [["신발은 아주 잘 나왔어요, 친구가 위에 관람차도 좀 넣어 달래요", "관람차는 딱 맞는데 친구가 자기 얼굴을 찾느라 화면을 키우고 있어요"], ["제일 활짝 웃은 사진에서만 눈을 꼭 감았어요", "친구 뒤에 줄 선 분들까지 같은 방향을 보고 계세요"], ["친구가 사진 보더니 입 다문 걸로 한 장 더 찍어 달래요", "새끼 오리가 제일 또렷하고 나머지는 다 흐려졌어요"], ["읽은 친구 셋이 발목 부분에 자기 신발 사진을 붙여 줬어요", "예시로 찍은 사진이 친구의 새 프로필이 됐어요"], ["친구가 사진 보내기 전에 수염만 지워 달래요", "사진을 뒤집어서 본 친구가 물웅덩이에 자기 얼굴도 있대요"]];
+replies.forEach((choices, index) => {
+  questions[index + 1].ctx = answers => choices[answers[index].data];
+});
 
-const questions = [{"q": "매표소 앞에서 카메라를 켰어요", "ctx": "", "o": [["팔찌를 채워 주는 친구의 손을 담아요", 0], ["입구에 걸린 알록달록한 깃발을 담아요", 1]]}, {"q": "회전목마가 한 바퀴 돌아와요", "ctx": "", "o": [["머리카락이 흩날릴 때 바로 찍어요", 0], ["흰 말이 정가운데 올 때까지 기다려요", 1]]}, {"q": "비가 살짝 내리기 시작해요", "ctx": "", "o": [["우산 하나를 같이 쓰는 친구들을 불러요", 0], ["물웅덩이에 비친 관람차를 찾아요", 1]]}, {"q": "줄지어 선 전구가 켜졌어요", "ctx": "", "o": [["켜지는 순간부터 연달아 찍어요", 0], ["빛이 별처럼 퍼지는 각도를 찾아요", 1]]}, {"q": "친구가 방금 찍은 사진을 보여 달래요", "ctx": "", "o": [["웃다가 눈을 꼭 감은 사진부터 보여 줘요", 0], ["아까 같이 타고 온 놀이기구를 보여 줘요", 1]]}, {"q": "출구 앞에서 마지막 한 장을 찍어요", "ctx": "", "o": [["걸으면서 뒤를 돌아 바로 찍어요", 0], ["간판이랑 달이 나란히 놓일 때 찍어요", 1]]}];
-questions[1].ctx = answers => answers[0].data ? "깃발 너머로 흰 말이 보여요" : "친구가 팔찌를 흔들며 지나가요";
-questions[5].ctx = answers => answers[4].data ? "관람차 불이 하나씩 꺼져요" : "친구가 출구에서 기다리고 있어요";
 quickTest({
   id: "photo",
   limit: 0,
   shuffle: true,
   questions,
   friend() {
-    if (!friendResult) return null;
-    return ["친구의 결과는 ‘" + friendResult[0] + "’", "같은 축제에서 어떤 장면을 찍을까요?"];
+    if (friendId < 0) return null;
+    return ["친구의 결과는 ‘" + outcomes[friendId][0] + "’", "서로 인생샷을 건질 수 있을까요?"];
   },
   compute(answers) {
     const picks = answers.map(answer => answer.data);
     const scenery = picks[0] + picks[2] + picks[4];
     const posed = picks[1] + picks[3] + picks[5];
     const result = (scenery >= 2 ? 2 : 0) + (posed >= 2 ? 1 : 0);
-    const personal = [];
-    const [title, ...details] = outcomes[result];
-    const lines = [...personal, ...details];
+    const personal = [
+      picks[3] ? "발목까지 나오게 찍는 법을 알려 주다가 친구 인생샷만 한 장 더 늘었어요"
+               : "내 사진에 없던 발목이 단톡방 친구들 덕에 세 쌍이나 생겼어요",
+      picks[5] ? "고르고 고른 세 장을 보냈더니 답장이 왔어요, “아까 그 이상한 건?”"
+               : "사진 80장을 보냈더니 친구가 그중 한 장에 답장을 달았어요, “이거 절대 올리지 마”"
+    ];
+    const [title, twist, challenge] = outcomes[result];
+    const lines = [...personal, twist];
+    let compareText = "";
+    if (friendId >= 0) {
+      const pair = ["두 분 다 찍는 걸 좋아해서 같이 나온 사진은 입장권 사진뿐이에요", "한 분은 웃을 준비가 됐는데 다른 분은 이미 연사를 끝내셨어요", "서로 예시 사진을 찍어 주다가 입구에서만 한 시간째예요", "한 분은 오리를, 한 분은 오리를 따라가는 친구를 찍고 있어요", "한 분이 포즈를 잡아 주시면 다른 분은 그 옆 오리를 찍으세요", "두 분의 사진첩을 합치니 오리 가족의 하루가 완성됐어요", "한 분이 찍은 엽서 같은 풍경에 다른 분이 친구 얼굴을 오려 붙였어요", "두 분 다 결과물은 마음에 드는데 서로 다리가 너무 아프대요", "둘이 찍은 사진을 합쳐 보니 놀이공원에 오리만 놀러 갔네요", "두 분이 같은 자리에 서서 관람차만 세 바퀴째 보고 계세요"];
+      const hi = Math.max(friendId, result), lo = Math.min(friendId, result);
+      const key = hi * (hi + 1) / 2 + lo;
+      compareText = pair[key];
+    }
     return {
-      hit: "사진첩에 남은 한 장은" + "<br><u>" + title + "</u>",
-      lines,
+      hit: "친구가 저장해 둔 내 이름은" + "<br><u>" + title + "</u>",
+      lines, compareText,
       q: "?r=" + result,
-      share: "난 축제 사진 중에 ‘{title}’ 남겼어, 너는 뭘 골랐어?".replace("{title}", title),
+      share: "나 ‘" + title + "’ 나왔어 ㅋㅋ " + challenge,
       img: [
-        {t: "축제 사진 취향 테스트", size: 46, color: "#ffc1d9"},
+        {t: "놀이공원 사진 품앗이", size: 46, color: "#ffc1d9"},
         {t: title, size: 82, gap: 48},
-        {t: lines[0], size: 46, weight: 600, gap: 58, color: "#eee"},
-        {t: "같은 축제에서 어떤 장면을 찍을까요?", size: 43, weight: 600, gap: 72, color: "#ffc1d9"}
+        {t: personal[0], size: 46, weight: 600, gap: 52, color: "#eee"},
+        {t: twist, size: 44, weight: 600, gap: 38, color: "#eee"},
+        {t: "서로 인생샷을 건질 수 있을까요?", size: 43, weight: 600, gap: 66, color: "#ffc1d9"}
       ]
     };
   }

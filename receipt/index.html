@@ -2,14 +2,20 @@
 <html lang="ko">
 <head>
 <meta charset="UTF-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-1INsr9ZHGsBL/djAqgrjg7jkDz+Vc3DA/0OT4NwX4nc='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-P6T2df53RH7X6uk5BlMWM7kcUZI9drJOvydqcheRdAw='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex,nofollow">
+<meta property="og:image" content="https://iminpick.github.io/assets/cards/receipt.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<link rel="canonical" href="https://iminpick.github.io/receipt/">
+<meta property="og:url" content="https://iminpick.github.io/receipt/">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>2026 연애 정산서</title>
 <meta name="description" content="일곱 장면을 고르면 가상의 감정 영수증이 나와요">
 <meta property="og:title" content="2026 연애 정산서">
 <meta property="og:description" content="일곱 장면을 고르면 가상의 감정 영수증이 나와요">
-<link rel="stylesheet" href="../assets/core.css">
+<link rel="stylesheet" href="../assets/core.css?v=f71ccc77c4">
 <style>
 :root{--a:#f4f1ea;--aon:#000}
 .q{margin:36px 0 6px}
@@ -21,19 +27,20 @@
 .rc .l{display:flex;justify-content:space-between;font-size:14px;padding:5px 0}.rc hr{border:0;border-top:1px dashed #999;margin:10px 0}
 .rc .tot{font-size:20px;font-weight:900}.bc{height:44px;margin-top:16px;background:repeating-linear-gradient(90deg,#111 0 2px,transparent 2px 4px,#111 4px 5px,transparent 5px 8px,#111 8px 11px,transparent 11px 12px)}
 </style>
-<link rel="stylesheet" href="../assets/pick.css">
+<link rel="stylesheet" href="../assets/pick.css?v=33bcac4d8d">
 </head>
 <body class="">
-<div class="tline" id="tl" style="display:none"></div>
-<div class="app">
+
+<div class="app quick">
 <section class="screen on" id="s-start">
   <p class="small" id="pre">연말 테스트</p>
-  <h1 class="big" id="hook" style="margin-top:14px">2026년,<br>감정에 얼마 썼을까요?</h1>
-  <p class="small" style="margin-top:16px">일곱 장면을 고르면 가상의 영수증이 나와요<br>금액은 재미로 붙인 값이에요</p>
-  <div style="margin-top:auto"><button class="go" id="go">시작</button></div>
+  <h1 class="big" id="hook" style="margin-top:14px">답장 기다린 시간도<br>영수증에 찍힐까요?</h1>
+  <p class="small" id="intro" style="margin-top:16px">연애 중이든 혼자든 일곱 장면을 골라 보세요<br>실제로 결제되지 않는 가상 영수증이에요</p>
+  <div id="guess" hidden><h2 id="guessQ"></h2><div id="optsGuess" class="choices"></div><p id="revealGuess" role="status"></p></div>
+  <div style="margin-top:auto"><button class="go" id="go">시작하기</button></div>
 </section>
 <section class="screen" id="s-quiz">
-  <span class="count" id="count"></span>
+  <span class="count" id="count"></span><div class="progress"><i id="steps"></i></div>
   <h2 class="big q" id="q"></h2>
   <p id="ctx"></p>
   <div class="choices" id="choices"></div>
@@ -42,43 +49,53 @@
 <section class="screen reveal" id="s-result">
   <p class="small">결과</p>
   <p class="hit" id="hit"></p>
+  <div id="compare" role="status" hidden></div>
   <div id="extra"></div>
   <p class="tname" id="tname"></p>
   <div class="list" id="list"></div>
 
-  <div><button class="go" id="share">영수증 공유하기</button><div class="row"><button class="sub" id="save">이미지 저장</button><button class="sub" id="copy">링크 복사</button></div></div>
+  <div><button class="go" id="share">친구에게 가상 영수증 보내기</button><div class="row"><button class="sub" id="save">이미지 저장</button><button class="sub" id="copy">링크 복사</button></div></div>
+  <section class="challenge" id="challenge" hidden>
+    <strong>친구가 내 답을 맞힐까요?</strong>
+    <p id="hintQ"></p><p id="hintA"></p>
+    <button class="sub" id="invite">한 문제만 보내기 ↗</button>
+    <small>이 문제에서 고른 답 하나만 링크에 담겨요</small>
+  </section>
   <div class="next" id="next"></div>
   <button class="again" id="again">다시 하기</button>
   <p class="foot">금액은 재미로 매긴 거예요<br>답은 저장하지 않아요</p>
 </section>
 </div>
-<script src="../assets/core.js"></script>
-<script src="../assets/quick.js"></script>
+<script src="../assets/core.js?v=5de8d37f04"></script>
+<script src="../assets/quick.js?v=37ee69e628"></script>
 <script>
 
 const fs=PICK.param("s"),W=n=>(n<0?"-":"")+Math.abs(n).toLocaleString("ko-KR")+"원";
-quickTest({id:"receipt",limit:0,
- friend:()=>/^[1-9][0-9]{0,2}000$/.test(fs)&&+fs>=44000&&+fs<=931000?["친구의 가상 영수증은 "+W(+fs)+"이에요","나는 얼마 나올까요?"]:null,
- questions:[
-  {q:"올해를 한 장면으로 고른다면?",o:[["둘이서 보낸 평범한 하루",["연애 유지비",320000]],["답장 하나에 설레던 날",["썸 유지비",180000]],["혼자여서 편했던 주말",["나만의 주말 이용료",90000]]]},
-  {q:"올해 제일 많이 한 것",o:[["카톡 답장 기다리기",["답장 대기료",45000]],["전 애인 근황 확인",["염탐 이용료",77000]],["혼자 영화 보기",["1인 관람권",14000]]]},
-  {q:"올해 연애 때문에 운 횟수",o:[["0번",["눈물 보관료",50000]],["몇 번",["눈물 처리비",30000]],["셀 수 없음",["눈물 대량 구매",120000]]]},
-  {q:"새벽에 보낸 카톡",o:[["없음",["자제력 할인",-20000]],["한두 번",["새벽 감성 요금",40000]],["지우고 싶은 게 있음",["이불킥 위약금",99000]]]},
-  {q:"크리스마스 계획",o:[["있음",["크리스마스 예약금",150000]],["없음",["캐롤 수신료",8000]],["알바함",["시급 위로금",-30000]]]},
-  {q:"올해 나한테 제일 잘한 일",o:[["안 맞는 사람 정리",["손절 수수료",0]],["나한테 돈 씀",["셀프 선물",65000]],["그냥 버틴 것",["버티기 수당",-50000]]]},
-  {q:"내년엔",o:[["연애할 거임",["2027 선결제",100000]],["나부터 챙길 거임",["자기관리 정기권",30000]],["모르겠음",["미정 보관료",10000]]]}
- ],
+const questions=[
+  {"q":"올해 달력에서 다시 열어 보고 싶은 날은요?","o":[["둘이 걷다가 막차를 놓친 날",["막차 반납권",320000]],["답장 한 줄에 밤새 웃던 날",["한 줄 무한 재생",180000]],["아무 약속도 없이 늦잠 잔 날",["이불 종일권",90000]]]},
+  {"q":"휴대폰을 켰어요, 뭐부터 보시나요?","o":[["혹시 몰라 또 연 대화창",["새로고침 이용료",45000]],["사진첩이 꺼내 준 작년 오늘",["추억 자동 갱신",77000]],["혼자 볼 영화의 가운데 좌석",["명당 독점권",14000]]]},
+  {"q":"영화에서 둘이 드디어 다시 만났어요","o":[["안 우는 척 콜라를 마셔요",["콜라 위장비",50000]],["옆 사람 눈치를 보다 같이 울어요",["눈물 동반권",30000]],["제 얘기도 아닌데 휴지를 또 뽑아요",["휴지 무한 리필",120000]]]},
+  {"q":"새벽에 “자?” 한 글자를 썼어요","o":[["쓰고 나니 졸려서 지웠어요",["전송 취소 할인",-20000]],["보내고 화면을 뒤집어 놨어요",["답장 대기표",40000]],["보내자마자 ‘삭제’부터 찾았어요",["이불킥 출장비",99000]]]},
+  {"q":"12월 저녁, 갑자기 눈이 내려요","o":[["밖에서 둘이 찍을 사진을 구상해요",["눈 내림 연출비",150000]],["창가에서 귤을 더 까요",["귤 껍질 처리비",8000]],["퇴근길이라 집으로 곧장 가요",["직행 귀가 할인",-30000]]]},
+  {"q":"올해의 나에게 딱 하나 돌려줄 수 있다면요?","o":[["보내려다 만 긴 문자 초안",["초안 폐기 무료",0]],["장바구니에서 뺀 제 선물",["셀프 산타 배송",65000]],["주말에 못 잔 잠 세 시간",["밀린 잠 환급",-50000]]]},
+  {"q":"새해 첫 약속을 달력에 적어 볼까요?","o":[["두 자리로 예약하고 싶어요",["두 자리 선점료",100000]],["나 혼자 맛있는 거 먹으러 갈래요",["혼밥 특별석",30000]],["달력에 일단 물음표를 적어요",["물음표 보관료",10000]]]}
+ ];
+const validTotal=/^[1-9][0-9]{0,2}000$/.test(fs)&&questions.reduce((s,q)=>
+ new Set([...s].flatMap(n=>q.o.map(o=>n+o[1][1]))),new Set([0])).has(+fs);
+quickTest({id:"receipt",limit:0,questions,
+ friend:()=>validTotal?["친구의 가상 영수증은 "+W(+fs)+"이에요","제 영수증엔 뭐가 찍힐까요?"]:null,
  compute(a){
   const it=a.map(x=>x.data),tot=it.reduce((s,x)=>s+x[1],0),top=it.slice().sort((p,q)=>q[1]-p[1])[0];
-  let name,lines;
-  if(tot>=500000){name="감정 과소비형";lines=["올해 마음을 아주 크게 썼어요","장바구니에 설렘도 걱정도 함께 담겼어요","내년에는 설렘만 따로 담아 볼까요?"]}
-  else if(tot>=250000){name="감정 일시불형";lines=["쓸 땐 쓰고 아낄 땐 아꼈어요","부담스러웠던 순간도 일단 한 번에 결제했어요","다음 영수증에는 마음 편한 날도 적어 봐요"]}
-  else{name="감정 절약형";lines=["감정 마트에서 필요한 것만 골라 담았어요","충동구매를 줄여서 여유가 남았어요","남은 마음은 내년으로 이월해 드릴게요"]}
+  const name=tot>=700000?"마음 백화점 단골":tot>=500000?"설렘 장바구니 초과":tot>=250000?"감정 일시불":"알뜰 마음 장보기";
+  const note={"막차 반납권":"걸어간 거리는 길었는데 대화는 짧게만 느껴졌어요","한 줄 무한 재생":"상대는 한 번 썼는데 읽는 쪽에서 계속 재생했어요","이불 종일권":"잠깐 누웠다가 숙박 요금이 붙을 뻔했어요","휴지 무한 리필":"영화는 두 사람 이야기인데 휴지값은 제 몫이에요","눈 내림 연출비":"눈은 하늘이 뿌렸는데 계산은 제가 했어요","두 자리 선점료":"한 자리만 더 잡았을 뿐인데 새해로 넘어갔어요"};
+  const discounts=it.filter(x=>x[1]<0);
+  const lines=[note[top[0]]||"이 항목 하나로 영수증이 제법 길어졌어요",discounts.length?"할인 내역도 챙겼어요 · "+discounts.map(x=>x[0]).join(" / "):"다음에는 새벽에 전송 버튼을 참으면 할인돼요"];
+  const compareText=!validTotal?"":tot===+fs?"친구와 합계가 같아요, 항목도 같을까요?":"친구와 가상 합계가 "+W(Math.abs(tot-fs))+" 차이 나요";
   const d=new Date(),ds=d.getFullYear()+"."+String(d.getMonth()+1).padStart(2,"0")+"."+String(d.getDate()).padStart(2,"0");
-  const html='<div class="rc"><h3>2026 감정 마트</h3><p class="c">가상 영수증 #'+Math.floor(Math.random()*90000+10000)+' · '+ds+'</p>'+it.map(x=>'<div class="l"><span>'+x[0]+'</span><span>'+W(x[1])+'</span></div>').join("")+'<hr><div class="l tot"><span>합계</span><span>'+W(tot)+'</span></div><div class="l"><span>결제 수단</span><span>멘탈 (잔액 부족)</span></div><div class="bc"></div><p class="c" style="margin:8px 0 0">금액은 재미로 매긴 값이에요</p></div>';
-  return {hit:"영수증에서 가장 큰 항목<br><u>"+top[0]+"</u>",name,lines,html,q:"?s="+tot,
-   share:"내 2026 가상 연애 정산서 총 "+W(tot)+" 나옴 ㅋㅋ 너는 얼마?",imgBg:"#f4f1ea",
-   img:[{t:"2026 감정 마트 가상 영수증",size:48,weight:800,color:"#111"},{t:it.map(x=>x[0]+"  "+W(x[1])).join("\n"),size:42,weight:500,color:"#333",gap:50},{t:"합계 "+W(tot),size:84,color:"#111",gap:60},{t:name,size:60,color:"#111",gap:10},{t:"너는 얼마 나와?",size:46,weight:700,color:"#b3261e",gap:60}]};
+  const html='<div class="rc"><h3>2026 감정 마트</h3><p class="c">가상 영수증 #'+Math.floor(Math.random()*90000+10000)+' · '+ds+'</p>'+it.map(x=>'<div class="l"><span>'+x[0]+'</span><span>'+W(x[1])+'</span></div>').join("")+'<hr><div class="l tot"><span>합계</span><span>'+W(tot)+'</span></div><div class="l"><span>결제 수단</span><span>마음으로만 계산</span></div><div class="bc"></div><p class="c" style="margin:8px 0 0">금액은 재미로 매긴 값이에요</p></div>';
+  return {hit:"가상 영수증에서 가장 큰 항목<br><u>"+top[0]+"</u>",name,lines,html,compareText,q:"?s="+tot,
+   share:"내 가상 영수증에 ‘"+top[0]+"’까지 찍혔어 ㅋㅋ 합계 "+W(tot)+", 넌 뭐가 제일 비싸?",imgBg:"#f4f1ea",
+   img:[{t:"2026 감정 마트 가상 영수증",size:48,weight:800,color:"#111"},{t:it.map(x=>x[0]+"  "+W(x[1])).join("\n"),size:42,weight:500,color:"#333",gap:50},{t:"합계 "+W(tot),size:84,color:"#111",gap:60},{t:name,size:60,color:"#111",gap:10},{t:"넌 뭐가 제일 비싸?",size:46,weight:700,color:"#b3261e",gap:60}]};
  }});
 
 </script>

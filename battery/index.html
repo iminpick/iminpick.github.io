@@ -2,14 +2,20 @@
 <html lang="ko">
 <head>
 <meta charset="UTF-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-cIpmrgWn3X0kqiXGaZCY1kqO4Lnjs8aJ4wcYhf+RXF4='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-/At2tTsdffbXjRjX2o27ytlixCJSJ5azbpsmE1zEe5c='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex,nofollow">
+<meta property="og:image" content="https://iminpick.github.io/assets/cards/battery.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<link rel="canonical" href="https://iminpick.github.io/battery/">
+<meta property="og:url" content="https://iminpick.github.io/battery/">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>나는 뭘로 충전될까요?</title>
-<meta name="description" content="주말, 휴가, 약속 취소된 날 보면 알 수 있어요">
-<meta property="og:title" content="나는 뭘로 충전될까요?">
-<meta property="og:description" content="주말, 휴가, 약속 취소된 날 보면 알 수 있어요">
-<link rel="stylesheet" href="../assets/core.css">
+<title>저는 뭘로 충전될까요?</title>
+<meta name="description" content="약속이 취소됐어요, 이미 신발까지 신었는데요">
+<meta property="og:title" content="저는 뭘로 충전될까요?">
+<meta property="og:description" content="약속이 취소됐어요, 이미 신발까지 신었는데요">
+<link rel="stylesheet" href="../assets/core.css?v=f71ccc77c4">
 <style>
 :root{--a:#64d2ff;--aon:#000}
 .q{margin:36px 0 6px}
@@ -17,19 +23,20 @@
 .tname{font-size:24px;font-weight:800;margin-top:30px}
 
 </style>
-<link rel="stylesheet" href="../assets/pick.css">
+<link rel="stylesheet" href="../assets/pick.css?v=33bcac4d8d">
 </head>
 <body class="">
-<div class="tline" id="tl" style="display:none"></div>
-<div class="app">
+
+<div class="app quick">
 <section class="screen on" id="s-start">
-  <p class="small" id="pre">충전 방식 테스트</p>
-  <h1 class="big" id="hook" style="margin-top:14px">나는 뭘로<br>충전되는 사람일까요?</h1>
-  <p class="small" style="margin-top:16px">8문제면 끝나요<br>쉬는 방법이 다 달라요</p>
-  <div style="margin-top:auto"><button class="go" id="go">시작</button></div>
+  <p class="small" id="pre">주말 충전소 8장면</p>
+  <h1 class="big" id="hook" style="margin-top:14px">“미안, 오늘 못 가”<br>신발을 벗으셨나요?</h1>
+  <p class="small" id="intro" style="margin-top:16px">통째로 비어 버린 하루를 보내 보세요<br>같이 쉬기 좋은 친구도 찾아보세요</p>
+  <div id="guess" hidden><h2 id="guessQ"></h2><div id="optsGuess" class="choices"></div><p id="revealGuess" role="status"></p></div>
+  <div style="margin-top:auto"><button class="go" id="go">시작하기</button></div>
 </section>
 <section class="screen" id="s-quiz">
-  <span class="count" id="count"></span>
+  <span class="count" id="count"></span><div class="progress"><i id="steps"></i></div>
   <h2 class="big q" id="q"></h2>
   <p id="ctx"></p>
   <div class="choices" id="choices"></div>
@@ -38,18 +45,25 @@
 <section class="screen reveal" id="s-result">
   <p class="small">결과</p>
   <p class="hit" id="hit"></p>
+  <div id="compare" role="status" hidden></div>
   <div id="extra"></div>
   <p class="tname" id="tname"></p>
   <div class="list" id="list"></div>
 
-  <div><button class="go" id="share">친구한테 보내기</button><div class="row"><button class="sub" id="save">이미지 저장</button><button class="sub" id="copy">링크 복사</button></div></div>
+  <div><button class="go" id="share">친구와 쉬는 방식 비교하기</button><div class="row"><button class="sub" id="save">이미지 저장</button><button class="sub" id="copy">링크 복사</button></div></div>
+  <section class="challenge" id="challenge" hidden>
+    <strong>친구가 내 답을 맞힐까요?</strong>
+    <p id="hintQ"></p><p id="hintA"></p>
+    <button class="sub" id="invite">한 문제만 보내기 ↗</button>
+    <small>이 문제에서 고른 답 하나만 링크에 담겨요</small>
+  </section>
   <div class="next" id="next"></div>
   <button class="again" id="again">다시 하기</button>
   <p class="foot">재미로 보는 테스트예요<br>답은 저장하지 않아요</p>
 </section>
 </div>
-<script src="../assets/core.js"></script>
-<script src="../assets/quick.js"></script>
+<script src="../assets/core.js?v=5de8d37f04"></script>
+<script src="../assets/quick.js?v=37ee69e628"></script>
 <script>
 
 function winningType(votes) {
@@ -66,16 +80,23 @@ function winningType(votes) {
   return tied[(hash >>> 0) % tied.length];
 }
 
-const R={"home": ["집에서 충전형", ["약속 없는 주말이 제일 행복해요", "약속이 취소되면 서운한 마음보다 집에서 뭘 할지 먼저 떠올라요", "혼자 있어도 심심할 틈이 없어요"]], "people": ["사람으로 충전형", ["사람 만나고 오면 오히려 힘이 나요", "약속이 취소되면 다른 약속을 잡아요", "혼자 있으면 금방 심심해져요"]], "move": ["움직여서 충전형", ["걷거나 운동해야 머리가 맑아져요", "주말에 가만히 있으면 더 피곤해요", "산책 코스를 몇 개씩 알고 있어요"]], "hobby": ["몰입으로 충전형", ["좋아하는 거 하나에 빠지면 시간이 사라져요", "게임이든 그림이든 깊게 파요", "방해받는 게 제일 싫어요"]], "sleep": ["잠으로 충전형", ["주말 오전은 원래 없는 시간이에요", "낮잠이 최고의 회복이에요", "알람 없는 아침이 소원이에요"]], "out": ["나가야 충전형", ["카페, 전시, 새로 문을 연 가게를 지도에 저장해요", "집에 있으면 오히려 답답해요", "혼자서도 잘 돌아다녀요"]]};
-const fk=PICK.param("r");
+const R={"home": ["현관문 잠금", "놀러 가려고 사 둔 간식을 집에서 열었어요", "집에 다 있는데 어디를 가려고 했나 싶어요", "우리 각자 집에서 같이 쉴래?"], "people": ["수다 보조배터리", "피곤해서 오늘은 진짜 일찍 들어가려고 했어요", "친구랑 헤어진 뒤에도 통화하면서 집에 왔어요", "우리 마지막 인사하고 몇 분 더 떠들었지?"], "move": ["한 바퀴 추가", "생각 좀 비우려고 동네 한 바퀴만 돌았어요", "집 앞에 왔더니 반대 방향 풍경이 궁금해졌어요", "우리 잠깐 걸을래? 진짜 잠깐"], "hobby": ["한 판 더", "취미에 딱 30분만 쓰려고 차를 한 잔 탔어요", "차가운 차가 됐고 오늘이 내일이 됐어요", "내가 금방 끝난다고 하면 믿어?"], "sleep": ["베개 급속 충전", "“저 안 자요”라고 또박또박 대답했어요", "그게 어제의 마지막 기억이에요", "나 어제 몇 시부터 말 없어졌어?"], "out": ["일단 밖으로", "바람만 쐬러 나왔는데 빵 봉투가 두 개예요", "집에 가는 길에 처음 보는 골목도 하나 찾았어요", "나 빵만 사 올게, 같이 갈래?"]},fk=PICK.param("r"),hasFriend=Object.prototype.hasOwnProperty.call(R,fk);
+const omitted=false;
 quickTest({id:"battery",limit:0,shuffle:true,
- friend:()=>Object.prototype.hasOwnProperty.call(R,fk)?["친구는 '{n}'래요".replace("{n}",R[fk][0]),"나는 뭘로 충전될까요?"]:null,
- questions:[{"q": "금요일 밤 약속이 갑자기 취소됐어요", "o": [["오히려 좋아", "home"], ["다른 친구한테 연락", "people"], ["혼자라도 나감", "out"]]}, {"q": "토요일 아침", "o": [["알람 없이 늦잠", "sleep"], ["운동하러 감", "move"], ["하던 게임 이어서", "hobby"]]}, {"q": "제일 피곤할 때", "o": [["누워서 아무것도 안 함", "sleep"], ["친구랑 수다", "people"], ["산책", "move"]]}, {"q": "혼자 있는 시간", "o": [["너무 좋음", "home"], ["걷다 오면 생각이 정리돼요", "move"], ["하고 싶은 거 몰아서", "hobby"]]}, {"q": "휴가가 3일 생기면", "o": [["집에서 푹 쉼", "home"], ["즉흥 여행", "out"], ["밀린 취미 몰아서", "hobby"]]}, {"q": "카페에 가면", "o": [["창가에서 멍때림", "out"], ["친구랑 수다", "people"], ["노트북으로 뭐 함", "hobby"]]}, {"q": "스트레스 풀 때", "o": [["땀 흘리기", "move"], ["잠", "sleep"], ["새로운 데 가보기", "out"]]}, {"q": "일요일 저녁", "o": [["외출복보다 잠옷이 편해요", "home"], ["아직도 피곤", "sleep"], ["다음 주말 약속 벌써 잡음", "people"]]}],
+ friend:()=>hasFriend?["친구는 ‘{n}’이래요".replace("{n}",R[fk][0]),"같은 방법으로 쉴 수 있을까요?"]:null,
+ questions:[{"q": "신발까지 신었는데 약속이 취소됐어요", "o": [["현관에서 바로 양말까지 벗어요", "home"], ["근처 사는 친구에게 전화를 걸어요", "people"], ["옷 입은 김에 새로 생긴 빵집에 가요", "out"]]}, {"q": "토요일 아침, 눈이 저절로 떠졌어요", "o": [["반대쪽으로 돌아누워 봐요", "sleep"], ["사람 몰리기 전에 강변에 가요", "move"], ["어제 막힌 부분을 다시 해 봐요", "hobby"]]}, {"q": "유난히 긴 하루가 끝났어요", "o": [["베개에 얼굴을 묻어요", "sleep"], ["“야, 오늘 진짜”로 통화를 시작해요", "people"], ["한 정거장 먼저 내려 걸어요", "move"]]}, {"q": "집에 혼자 있는 한 시간이 생겼어요", "o": [["좋아하는 자리에 간식부터 놓아요", "home"], ["거실에서 스트레칭을 시작해요", "move"], ["식탁에 미뤄 둔 취미 도구를 펼쳐요", "hobby"]]}, {"q": "사흘을 내리 쉴 수 있대요", "o": [["냉장고를 채우고 잠옷을 꺼내요", "home"], ["지도에서 처음 보는 역을 눌러 봐요", "out"], ["완성 못 한 작품을 다시 꺼내요", "hobby"]]}, {"q": "카페에서 유독 마음에 드는 자리는요?", "o": [["지나가는 사람이 보이는 창가", "out"], ["여럿이 둘러앉는 둥근 탁자", "people"], ["콘센트가 있는 넓은 구석", "hobby"]]}, {"q": "생각이 꼬리를 무는 오후예요", "o": [["운동화 끈부터 질끈 묶어요", "move"], ["커튼을 치고 이불을 당겨요", "sleep"], ["어제와 다른 길로 나가 봐요", "out"]]}, {"q": "일요일 저녁, 다음 주 저를 위해 뭘 해 둘까요?", "o": [["좋아하는 간식을 서랍에 채워요", "home"], ["알람을 맞추고 휴대폰을 멀리 둬요", "sleep"], ["금요일에 놀 친구와 약속을 잡아요", "people"]]}],
  compute(a){
-  const k=winningType(a.map(x=>x.data)),r=R[k];
-  return {hit:"나는"+"<br><u>"+r[0]+"</u>",name:"",lines:r[1],q:"?r="+k,
-   share:"나 '{n}'래 ㅋㅋ 너는 뭘로 충전해?".replace("{n}",r[0]),
-   img:[{t:"나는",size:46,weight:700,color:"#888"},{t:r[0],size:100,gap:40},{t:r[1][0],size:48,weight:600,color:"#ccc",gap:60},{t:"너는 뭘로 충전돼?",size:46,weight:700,color:"#64d2ff",gap:80}]};
+  const vote=x=>omitted?x.others[0]:x.data;
+  const k=winningType(a.map(vote)),r=R[k];
+  const evidence=a.filter(x=>vote(x)===k).reduce((m,x)=>x.ms>m.ms?x:m);
+  const quote=omitted?evidence.otherText[0]:evidence.pick;
+  const comparison=hasFriend?(fk===k?(omitted?"두 분이 같은 쪽을 남겼어요, 고른 장면까지 같을까요?":"두 분의 별명이 같아요, 결정적인 한 표도 같았을까요?"):
+   "쉬는 방법이 다르네요, 약속이 취소됐을 때 누가 신발부터 벗었을까요?"):"";
+  const caption=omitted?"제가 남긴 답":"제가 고른 답";
+  return {hit:"제 충전기는"+"<br><u>"+r[0]+"</u>",name:"",compareText:comparison,
+   lines:[r[1],r[2],"<small>"+caption+" · "+evidence.q+"</small><br>→ "+quote],q:"?r="+k,
+   share:"내 충전기"+" ‘"+r[0]+"’ ㅋㅋ "+r[3],
+   img:[{t:"내 충전기",size:46,weight:700,color:"#bbb"},{t:r[0],size:84,gap:30},{t:r[1],size:48,weight:600,color:"#eee",gap:48},{t:r[2],size:48,weight:600,color:"#eee",gap:12},{t:"우리 같이 쉬면 뭐 하게 될까?",size:48,weight:700,color:"#64d2ff",gap:68}]};
  }});
 
 </script>

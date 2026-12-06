@@ -2,53 +2,54 @@
 <html lang="ko">
 <head>
 <meta charset="UTF-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-WYFm5BLDqyB3XfhfkkIODHKiDsQjOva54rPt7O3VMhQ='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-QXD6nNRYYpaID6BWvB+MUvsdy4N/UMMcyUKr+zWk8zE='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex,nofollow">
+<meta property="og:image" content="https://iminpick.github.io/assets/cards/gaming.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<link rel="canonical" href="https://iminpick.github.io/gaming/">
+<meta property="og:url" content="https://iminpick.github.io/gaming/">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>게임 한 판, 나는 무슨 담당일까요?</title>
-<meta name="description" content="역에 도착했는데 친구 한 명이 안 보여요, 다섯 번의 선택으로 내 역할을 알아보세요">
-<meta property="og:title" content="게임 한 판, 나는 무슨 담당일까요?">
-<meta property="og:description" content="역에 도착했는데 친구 한 명이 안 보여요, 다섯 번의 선택으로 내 역할을 알아보세요">
-<link rel="stylesheet" href="../assets/core.css">
+<title>친구랑 게임할 때 내 별명은?</title>
+<meta name="description" content="우리 셋이 같은 발판에 서면 끝인데 왜 자꾸 두 명만 남을까요?">
+<meta property="og:title" content="친구랑 게임할 때 내 별명은?">
+<meta property="og:description" content="우리 셋이 같은 발판에 서면 끝인데 왜 자꾸 두 명만 남을까요?">
+<link rel="stylesheet" href="../assets/core.css?v=f71ccc77c4">
 <style>
 :root{--a:#9af8c5;--aon:#101010}
 .q{margin:36px 0 6px}
 #ctx{font-size:14px;color:#666;margin-bottom:auto;min-height:20px}
 .tname{font-size:24px;font-weight:800;margin-top:30px}
 
-.hobby-art{display:block;position:relative;isolation:isolate;overflow:hidden;aspect-ratio:2.5;
-  width:100%;max-height:175px;margin:28px 0;border-radius:16px}
-.hobby-art::before,.hobby-art::after{content:"";position:absolute}
-#ctx{color:#bcbcbc;margin:6px 0 auto;padding-bottom:22px}
+#s-quiz #count,#s-quiz .progress{order:-2}
+#s-quiz #ctx{order:-1;margin:20px 0 0;padding:11px 14px;border-left:3px solid var(--a);
+  background:#1b1b21;color:#e4e4ed;line-height:1.6;font-size:15px;white-space:pre-line}
+#s-quiz #ctx:empty{display:none}
+#s-quiz .q{margin:18px 0 auto;padding-bottom:26px;font-size:clamp(25px,7.5vw,30px)}
+#s-result .tname:empty{display:none}
+#s-result .hit{font-size:clamp(25px,6.8vw,29px)}
+#s-result .list p:first-child{color:var(--a);font-weight:700}
 #count{color:var(--a);letter-spacing:1px}
 #s-start .small{color:#bcbcbc}
 #s-start #pre{color:var(--a);font-weight:700}
 #s-result .list p{word-break:keep-all;overflow-wrap:anywhere}
-@media(max-height:590px){.hobby-art{max-height:100px;margin:18px 0}}
-
-.hobby-art{background:radial-gradient(circle at 74% 23%,#e3f9cc 0 6%,transparent 6.4%),
-  linear-gradient(150deg,transparent 58%,#284c65 58% 71%,transparent 71%),
-  linear-gradient(23deg,#183d4b 35%,transparent 35%),linear-gradient(#122440,#5e739c)}
-.hobby-art::before{inset:44% 21% 15% 0;border-radius:0 30px 4px 0;
-  background:linear-gradient(#c5ebee 0 15%,transparent 15% 55%,#c5ebee 55% 70%,#2a8b87 70% 81%,#b3dfde 81%),
-  repeating-linear-gradient(90deg,#b6dce3 0 6%,#ffd186 6% 16%,#284556 16% 17%)}
-.hobby-art::after{inset:85% 0 0;background:repeating-linear-gradient(90deg,#172235 0 19px,#39415a 19px 24px);
-  border-top:5px solid #101a29}
 
 </style>
-<link rel="stylesheet" href="../assets/pick.css">
+<link rel="stylesheet" href="../assets/pick.css?v=33bcac4d8d">
 </head>
 <body class="hobby">
-<div class="tline" id="tl" style="display:none"></div>
-<div class="app">
+
+<div class="app quick">
 <section class="screen on" id="s-start">
-  <p class="small" id="pre">협동 게임 취향 테스트</p>
-  <h1 class="big" id="hook" style="margin-top:14px">세 명이 같이 타야<br>출발하는 열차예요</h1>
-  <p class="small" style="margin-top:16px">역에 도착했는데 친구 한 명이 안 보여요, 다섯 번의 선택으로 내 역할을 알아보세요<span class="hobby-art" aria-hidden="true"></span></p>
-  <div style="margin-top:auto"><button class="go" id="go">시작</button></div>
+  <p class="small" id="pre">셋이서 협동 게임 한 판</p>
+  <h1 class="big" id="hook" style="margin-top:14px">“딱 한 판만 하고 자자”<br>한 시간 전 얘기예요</h1>
+  <p class="small" id="intro" style="margin-top:16px">우리 셋이 같은 발판에 서면 끝인데 왜 자꾸 두 명만 남을까요?</p>
+  <div id="guess" hidden><h2 id="guessQ"></h2><div id="optsGuess" class="choices"></div><p id="revealGuess" role="status"></p></div>
+  <div style="margin-top:auto"><button class="go" id="go">시작하기</button></div>
 </section>
 <section class="screen" id="s-quiz">
-  <span class="count" id="count"></span>
+  <span class="count" id="count"></span><div class="progress"><i id="steps"></i></div>
   <h2 class="big q" id="q"></h2>
   <p id="ctx"></p>
   <div class="choices" id="choices"></div>
@@ -57,37 +58,45 @@
 <section class="screen reveal" id="s-result">
   <p class="small">결과</p>
   <p class="hit" id="hit"></p>
+  <div id="compare" role="status" hidden></div>
   <div id="extra"></div>
   <p class="tname" id="tname"></p>
   <div class="list" id="list"></div>
 
-  <div><button class="go" id="share">같이 게임할 친구에게 보내기</button><div class="row"><button class="sub" id="save">이미지 저장</button><button class="sub" id="copy">링크 복사</button></div></div>
+  <div><button class="go" id="share">어제 막판 같이 한 친구에게 보내기</button><div class="row"><button class="sub" id="save">이미지 저장</button><button class="sub" id="copy">링크 복사</button></div></div>
+  <section class="challenge" id="challenge" hidden>
+    <strong>친구가 내 답을 맞힐까요?</strong>
+    <p id="hintQ"></p><p id="hintA"></p>
+    <button class="sub" id="invite">한 문제만 보내기 ↗</button>
+    <small>이 문제에서 고른 답 하나만 링크에 담겨요</small>
+  </section>
   <div class="next" id="next"></div>
   <button class="again" id="again">다시 하기</button>
-  <p class="foot">취향에 따라 달라지는 가벼운 테스트예요</p>
+  <p class="foot">결과 링크를 받은 친구가 끝까지 하면 두 분의 결과가 함께 나와요</p>
 </section>
 </div>
-<script src="../assets/core.js"></script>
-<script src="../assets/quick.js"></script>
+<script src="../assets/core.js?v=5de8d37f04"></script>
+<script src="../assets/quick.js?v=37ee69e628"></script>
 <script>
 
-const outcomes = [["길 찾는 대장", "친구들이 헤매는 동안 이미 다음 역 지도를 펼쳤어요", "다음 판에는 길을 알려 주기 전에 친구들이 어디까지 샛길로 빠지나 지켜보세요"], ["전원 탑승 담당", "기차가 떠나기 전에 가장 먼저 세어 본 건 일행 수예요", "셋이 같이 찍힌 첫 화면을 저장해 두고 다음 판 초대장으로 써 보세요"], ["숨은 장면 발굴가", "한 판 끝나고도 친구들이 얘기할 장면을 하나씩 만들어요", "다음 역엔 누르면 안 된다고 적힌 단추가 두 개나 있어요"]];
+const outcomes = [["관전석 공략 선생님", "설명할 땐 다들 잘 따라와요, 직접 보여 주겠다고만 안 하시면 돼요", "내 설명 듣고도 떨어지는 사람 너지?"], ["전원 로비 구조대", "친구 하나 두고는 못 가시죠? 덕분에 이번에도 셋이 함께 출발점에 왔어요", "너 나 떨어지면 구하러 올 거야? 솔직히 해 봐"], ["막판 무한 연장범", "친구들이 내일 아침 일찍 일어나야 한다는 얘기를 어제부터 듣고 계세요", "어제 막판만 몇 번 했냐 ㅋㅋ 너도 해 봐"]];
 const shared = PICK.param("r");
-const friendResult = /^[0-9]{1,2}$/.test(shared) ? outcomes[Number(shared)] : null;
-
-const questions = [{"q": "친구 캐릭터가 지도에서 사라졌어요", "ctx": "", "o": [["발자국을 따라가요", 0], ["마지막으로 본 곳에서 불러요", 1], ["친구가 찜한 보물 상자를 열어요", 2]]}, {"q": "분실물 보관소에서 하나만 챙길 수 있어요", "ctx": "", "o": [["역무원이 그린 지름길 지도요", 0], ["멀리서도 보이는 응원 깃발이요", 1], ["누르면 오리 소리가 나는 단추요", 2]]}, {"q": "친구가 지붕 위에 있어요\u003cbr>“나 어떻게 올라왔지?”", "ctx": "", "o": [["벽 뒤에서 사다리를 찾아요", 0], ["친구가 내려올 자리에 쿠션을 쌓아요", 1], ["저도 올라가서 방법을 알아내요", 2]]}, {"q": "셋이 모였는데 표가 두 장이에요", "ctx": "", "o": [["표 뒷면의 작은 글씨를 읽어요", 0], ["각자 가방을 같이 뒤져 봐요", 1], ["한 장을 반으로 접어서 두 장처럼 내밀어요", 2]]}, {"q": "두 장 중 하나가 2인권이었어요\u003cbr>이제 뭐 하실래요?", "ctx": "", "o": [["다음 역의 숨은 길을 찾아요", 0], ["창가 자리를 친구에게 양보해요", 1], ["이번엔 제가 지붕에 올라가 봐요", 2]]}];
-const replies = [["발자국이 분실물 보관소 앞에서 끊겼어요", "보관소 쪽에서 대답이 들려요", "상자 안에 보관소 열쇠가 있어요"], ["지도 구석에 사다리 표시가 있어요", "깃발을 흔드니 친구가 손을 흔들어요", "꽥 소리에 놀란 친구가 고개를 내밀어요"], ["사다리 밑에서 젖은 표 한 장을 주웠어요", "쿠션 사이에 구겨진 표가 있었어요", "둘이 같이 굴러 내려오다 표를 한 장 잃어버렸어요"], ["작은 글씨를 읽은 보람이 있네요", "친구 가방 속 영수증에 2인권이라고 적혀 있어요", "역무원이 접힌 표를 펴서 뒷면을 보여 줬어요"]];
+const friendId = /^(?:0|[1-9][0-9]?)$/.test(shared) && Number(shared) < outcomes.length
+  ? Number(shared) : -1;
+const questions = [{"q": "“나 이거 깰 줄 알아”\u003cbr>친구가 말하자마자 떨어졌어요", "ctx": "", "o": [["어디서 뛰어야 하는지 제가 보여 줘요", 0], ["친구 혼자 심심할까 봐 같이 떨어져요", 1], ["방금 한 말까지 녹화됐는지 확인해요", 2]]}, {"q": "드디어 셋이 발판 앞에 섰어요\u003cbr>누가 신호를 줄까요?", "ctx": "", "o": [["제가 셋 셀 테니 그때 뛰라고 해요", 0], ["제일 늦는 친구 화면에 맞춰요", 1], ["일단 뛰면서 “지금!”을 외쳐요", 2]]}, {"q": "저만 결승선 쪽에 있어요\u003cbr>뒤에서 “야 나 좀 봐봐”가 들려요", "ctx": "", "o": [["뒤돌아서 친구한테 길을 알려 줘요", 0], ["친구를 데리러 출발점까지 돌아가요", 1], ["일단 친구 화면부터 크게 띄워요", 2]]}, {"q": "셋 다 로비로 튕겼어요\u003cbr>누가 나가기를 눌렀을까요?", "ctx": "", "o": [["누가 눌렀는지 영상 돌려 봐요", 0], ["범인이 민망할까 봐 제가 눌렀다고 해요", 1], ["조용히 방을 다시 파요", 2]]}, {"q": "새벽 1시예요\u003cbr>“이제 진짜 잘 거지?”", "ctx": "", "o": [["방금 틀린 데만 딱 한 번 더 해 봐요", 0], ["친구 둘 다 나가면 저도 나가요", 1], ["말없이 준비 완료를 눌러요", 2]]}];
+const replies = [["시범은 완벽했어요, 떨어진 자리까지 똑같았어요", "친구가 이미 부활해서 위에서 내려다보고 있어요", "마이크에 웃다가 숨넘어가는 소리까지 들어갔어요"], ["“셋에 뛰라고? 셋 하고 뛰라고?”", "친구 화면을 보니 아직 설정 창이에요", "두 사람 귀에는 ‘금!’만 들렸대요"], ["“왼쪽! 아니, 네 왼쪽 말고!” 그때 발판이 사라졌어요", "엇갈렸어요, 친구가 방금 혼자 도착했대요", "화면 속 친구가 나가기 버튼 위에 커서를 올렸어요"], ["영상 한가운데 본인 닉네임이 선명해요", "채팅창에 ‘나도 눌렀는데’가 두 번 올라와요", "방 제목까지 똑같이 쓰니 아무도 눈치 못 챘어요"]];
 replies.forEach((choices, index) => {
   questions[index + 1].ctx = answers => choices[answers[index].data];
 });
+
 quickTest({
   id: "gaming",
   limit: 0,
   shuffle: true,
   questions,
   friend() {
-    if (!friendResult) return null;
-    return ["친구의 결과는 ‘" + friendResult[0] + "’", "같은 팀이면 무슨 역할일까요?"];
+    if (friendId < 0) return null;
+    return ["친구의 결과는 ‘" + outcomes[friendId][0] + "’", "둘이 한 팀이면 깰 수 있을까요?"];
   },
   compute(answers) {
     const picks = answers.map(answer => answer.data);
@@ -95,20 +104,27 @@ quickTest({
     for (const pick of picks) counts[pick]++;
     const best = Math.max(...counts);
     const result = picks.slice().reverse().find(choice => counts[choice] === best);
-    const opening = ["따라가던 발자국 중 반은 방금 지나간 역장님 거였어요", "보관소에서 대답이 들렸어요, 친구가 장난으로 남긴 녹음이었어요", "상자를 열자 지붕 위에서 친구가 외쳤어요, “그거 내 건데!”"];
-    const personal = [opening[picks[0]]];
-    const [title, ...details] = outcomes[result];
-    const lines = [...personal, ...details];
+    const personal = Object.entries({"0": ["오늘의 명장면은 같은 구멍에 줄 서서 빠진 두 분이에요", "같이 떨어져 드렸더니 친구가 위에서 손까지 흔들었어요", "친구의 공략 영상은 “깰 줄 알아”까지 딱 2초예요"], "4": ["틀린 데까지 가려면 처음부터 다시 해야 한다는 걸 다들 잊었어요", "두 친구도 누가 먼저 나가나 기다리고 있어요", "준비 완료 불 세 개가 말없이 켜졌어요"]}).map(([step, options]) => options[picks[step]]);
+    const [title, twist, challenge] = outcomes[result];
+    const lines = [...personal, twist];
+    let compareText = "";
+    if (friendId >= 0) {
+      const pair = ["두 분 다 설명 중이라 아직 아무도 안 뛰었어요", "한 분이 시범을 보이면 다른 분이 구하러 가시겠네요", "서로 구하러 가느라 빈 결승선만 화면에 잡혀요", "공략을 한 번 더 듣자고 하는 바람에 해가 떴어요", "한 분이 방을 파는 동안 다른 분은 나간 친구를 다시 데려왔어요", "두 분 사이에서 ‘막판’은 방 제목으로만 쓰여요"];
+      const hi = Math.max(friendId, result), lo = Math.min(friendId, result);
+      const key = hi * (hi + 1) / 2 + lo;
+      compareText = pair[key];
+    }
     return {
-      hit: "오늘 우리 팀에서 맡은 역할은" + "<br><u>" + title + "</u>",
-      lines,
+      hit: "친구들이 몰래 붙인 별명은" + "<br><u>" + title + "</u>",
+      lines, compareText,
       q: "?r=" + result,
-      share: "나 오늘 게임에서 ‘{title}’래 ㅋㅋ 우리 셋이 기차 탈 수 있겠냐".replace("{title}", title),
+      share: "나 ‘" + title + "’ 나왔어 ㅋㅋ " + challenge,
       img: [
-        {t: "협동 게임 취향 테스트", size: 46, color: "#9af8c5"},
+        {t: "셋이서 협동 게임 한 판", size: 46, color: "#9af8c5"},
         {t: title, size: 82, gap: 48},
-        {t: lines[0], size: 46, weight: 600, gap: 58, color: "#eee"},
-        {t: "같은 팀이면 무슨 역할일까요?", size: 43, weight: 600, gap: 72, color: "#9af8c5"}
+        {t: personal[0], size: 46, weight: 600, gap: 52, color: "#eee"},
+        {t: twist, size: 44, weight: 600, gap: 38, color: "#eee"},
+        {t: "둘이 한 팀이면 깰 수 있을까요?", size: 43, weight: 600, gap: 66, color: "#9af8c5"}
       ]
     };
   }
