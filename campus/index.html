@@ -2,14 +2,14 @@
 <html lang="ko">
 <head>
 <meta charset="UTF-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-DLn8QG5vGqnq4TztDaFdhoihULjFs/hV6VwiGoSEF4w='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-mmeyJ98NPEYHQJikycZLY9kOcCNzP1GeBDD9xPVJ5yU='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="robots" content="noindex,nofollow">
-<meta property="og:image" content="https://iminpick.github.io/assets/cards/campus.png">
+<meta property="og:image" content="https://iminpick.pages.dev/assets/cards/campus.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<link rel="canonical" href="https://iminpick.github.io/campus/">
-<meta property="og:url" content="https://iminpick.github.io/campus/">
+<link rel="canonical" href="https://iminpick.pages.dev/campus/">
+<meta property="og:url" content="https://iminpick.pages.dev/campus/">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>제 대학 생활에 별명을 붙인다면요?</title>
 <meta name="description" content="팀플 첫날의 침묵, 누가 제일 먼저 못 참을까요?">
@@ -62,7 +62,7 @@
   <p class="foot">재미로 보는 테스트예요<br>답은 저장하지 않아요</p>
 </section>
 </div>
-<script src="../assets/core.js?v=5de8d37f04"></script>
+<script src="../assets/core.js?v=35cccdd5d0"></script>
 <script src="../assets/quick.js?v=37ee69e628"></script>
 <script>
 
@@ -83,7 +83,7 @@ function winningType(votes) {
 const R={"front": ["앞줄 자막팀", "교수님이 “이건 안 나와요”라고 하셨어요", "필기에 ‘이건 안 나옴’까지 적었어요", "내 필기에서 제일 자주 본 말 뭐야?"], "ghost": ["문 옆 고정석", "교수님이 “여기까지”라고 하셨어요", "“하겠습니다”는 복도에서 들었어요", "우리 수업 끝나고 눈 마주친 적 있어?"], "leader": ["첫마디 조장", "“다들 안녕하세요”라고 인사만 했어요", "다음 답장이 “잘 부탁드려요 조장님”이에요", "나 인사만 했는데 왜 조장이야?"], "cram": ["마감 직행열차", "제출까지 하루 남았을 땐 제목도 안 나왔어요", "마지막 10분엔 참고문헌까지 써 내려갔어요", "우리 그때 몇 분 남기고 냈더라?"], "club": ["동방 붙박이", "가방을 잠깐만 두고 나오려 했어요", "눈 떠 보니 제가 신입 부원에게 열쇠를 넘기고 있어요", "내가 동방에 두고 온 거 아직 있어?"], "gap": ["환승 장학생", "다음 강의실보다 다음 버스 위치를 잘 알아요", "시간표를 짰더니 노선도가 됐어요", "내 공강 몇 분이면 집에 갈 수 있게?"]},fk=PICK.param("r"),hasFriend=Object.prototype.hasOwnProperty.call(R,fk);
 const omitted=false;
 quickTest({id:"campus",limit:0,shuffle:true,
- friend:()=>hasFriend?["동기는 ‘{n}’이래요".replace("{n}",R[fk][0]),"둘이 같은 조가 되면 어떨까요?"]:null,
+ friend:()=>hasFriend?["동기의 별명은 ‘{n}’".replace("{n}",R[fk][0]),"둘이 같은 조가 되면 어떨까요?"]:null,
  questions:[{"q": "강의실에 빈자리가 세 군데예요", "o": [["칠판 끝까지 보이는 둘째 줄", "front"], ["가방을 바로 멜 수 있는 문 옆", "ghost"], ["어제 같이 행사 준비한 친구 옆", "club"]]}, {"q": "조별 과제 방에 네 명이 모였어요", "o": [["인사랑 같이 가능한 요일을 보내요", "leader"], ["누가 먼저 말할 때까지 이름을 봐요", "ghost"], ["마감일 전날에 알림을 맞춰요", "cram"]]}, {"q": "시험 일주일 전, 가방에 뭐가 있나요?", "o": [["지난주에 색깔별로 정리한 필기", "front"], ["아직 비닐을 안 벗긴 문제집", "cram"], ["축제 부스에 붙일 테이프", "club"]]}, {"q": "공강 두 시간, 어디로 가세요?", "o": [["다음 일정 가는 버스를 타요", "gap"], ["동아리방 소파에 가방을 던져요", "club"], ["집에서 온라인 강의 하나를 들어요", "ghost"]]}, {"q": "과제 마감 한 시간 전이에요", "o": [["제출한 파일이 열리는지 다시 봐요", "front"], ["서론을 쓰면서 결론도 같이 써요", "cram"], ["조원 이름이 다 들어갔는지 세요", "leader"]]}, {"q": "학교 홈페이지에서 찾고 있는 건요?", "o": [["네 명 들어갈 빈 세미나실", "leader"], ["다음 학기 야간 강의 시간", "gap"], ["축제 부스 신청서", "club"]]}, {"q": "수업이 20분 일찍 끝났어요", "o": [["못 물어본 문제를 들고 앞으로 가요", "front"], ["한 대 빠른 버스를 잡으러 뛰어요", "gap"], ["사람 몰리기 전에 문으로 나가요", "ghost"]]}, {"q": "다음 학기 시간표에 빈칸이 생겼어요", "o": [["동기들한테 같이 들을 강의를 물어요", "leader"], ["수강 정정 마지막 날까지 비워 둬요", "cram"], ["아르바이트 시간을 한 칸 옮겨 봐요", "gap"]]}],
  compute(a){
   const vote=x=>omitted?x.others[0]:x.data;

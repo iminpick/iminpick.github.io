@@ -2,14 +2,14 @@
 <html lang="ko">
 <head>
 <meta charset="UTF-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-rugWNGcwjQND1LfdOWdLJL1U43m1et1h4+esLeutgTg='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-MYlBTaqDeMUSWKLtQ9tFmEEQCY8h3gUoZ+lppKCi66c='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="robots" content="noindex,nofollow">
-<meta property="og:image" content="https://iminpick.github.io/assets/cards/work.png">
+<meta property="og:image" content="https://iminpick.pages.dev/assets/cards/work.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<link rel="canonical" href="https://iminpick.github.io/work/">
-<meta property="og:url" content="https://iminpick.github.io/work/">
+<link rel="canonical" href="https://iminpick.pages.dev/work/">
+<meta property="og:url" content="https://iminpick.pages.dev/work/">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>회사에서 제 별명은 뭘까요?</title>
 <meta name="description" content="회의를 끝내려고 한마디 했더니 제 일이 됐어요">
@@ -62,7 +62,7 @@
   <p class="foot">재미로 보는 테스트예요<br>답은 저장하지 않아요</p>
 </section>
 </div>
-<script src="../assets/core.js?v=5de8d37f04"></script>
+<script src="../assets/core.js?v=35cccdd5d0"></script>
 <script src="../assets/quick.js?v=37ee69e628"></script>
 <script>
 
@@ -83,7 +83,7 @@ function winningType(votes) {
 const R={"fixer": ["무음 수리반", "단톡에 “안 되네요”가 떴어요", "“어디가요?”를 다 쓰기 전에 손이 먼저 고쳐 놨어요", "나 이거 고쳤다고 말한 적 있긴 해?"], "meeting": ["셀프 지목왕", "“누가 정리해 주시면 좋겠어요”라고 했어요", "회의록에는 ‘제가 정리하겠습니다’로 남았어요", "내가 회의 때 입 열면 좀 말려 줄래?"], "clockout": ["퇴근 예보관", "누가 “마지막으로”라고 하면 버스 도착 시간을 다시 봐요", "오늘만 벌써 버스를 세 대 보냈어요", "너 나 가방 멜 때 무슨 말 하는지 알지?"], "mood": ["탕비실 외교관", "회의실에서는 결론이 안 났어요", "과자 한 봉지 뜯으니까 두 분이 같은 얘기를 하고 계셨어요", "우리 그때 과자 먹다가 뭐 정했더라?"], "excel": ["버튼 개발자", "10분짜리 일을 한 번에 끝낼 버튼을 만들었어요", "버튼 만드는 데 오후를 다 썼어요", "혹시 너도 그 버튼 써 볼래?"], "worrier": ["첨부파일 형사", "보낸 편지함에서 첨부파일을 열어 봤어요", "잘 열려요, 아까도 그랬고요", "너도 메일 보내고 네가 먼저 읽어?"]},fk=PICK.param("r"),hasFriend=Object.prototype.hasOwnProperty.call(R,fk);
 const omitted=false;
 quickTest({id:"work",limit:0,shuffle:true,
- friend:()=>hasFriend?["동료는 ‘{n}’이래요".replace("{n}",R[fk][0]),"같이 일하면 누가 먼저 퇴근할까요?"]:null,
+ friend:()=>hasFriend?["동료의 별명은 ‘{n}’".replace("{n}",R[fk][0]),"같이 일하면 누가 먼저 퇴근할까요?"]:null,
  questions:[{"q": "월요일 아침, “잠깐 시간 되세요?” 뒤로 아무 말이 없어요", "o": [["어제 넘긴 파일부터 열어요", "fixer"], ["“무슨 건일까요?” 하고 물어봐요", "meeting"], ["어제 마지막으로 보낸 말투를 봐요", "worrier"]]}, {"q": "회의실 예약이 3분 남았는데 아직 첫 장이에요", "o": [["“오늘은 뭘 정하면 될까요?”", "meeting"], ["발표 화면이 멈춘 건지 봐요", "fixer"], ["다음 회의용으로 나머지 장을 묶어요", "excel"]]}, {"q": "점심 메뉴를 묻자 여섯 명이 “아무거나”래요", "o": [["“그럼 어제 그 집?” 하고 표정을 봐요", "mood"], ["줄 없는 집으로 먼저 가요", "clockout"], ["두 집만 남겨서 손들어 보자고 해요", "meeting"]]}, {"q": "퇴근 5분 전, 복도에서 내 이름이 들려요", "o": [["겉옷을 입은 채로 대답해요", "clockout"], ["오늘 보낸 파일 이름을 떠올려요", "worrier"], ["“어디서 막히셨어요?” 하고 가요", "fixer"]]}, {"q": "새 프로그램 사용법을 배웠어요, 처음 누를 건요?", "o": [["자주 쓰는 기능을 위에 고정해요", "excel"], ["되돌리기가 어디 있나 찾아요", "worrier"], ["옆자리와 서로 상태 메시지를 바꿔 봐요", "mood"]]}, {"q": "회식 끝에 “가볍게 한 잔 더” 얘기가 나왔어요", "o": [["남은 감자튀김부터 포장해 나눠요", "mood"], ["“오늘 잘 먹었습니다!” 하고 일어나요", "clockout"], ["지금 갈 분과 남을 분을 세요", "meeting"]]}, {"q": "발표 1분 전, 화면에 바탕화면만 보여요", "o": [["연결선을 다시 꽂아요", "fixer"], ["화면 전환 단축키를 눌러요", "excel"], ["발표 순서를 바꿔도 되는지 물어봐요", "meeting"]]}, {"q": "메일 제목에 ‘진짜최종’까지 썼어요", "o": [["첨부한 파일을 다시 열어 봐요", "worrier"], ["보내고 바로 업무 창을 닫아요", "clockout"], ["앞으로 날짜가 자동으로 붙게 해요", "excel"]]}, {"q": "동료가 매주 표를 손으로 옮긴대요", "o": [["다음 주부터 쓸 양식을 만들어요", "excel"], ["표 절반을 받아서 같이 옮겨요", "fixer"], ["“커피 뭐 마셔요?” 하고 일어나요", "mood"]]}, {"q": "내일부터 휴가예요, 마지막으로 남길 말은요?", "o": [["“다음 주에 뵙겠습니다!”", "clockout"], ["“혹시 몰라서 경로도 남겨 둘게요”", "worrier"], ["“냉장고에 제 푸딩 드셔도 돼요”", "mood"]]}],
  compute(a){
   const vote=x=>omitted?x.others[0]:x.data;

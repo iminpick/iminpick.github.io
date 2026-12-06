@@ -2,14 +2,14 @@
 <html lang="ko">
 <head>
 <meta charset="UTF-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-EqJKQxjh+6GlcJTDl3yLU0o+cjk0XUZGh6tcN8a5dTc='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-Gf3XNENTa5ZyrIMF05OwJ9BE+dK3tGERf7FdsBvVEck='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="robots" content="noindex,nofollow">
-<meta property="og:image" content="https://iminpick.github.io/assets/cards/family.png">
+<meta property="og:image" content="https://iminpick.pages.dev/assets/cards/family.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<link rel="canonical" href="https://iminpick.github.io/family/">
-<meta property="og:url" content="https://iminpick.github.io/family/">
+<link rel="canonical" href="https://iminpick.pages.dev/family/">
+<meta property="og:url" content="https://iminpick.pages.dev/family/">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>우리 집에서 제 담당은 뭘까요?</title>
 <meta name="description" content="가족사진 한 장 찍을 때도 맡은 일이 따로 있어요">
@@ -62,7 +62,7 @@
   <p class="foot">재미로 보는 테스트예요<br>답은 저장하지 않아요</p>
 </section>
 </div>
-<script src="../assets/core.js?v=5de8d37f04"></script>
+<script src="../assets/core.js?v=35cccdd5d0"></script>
 <script src="../assets/quick.js?v=37ee69e628"></script>
 <script>
 
@@ -83,7 +83,7 @@ function winningType(votes) {
 const R={"it": ["가족 고객센터", "“아무것도 안 눌렀어”로 상담이 시작돼요", "제가 옆에 앉으면 신기하게 다시 돼요", "내가 가면 왜 다 잘되는 거야?"], "nonews": ["명절 일괄 답장", "단톡방에선 제 근황이 반년째 그대로예요", "식탁에 앉자마자 밀린 얘기를 반찬 세 접시만큼 풀어요", "나 이번에 만나면 무슨 얘기부터 할까?"], "sweet": ["빈 통 통신원", "“잘 먹었어”만 보내려다 빈 접시까지 찍었어요", "답장은 “통은 가져와야지”예요", "내가 제일 먼저 비운 반찬 뭔지 알아?"], "shield": ["과일 구조대", "누가 난처한 질문을 받으면 과도를 찾아요", "둘이 부엌으로 피신한 덕에 사과가 네 접시예요", "내가 사과 깎자고 하면 무슨 뜻이게?"], "mood": ["밥상 재방송", "다 아는 얘기라고 온 가족이 손을 저어요", "그런데 막상 제가 한 대목 빼먹으면 다들 고쳐 줘요", "우리 집에서 제일 많이 들은 얘기 뭐야?"], "indep": ["사후 보고반", "신경 쓰실까 봐 다 끝나면 말씀드리려고 했어요", "택배 기사님이 소식을 먼저 전해 주셨어요", "이번에도 내가 제일 늦게 말했어?"]},fk=PICK.param("r"),hasFriend=Object.prototype.hasOwnProperty.call(R,fk);
 const omitted=false;
 quickTest({id:"family",limit:0,shuffle:true,
- friend:()=>hasFriend?["가족 중 한 분은 ‘{n}’이래요".replace("{n}",R[fk][0]),"우리 집엔 누가 더 필요할까요?"]:null,
+ friend:()=>hasFriend?["가족이 맡은 역할은 ‘{n}’".replace("{n}",R[fk][0]),"우리 집엔 누가 더 필요할까요?"]:null,
  questions:[{"q": "“글씨가 갑자기 커졌어”라는 전화가 왔어요", "o": [["화면 사진부터 보내 달라고 해요", "it"], ["주말에 같이 보자고 해요", "nonews"], ["설정 순서를 적어 종이로 가져가요", "indep"]]}, {"q": "작년 여행 사진이 가족방에 올라왔어요", "o": [["“저날 무릎은 괜찮았어?”", "sweet"], ["나중에 큰 화면으로 다시 봐요", "nonews"], ["뒤에서 혼자 눈 감은 제 얼굴을 키워요", "mood"]]}, {"q": "밥상에서 곤란한 질문이 나왔어요", "o": [["“그 얘기는 밥 다 먹고 유료예요”", "mood"], ["“저랑 과일 좀 깎으러 가요”", "shield"], ["다 먹은 그릇을 들고 먼저 일어나요", "indep"]]}, {"q": "가족 생일 케이크를 준비해요", "o": [["좋아하는 과일을 더 얹어 달라고 해요", "sweet"], ["초 몇 개 꽂을지는 당사자에게 맡겨요", "shield"], ["말없이 케이크를 들고 나타나요", "nonews"]]}, {"q": "집에 있던 선반이 기울었어요", "o": [["고친 뒤에 사진을 올려요", "indep"], ["다친 사람 없는지부터 물어요", "sweet"], ["단톡은 나중에 보고 집에 가서 살펴요", "nonews"]]}, {"q": "다 같이 사진을 찍는데 표정이 굳었어요", "o": [["연속 촬영과 타이머를 같이 켜요", "it"], ["어릴 때 찍은 자세를 따라 해요", "mood"], ["사진 싫어하는 분 옆에 제가 서요", "shield"]]}, {"q": "외식하러 왔는데 주문 화면이 낯설어요", "o": [["다음번에 쓸 버튼을 짚어 드려요", "it"], ["늘 드시던 메뉴가 맞는지 여쭤봐요", "sweet"], ["일단 제 것부터 주문해 보여 드려요", "indep"]]}, {"q": "가족 여행을 한 번 더 가자고 해요", "o": [["사진을 같이 볼 폴더를 만들어요", "it"], ["가장 멀리서 오는 분 일정부터 봐요", "shield"], ["작년에 잃어버린 제 모자부터 찾자고 해요", "mood"]]}],
  compute(a){
   const vote=x=>omitted?x.others[0]:x.data;

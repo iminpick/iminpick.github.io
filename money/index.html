@@ -2,14 +2,14 @@
 <html lang="ko">
 <head>
 <meta charset="UTF-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-X8lC4cEl3ErvHQxCSwp34OzW1E1rfgjitUKh6Cr2Ipk='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-rYubgKWPXoIufR1uT25H8nHJoHB1cktx+oYjVnsiyzM='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="robots" content="noindex,nofollow">
-<meta property="og:image" content="https://iminpick.github.io/assets/cards/money.png">
+<meta property="og:image" content="https://iminpick.pages.dev/assets/cards/money.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<link rel="canonical" href="https://iminpick.github.io/money/">
-<meta property="og:url" content="https://iminpick.github.io/money/">
+<link rel="canonical" href="https://iminpick.pages.dev/money/">
+<meta property="og:url" content="https://iminpick.pages.dev/money/">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>제 지갑에 붙은 별명은 뭘까요?</title>
 <meta name="description" content="배송비 3천 원을 아끼려고 뭘 더 담으셨나요?">
@@ -62,7 +62,7 @@
   <p class="foot">재미로 보는 테스트예요<br>답은 저장하지 않아요</p>
 </section>
 </div>
-<script src="../assets/core.js?v=5de8d37f04"></script>
+<script src="../assets/core.js?v=35cccdd5d0"></script>
 <script src="../assets/quick.js?v=37ee69e628"></script>
 <script>
 
@@ -83,7 +83,7 @@ function winningType(votes) {
 const R={"mood": ["기분값 포함", "오늘 좀 힘들어서 디저트를 주문했어요", "내일 힘들까 봐 하나 더 담았어요", "나 오늘 또 뭐 시켰게?"], "plan": ["쿠폰 회계사", "배송비를 아끼려고 양말을 넣었어요", "계산기를 두드려 보고 양말을 조용히 뺐어요", "너라면 양말 넣어, 배송비 내?"], "exp": ["추억 할부", "그날 산 티셔츠는 어디 있는지 몰라요", "비 맞으면서 먹은 휴게소 감자는 아직 얘기해요", "우리 또 가면 그거 또 먹을 거지?"], "saver": ["잔액 감상가", "고민만 하다 할인 끝난 걸 봤어요", "가격만큼 돈을 번 기분이 들어요", "내가 안 산 거 오늘만 얼마게?"], "gift": ["남의 장바구니", "제 거 살 땐 후기를 세 페이지 더 읽어요", "친구가 예쁘다고 하면 그 자리에서 포장까지 해요", "내가 너한테 뭐 사 줄 것 같아?"], "regret": ["결제 후 수사대", "구매 확정은 했는데 가격 비교는 지금부터예요", "더 싸게 파는 곳을 찾고도 택배는 반가워요", "너도 사 놓고 최저가 또 찾아?"]},fk=PICK.param("r"),hasFriend=Object.prototype.hasOwnProperty.call(R,fk);
 const omitted=false;
 quickTest({id:"money",limit:0,shuffle:true,
- friend:()=>hasFriend?["친구 지갑은 ‘{n}’이래요".replace("{n}",R[fk][0]),"같이 쇼핑하면 누가 말릴까요?"]:null,
+ friend:()=>hasFriend?["친구 지갑의 별명은 ‘{n}’".replace("{n}",R[fk][0]),"같이 쇼핑하면 누가 말릴까요?"]:null,
  questions:[{"q": "뜻밖의 돈이 들어왔어요, 바로 열어 볼 앱은요?", "o": [["배달 메뉴에서 토핑을 골라요", "mood"], ["잔액이 바뀐 걸 한 번 더 봐요", "saver"], ["이번 달 고정비를 빼 봐요", "plan"]]}, {"q": "어제 산 신발이 오늘부터 반값이래요", "o": [["영수증과 반품 기한부터 찾아요", "regret"], ["알림을 끄고 신발을 신어요", "saver"], ["쿠폰까지 넣어 실제 차액을 봐요", "plan"]]}, {"q": "둘이 쓰라는 숙박권이 생겼어요", "o": [["평소 가 보고 싶던 동네부터 골라요", "exp"], ["추가 요금 없는 날을 찾아요", "saver"], ["마침 기념일인 두 사람에게 줘요", "gift"]]}, {"q": "친구 생일까지 딱 일주일이에요", "o": [["지난 대화에서 “예쁘다”를 검색해요", "gift"], ["보자마자 웃을 물건을 바로 주문해요", "mood"], ["같이 배울 수 있는 수업을 예약해요", "exp"]]}, {"q": "무료 배송까지 2천 원 남았어요", "o": [["지난 주문엔 배송비를 냈는지 봐요", "regret"], ["배송비와 양말 가격을 비교해요", "plan"], ["옆 사람에게 필요한 게 있는지 물어요", "gift"]]}, {"q": "오늘 고생한 저에게 상을 준다면요?", "o": [["평소 빼던 추가 토핑을 다 넣어요", "mood"], ["야경 보러 가는 막차를 타요", "exp"], ["어제 산 물건 후기가 더 올라왔나 봐요", "regret"]]}, {"q": "오래 보던 의자가 한 개 남았어요", "o": [["줄자로 책상 높이부터 재요", "plan"], ["사 놓고 다른 색 사진을 다시 봐요", "regret"], ["창을 닫고 지금 의자를 당겨 앉아요", "saver"]]}, {"q": "지난달 결제 내역에서 눈에 띄는 건요?", "o": [["친구와 길을 잃었던 날의 분식집", "exp"], ["선물 받자마자 온 인증 사진", "gift"], ["새벽에 고른 잠옷 두 벌", "mood"]]}],
  compute(a){
   const vote=x=>omitted?x.others[0]:x.data;

@@ -2,14 +2,14 @@
 <html lang="ko">
 <head>
 <meta charset="UTF-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-/At2tTsdffbXjRjX2o27ytlixCJSJ5azbpsmE1zEe5c='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-/ugSH7LKqfxlCiBoynJs6mntmDn7neLa4vO6xZosp2g='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="robots" content="noindex,nofollow">
-<meta property="og:image" content="https://iminpick.github.io/assets/cards/battery.png">
+<meta property="og:image" content="https://iminpick.pages.dev/assets/cards/battery.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<link rel="canonical" href="https://iminpick.github.io/battery/">
-<meta property="og:url" content="https://iminpick.github.io/battery/">
+<link rel="canonical" href="https://iminpick.pages.dev/battery/">
+<meta property="og:url" content="https://iminpick.pages.dev/battery/">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>저는 뭘로 충전될까요?</title>
 <meta name="description" content="약속이 취소됐어요, 이미 신발까지 신었는데요">
@@ -62,7 +62,7 @@
   <p class="foot">재미로 보는 테스트예요<br>답은 저장하지 않아요</p>
 </section>
 </div>
-<script src="../assets/core.js?v=5de8d37f04"></script>
+<script src="../assets/core.js?v=35cccdd5d0"></script>
 <script src="../assets/quick.js?v=37ee69e628"></script>
 <script>
 
@@ -83,7 +83,7 @@ function winningType(votes) {
 const R={"home": ["현관문 잠금", "놀러 가려고 사 둔 간식을 집에서 열었어요", "집에 다 있는데 어디를 가려고 했나 싶어요", "우리 각자 집에서 같이 쉴래?"], "people": ["수다 보조배터리", "피곤해서 오늘은 진짜 일찍 들어가려고 했어요", "친구랑 헤어진 뒤에도 통화하면서 집에 왔어요", "우리 마지막 인사하고 몇 분 더 떠들었지?"], "move": ["한 바퀴 추가", "생각 좀 비우려고 동네 한 바퀴만 돌았어요", "집 앞에 왔더니 반대 방향 풍경이 궁금해졌어요", "우리 잠깐 걸을래? 진짜 잠깐"], "hobby": ["한 판 더", "취미에 딱 30분만 쓰려고 차를 한 잔 탔어요", "차가운 차가 됐고 오늘이 내일이 됐어요", "내가 금방 끝난다고 하면 믿어?"], "sleep": ["베개 급속 충전", "“저 안 자요”라고 또박또박 대답했어요", "그게 어제의 마지막 기억이에요", "나 어제 몇 시부터 말 없어졌어?"], "out": ["일단 밖으로", "바람만 쐬러 나왔는데 빵 봉투가 두 개예요", "집에 가는 길에 처음 보는 골목도 하나 찾았어요", "나 빵만 사 올게, 같이 갈래?"]},fk=PICK.param("r"),hasFriend=Object.prototype.hasOwnProperty.call(R,fk);
 const omitted=false;
 quickTest({id:"battery",limit:0,shuffle:true,
- friend:()=>hasFriend?["친구는 ‘{n}’이래요".replace("{n}",R[fk][0]),"같은 방법으로 쉴 수 있을까요?"]:null,
+ friend:()=>hasFriend?["친구의 충전 방식은 ‘{n}’".replace("{n}",R[fk][0]),"같은 방법으로 쉴 수 있을까요?"]:null,
  questions:[{"q": "신발까지 신었는데 약속이 취소됐어요", "o": [["현관에서 바로 양말까지 벗어요", "home"], ["근처 사는 친구에게 전화를 걸어요", "people"], ["옷 입은 김에 새로 생긴 빵집에 가요", "out"]]}, {"q": "토요일 아침, 눈이 저절로 떠졌어요", "o": [["반대쪽으로 돌아누워 봐요", "sleep"], ["사람 몰리기 전에 강변에 가요", "move"], ["어제 막힌 부분을 다시 해 봐요", "hobby"]]}, {"q": "유난히 긴 하루가 끝났어요", "o": [["베개에 얼굴을 묻어요", "sleep"], ["“야, 오늘 진짜”로 통화를 시작해요", "people"], ["한 정거장 먼저 내려 걸어요", "move"]]}, {"q": "집에 혼자 있는 한 시간이 생겼어요", "o": [["좋아하는 자리에 간식부터 놓아요", "home"], ["거실에서 스트레칭을 시작해요", "move"], ["식탁에 미뤄 둔 취미 도구를 펼쳐요", "hobby"]]}, {"q": "사흘을 내리 쉴 수 있대요", "o": [["냉장고를 채우고 잠옷을 꺼내요", "home"], ["지도에서 처음 보는 역을 눌러 봐요", "out"], ["완성 못 한 작품을 다시 꺼내요", "hobby"]]}, {"q": "카페에서 유독 마음에 드는 자리는요?", "o": [["지나가는 사람이 보이는 창가", "out"], ["여럿이 둘러앉는 둥근 탁자", "people"], ["콘센트가 있는 넓은 구석", "hobby"]]}, {"q": "생각이 꼬리를 무는 오후예요", "o": [["운동화 끈부터 질끈 묶어요", "move"], ["커튼을 치고 이불을 당겨요", "sleep"], ["어제와 다른 길로 나가 봐요", "out"]]}, {"q": "일요일 저녁, 다음 주 저를 위해 뭘 해 둘까요?", "o": [["좋아하는 간식을 서랍에 채워요", "home"], ["알람을 맞추고 휴대폰을 멀리 둬요", "sleep"], ["금요일에 놀 친구와 약속을 잡아요", "people"]]}],
  compute(a){
   const vote=x=>omitted?x.others[0]:x.data;

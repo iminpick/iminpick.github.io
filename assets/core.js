@@ -53,7 +53,8 @@ let tt;function toast(m){let t=$("toast");if(!t){t=document.createElement("div")
 function buzz(p){try{if(navigator.userActivation?.hasBeenActive)navigator.vibrate?.(p)}catch(e){}}
 function param(k){try{return new URLSearchParams(location.search).get(k)}catch(e){return null}}
 function setUrl(q){try{history.replaceState(null,"",location.pathname)}catch(e){}}
-function pageUrl(q){try{if(location.protocol.startsWith("http"))return location.origin+location.pathname.replace(/index\.html$/,"")+(q||"")}catch(e){}return ""}
+const shareOrigin="https://iminpick.pages.dev";
+function pageUrl(q){try{if(location.protocol.startsWith("http"))return shareOrigin+location.pathname.replace(/index\.html$/,"")+(q||"")}catch(e){}return ""}
 function copyText(t){try{navigator.clipboard.writeText(t).then(()=>toast("복사됐어요, 카톡에 붙여넣어 주세요"),()=>toast("여기서는 복사가 막혀 있어요"))}catch(e){toast("여기서는 복사가 막혀 있어요")}}
 function share(text,q){
   track("share");const url=pageUrl(q);
@@ -126,7 +127,7 @@ async function saveImage(lines,file,bg){
     });
     box(94,1602,892,3,1,"#c2c4bb");
     label("친구라면 어떤 결과가 나올까요?",94,1652,43,800,ink);
-    label(location.hostname,94,1731,35,600,"#42515d");
+    label(new URL(shareOrigin).hostname,94,1731,35,600,"#42515d");
     const a=document.createElement("a");a.download=(file||"pick")+".png";a.href=c.toDataURL("image/png");a.click();toast("이미지 저장을 요청했어요");
   }catch(e){toast("여기서는 저장이 막혀 있어요")}
 }
@@ -198,5 +199,5 @@ function init(o){
   }
  }
 }
-window.PICK={scene,init,track,shuffle,show,toast,buzz,param,setUrl,share,copyLink,saveImage,renderNext,$,CATALOG};
+window.PICK={shareOrigin,scene,init,track,shuffle,show,toast,buzz,param,setUrl,share,copyLink,saveImage,renderNext,$,CATALOG};
 })();

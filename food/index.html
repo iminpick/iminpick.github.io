@@ -2,14 +2,14 @@
 <html lang="ko">
 <head>
 <meta charset="UTF-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-DfSYdUv6FvR4NYPHLQUgHsudrmKdd5I3oy40z3inLhk='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-MWwzoesvlSFrXpLtZzj95CfevoRx9CfnYIsg4xR2Dmc='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="robots" content="noindex,nofollow">
-<meta property="og:image" content="https://iminpick.github.io/assets/cards/food.png">
+<meta property="og:image" content="https://iminpick.pages.dev/assets/cards/food.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<link rel="canonical" href="https://iminpick.github.io/food/">
-<meta property="og:url" content="https://iminpick.github.io/food/">
+<link rel="canonical" href="https://iminpick.pages.dev/food/">
+<meta property="og:url" content="https://iminpick.pages.dev/food/">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>저랑 닮은 야식은 뭘까요?</title>
 <meta name="description" content="“난 한 입만”이라고 말한 뒤의 여덟 장면이에요">
@@ -62,7 +62,7 @@
   <p class="foot">재미로 보는 테스트예요<br>답은 저장하지 않아요</p>
 </section>
 </div>
-<script src="../assets/core.js?v=5de8d37f04"></script>
+<script src="../assets/core.js?v=35cccdd5d0"></script>
 <script src="../assets/quick.js?v=37ee69e628"></script>
 <script>
 
@@ -83,7 +83,7 @@ function winningType(votes) {
 const R={"tteok": ["맵찔이 떡볶이", "“누가 이렇게 맵게 시켰어요?” 하고 물었어요", "제 손에 들린 주문서에 맵기 한 단계 추가라고 쓰여 있어요", "나 매워할 때 왜 아무도 안 말려?"], "gukbap": ["단골 국밥", "옆집에 새 가게가 생겨서 구경하러 갔어요", "구경을 마치고 늘 가던 집에서 늘 먹던 걸 먹었어요", "우리 늘 먹던 데라고 하면 어디게?"], "mala": ["집게 든 마라탕", "딱 세 가지만 넣으려고 했어요", "저울 위에 올려 보니 세 가지가 세 줌씩 들어갔어요", "내가 마지막까지 안 빼는 재료 뭐게?"], "chicken": ["평화의 반반치킨", "둘 다 양념이 좋대서 반반을 시켰어요", "이제 둘 다 마지막 양념 한 조각만 보고 있어요", "너 양념 먹을래? 나도 양념인데"], "ramen": ["슬리퍼 컵라면", "뭘 먹을지 정하기도 전에 슬리퍼를 신었어요", "물 붓고 기다리는 동안 삼각김밥까지 깠어요", "편의점 가면 너 뭐부터 골라?"], "jokbal": ["본체는 막국수", "족발을 시키려고 모인 자리였어요", "막국수를 하나 더 시키자는 말에 처음으로 전원이 동의했어요", "족발 없이 막국수만 오면 화낼 거야?"]},fk=PICK.param("r"),hasFriend=Object.prototype.hasOwnProperty.call(R,fk);
 const omitted=false;
 quickTest({id:"food",limit:0,shuffle:true,
- friend:()=>hasFriend?["친구 메뉴는 ‘{n}’이래요".replace("{n}",R[fk][0]),"같은 상에 올릴 메뉴를 골라 볼까요?"]:null,
+ friend:()=>hasFriend?["친구와 닮은 야식은 ‘{n}’".replace("{n}",R[fk][0]),"같은 상에 올릴 메뉴를 골라 볼까요?"]:null,
  questions:[{"q": "밤 11시, “배 안 고파?”라는 연락이 왔어요", "o": [["늘 가던 국밥집 마감 시간을 봐요", "gukbap"], ["“너 뭐 먹고 싶은데?” 하고 물어요", "chicken"], ["슬리퍼를 신으면서 답장해요", "ramen"]]}, {"q": "메뉴 사진이 똑같은 가게가 세 곳이에요", "o": [["토핑을 따로 고를 수 있는 곳", "mala"], ["반반이 되는 곳", "chicken"], ["제 지난 주문이 표시된 곳", "gukbap"]]}, {"q": "친구가 “오늘 하루 진짜 길었다”래요", "o": [["둘이 땀날 만큼 매운 걸 골라요", "tteok"], ["식기 전에 먹을 수 있는 집으로 가요", "gukbap"], ["일단 작은 상을 큰 상으로 바꿔요", "jokbal"]]}, {"q": "“한 입만” 하려던 제 앞에 그릇이 왔어요", "o": [["매운 국물에 튀김부터 찍어요", "tteok"], ["제가 좋아하는 재료 하나를 콕 집어요", "mala"], ["뚜껑을 접어 앞접시를 만들어요", "ramen"]]}, {"q": "친구 셋이 더 온대요, 주문을 바꾼다면요?", "o": [["같이 도전할 매운맛을 추가해요", "tteok"], ["못 먹는 것부터 한 명씩 물어봐요", "chicken"], ["사이드 메뉴를 두 개 더 골라요", "jokbal"]]}, {"q": "주문 직전 신메뉴 사진이 떴어요", "o": [["소스를 바꿔서 먹어 봐요", "mala"], ["원래 메뉴랑 반씩 되는지 봐요", "chicken"], ["이미 데운 걸 들고 계산대로 가요", "ramen"]]}, {"q": "배달이 늦어진대요, 먼저 할 일은요?", "o": [["곁들여 먹을 주먹밥을 만들어요", "jokbal"], ["집 앞에서 간식 하나를 사 와요", "ramen"], ["제가 주문한 재료 목록을 구경해요", "mala"]]}, {"q": "마지막 한 입까지 먹었어요, 이제는요?", "o": [["남은 소스에 밥까지 비벼요", "jokbal"], ["따뜻한 물을 한 잔씩 따라요", "gukbap"], ["“하나도 안 맵네” 하면서 우유를 찾아요", "tteok"]]}],
  compute(a){
   const vote=x=>omitted?x.others[0]:x.data;

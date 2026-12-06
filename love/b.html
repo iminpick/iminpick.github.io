@@ -2,14 +2,14 @@
 <html lang="ko">
 <head>
 <meta charset="UTF-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-dUi1eA1QpTcjyPUGIg7tI5GH9FcQW2nn+jpij3oMW7U='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-1UcU2gjXGwDVRtJqAOylnKpDqYBPT4PMCdx/voShK1k='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="robots" content="noindex,nofollow">
-<meta property="og:image" content="https://iminpick.github.io/assets/cards/love.png">
+<meta property="og:image" content="https://iminpick.pages.dev/assets/cards/love.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<link rel="canonical" href="https://iminpick.github.io/love/b.html">
-<meta property="og:url" content="https://iminpick.github.io/love/b.html">
+<link rel="canonical" href="https://iminpick.pages.dev/love/b">
+<meta property="og:url" content="https://iminpick.pages.dev/love/b">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>이거 데이트 신청 맞죠? · 연애 직감 테스트</title>
 <meta name="description" content="영화표 두 장이 생겼다는 톡에 뭐라고 답하시겠어요? 열 번의 답장으로 보는 연애 직감 테스트">
@@ -112,7 +112,7 @@ button{font:inherit;border:0;cursor:pointer;color:inherit;background:none}
 </div>
 <div class="toast" id="toast"></div>
 
-<script src="../assets/core.js?v=5de8d37f04"></script>
+<script src="../assets/core.js?v=35cccdd5d0"></script>
 <script>
 const track = window.PICK?.track || (() => {});
 window.PICK?.init({id:"love", v:"b"});
@@ -120,7 +120,7 @@ window.PICK?.init({id:"love", v:"b"});
 const TEST={
   id:"love-gut",
   share:t=>"나 ‘"+t+"’래 ㅋㅋ 근데 너라면 영화표 두 장 생겼단 말에 뭐라고 답해?",
-  fromFriend:t=>["친구는 ‘"+t+"’래요","같은 톡에 뭐라고 답하실래요?"],
+  fromFriend:t=>["친구의 결과는 ‘"+t+"’","같은 톡에 뭐라고 답하실래요?"],
   questions:[
     {q:"“영화표 두 장 생겼어” 그다음 말이 없어요",tag:"영화표 두 장",o:[["“나 토요일에 돼!”","A","초대장이 오기도 전에 참석을 누르셨어요"],["“오 무슨 영화?”","W","일단 장르부터 물어보고 초대는 기다리셨어요"]]},
     {q:"“근데 너 그 영화 봤다며?” 맞아요, 어제 봤어요",tag:"어제 본 영화",o:[["“너랑 보는 건 처음이잖아”","D","영화는 두 번째여도 옆자리는 처음이라고 하셨어요"],["“마침 결말을 놓쳤어”","I","같이 보고 싶다는 말은 결말 뒤에 숨겨 두셨어요"]]},
@@ -147,7 +147,7 @@ const friendType=PICK.param("r");
 function together(){
   if(!Object.hasOwn(TEST.results,friendType))return "";
   if(friendType===curKey)return "친구와 같은 결과예요 ㆍ 두 분 다 영화표 얘기에 같은 답장을 고르셨을까요?";
-  return "친구는 ‘"+TEST.results[friendType].n+"’예요 ㆍ 두 분 중 먼저 만나자고 하는 쪽은 누구인가요?";
+  return "친구는 ‘"+TEST.results[friendType].n+"’ 유형이에요 ㆍ 두 분 중 먼저 만나자고 하는 쪽은 누구인가요?";
 }
 function result(){
   const c={A:0,W:0,D:0,I:0};ans.forEach(a=>c[a.v]++);
@@ -159,7 +159,7 @@ function result(){
 const $=id=>document.getElementById(id);
 let i=0,ans=[],t0=0,lock=false,curKey="";
 function setUrl(){try{history.replaceState(null,"",location.pathname)}catch(e){}}
-function shareUrl(){try{if(location.protocol.startsWith("http"))return location.origin+location.pathname.replace(/[^/]*$/,"")+"?r="+curKey}catch(e){}return ""}
+function shareUrl(){try{if(location.protocol.startsWith("http"))return PICK.shareOrigin+location.pathname.replace(/[^/]*$/,"")+"?r="+curKey}catch(e){}return ""}
 function show(id){document.querySelectorAll(".screen").forEach(s=>s.classList.remove("on"));$(id).classList.add("on");window.scrollTo(0,0)}
 function toast(m){$("toast").textContent=m;$("toast").classList.add("on");setTimeout(()=>$("toast").classList.remove("on"),1800)}
 function buzz(p){try{if(navigator.userActivation?.hasBeenActive)navigator.vibrate?.(p)}catch(e){}}
