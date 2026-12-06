@@ -1,0 +1,20 @@
+.picknav{display:flex;align-items:center;justify-content:space-between;margin-bottom:30px;gap:12px;font:600 13px/1.5 sans-serif}
+.picknav a{padding:8px 0;color:#b6b6bf;text-decoration:none}.picknav a:first-child{font-size:16px;color:#fff;font-weight:900;letter-spacing:-.7px}
+.wrap .picknav{padding:0 18px;margin:8px 0 0}
+.opinion{background:#191a1e;padding:18px;border-radius:16px;margin:24px 0;color:#fafafa}
+.opinion div{display:flex;gap:8px;margin:12px 0}.opinion button{border-radius:12px;padding:12px 4px;flex:1;font-size:15px;color:#fff;background:#303137}
+.opinion button[aria-pressed=true]{color:#17171c;background:#ffb57c;font-weight:bold}
+.opinion p,.opinion summary,.opinion a{font-size:13px;line-height:1.65;color:#c4c5cb}
+.opinion summary{cursor:pointer;padding:8px 0}.opinion a{color:#ffbf8c;display:block;padding:10px 0}
+.picklink{display:block;color:white;text-decoration:none;font-weight:700;font-size:17px;line-height:1.45;padding:15px 0;border-bottom:1px solid #353539}
+.picklink small{display:block;font-size:14px;color:#b4b4bc;margin-top:4px;font-weight:400}
+.picks{margin-top:8px}#nexts{margin-top:20px}
+.app{min-height:100svh}.screen .count,.screen .small,.screen .tiny,.screen .again,.screen .foot,.screen #ctx{color:#acacb4}.screen #ctx{padding-bottom:18px}
+.screen #s-start,.screen .choices,.screen .go{scroll-margin:20px}.screen .list{margin-bottom:24px}
+#s-start h1{overflow-wrap:anywhere}#s-start #go{margin-top:24px}
+#who button{overflow-wrap:anywhere}.again{padding:12px}button:focus-visible,a:focus-visible{outline:3px solid #fba965;outline-offset:3px}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+
+.opinion label{display:block;font-size:14px;line-height:1.65;margin:8px 0}.opinion select{padding:8px 12px;margin:6px 0;display:block;font:inherit;background:#fff;color:#13191c;border-radius:8px}
+.screen button.again,.r button.again{display:block;width:100%;border:1px solid #49494c;border-radius:14px;padding:15px;margin:10px 0 0;color:#eee;font-weight:700;text-decoration:none;font-size:16px}
+.screen .next{margin-top:4px}.opinion[hidden],.opinion details[hidden]{display:none}

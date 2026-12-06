@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-WYFm5BLDqyB3XfhfkkIODHKiDsQjOva54rPt7O3VMhQ='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>게임 한 판, 나는 무슨 담당일까요?</title>
+<meta name="description" content="역에 도착했는데 친구 한 명이 안 보여요, 다섯 번의 선택으로 내 역할을 알아보세요">
+<meta property="og:title" content="게임 한 판, 나는 무슨 담당일까요?">
+<meta property="og:description" content="역에 도착했는데 친구 한 명이 안 보여요, 다섯 번의 선택으로 내 역할을 알아보세요">
+<link rel="stylesheet" href="../assets/core.css">
+<style>
+:root{--a:#9af8c5;--aon:#101010}
+.q{margin:36px 0 6px}
+#ctx{font-size:14px;color:#666;margin-bottom:auto;min-height:20px}
+.tname{font-size:24px;font-weight:800;margin-top:30px}
+
+.hobby-art{display:block;position:relative;isolation:isolate;overflow:hidden;aspect-ratio:2.5;
+  width:100%;max-height:175px;margin:28px 0;border-radius:16px}
+.hobby-art::before,.hobby-art::after{content:"";position:absolute}
+#ctx{color:#bcbcbc;margin:6px 0 auto;padding-bottom:22px}
+#count{color:var(--a);letter-spacing:1px}
+#s-start .small{color:#bcbcbc}
+#s-start #pre{color:var(--a);font-weight:700}
+#s-result .list p{word-break:keep-all;overflow-wrap:anywhere}
+@media(max-height:590px){.hobby-art{max-height:100px;margin:18px 0}}
+
+.hobby-art{background:radial-gradient(circle at 74% 23%,#e3f9cc 0 6%,transparent 6.4%),
+  linear-gradient(150deg,transparent 58%,#284c65 58% 71%,transparent 71%),
+  linear-gradient(23deg,#183d4b 35%,transparent 35%),linear-gradient(#122440,#5e739c)}
+.hobby-art::before{inset:44% 21% 15% 0;border-radius:0 30px 4px 0;
+  background:linear-gradient(#c5ebee 0 15%,transparent 15% 55%,#c5ebee 55% 70%,#2a8b87 70% 81%,#b3dfde 81%),
+  repeating-linear-gradient(90deg,#b6dce3 0 6%,#ffd186 6% 16%,#284556 16% 17%)}
+.hobby-art::after{inset:85% 0 0;background:repeating-linear-gradient(90deg,#172235 0 19px,#39415a 19px 24px);
+  border-top:5px solid #101a29}
+
+</style>
+<link rel="stylesheet" href="../assets/pick.css">
+</head>
+<body class="hobby">
+<div class="tline" id="tl" style="display:none"></div>
+<div class="app">
+<section class="screen on" id="s-start">
+  <p class="small" id="pre">협동 게임 취향 테스트</p>
+  <h1 class="big" id="hook" style="margin-top:14px">세 명이 같이 타야<br>출발하는 열차예요</h1>
+  <p class="small" style="margin-top:16px">역에 도착했는데 친구 한 명이 안 보여요, 다섯 번의 선택으로 내 역할을 알아보세요<span class="hobby-art" aria-hidden="true"></span></p>
+  <div style="margin-top:auto"><button class="go" id="go">시작</button></div>
+</section>
+<section class="screen" id="s-quiz">
+  <span class="count" id="count"></span>
+  <h2 class="big q" id="q"></h2>
+  <p id="ctx"></p>
+  <div class="choices" id="choices"></div>
+</section>
+<section class="screen" id="s-wait"><div class="dots"><i></i><i></i><i></i></div></section>
+<section class="screen reveal" id="s-result">
+  <p class="small">결과</p>
+  <p class="hit" id="hit"></p>
+  <div id="extra"></div>
+  <p class="tname" id="tname"></p>
+  <div class="list" id="list"></div>
+
+  <div><button class="go" id="share">같이 게임할 친구에게 보내기</button><div class="row"><button class="sub" id="save">이미지 저장</button><button class="sub" id="copy">링크 복사</button></div></div>
+  <div class="next" id="next"></div>
+  <button class="again" id="again">다시 하기</button>
+  <p class="foot">취향에 따라 달라지는 가벼운 테스트예요</p>
+</section>
+</div>
+<script src="../assets/core.js"></script>
+<script src="../assets/quick.js"></script>
+<script>
+
+const outcomes = [["길 찾는 대장", "친구들이 헤매는 동안 이미 다음 역 지도를 펼쳤어요", "다음 판에는 길을 알려 주기 전에 친구들이 어디까지 샛길로 빠지나 지켜보세요"], ["전원 탑승 담당", "기차가 떠나기 전에 가장 먼저 세어 본 건 일행 수예요", "셋이 같이 찍힌 첫 화면을 저장해 두고 다음 판 초대장으로 써 보세요"], ["숨은 장면 발굴가", "한 판 끝나고도 친구들이 얘기할 장면을 하나씩 만들어요", "다음 역엔 누르면 안 된다고 적힌 단추가 두 개나 있어요"]];
+const shared = PICK.param("r");
+const friendResult = /^[0-9]{1,2}$/.test(shared) ? outcomes[Number(shared)] : null;
+
+const questions = [{"q": "친구 캐릭터가 지도에서 사라졌어요", "ctx": "", "o": [["발자국을 따라가요", 0], ["마지막으로 본 곳에서 불러요", 1], ["친구가 찜한 보물 상자를 열어요", 2]]}, {"q": "분실물 보관소에서 하나만 챙길 수 있어요", "ctx": "", "o": [["역무원이 그린 지름길 지도요", 0], ["멀리서도 보이는 응원 깃발이요", 1], ["누르면 오리 소리가 나는 단추요", 2]]}, {"q": "친구가 지붕 위에 있어요\u003cbr>“나 어떻게 올라왔지?”", "ctx": "", "o": [["벽 뒤에서 사다리를 찾아요", 0], ["친구가 내려올 자리에 쿠션을 쌓아요", 1], ["저도 올라가서 방법을 알아내요", 2]]}, {"q": "셋이 모였는데 표가 두 장이에요", "ctx": "", "o": [["표 뒷면의 작은 글씨를 읽어요", 0], ["각자 가방을 같이 뒤져 봐요", 1], ["한 장을 반으로 접어서 두 장처럼 내밀어요", 2]]}, {"q": "두 장 중 하나가 2인권이었어요\u003cbr>이제 뭐 하실래요?", "ctx": "", "o": [["다음 역의 숨은 길을 찾아요", 0], ["창가 자리를 친구에게 양보해요", 1], ["이번엔 제가 지붕에 올라가 봐요", 2]]}];
+const replies = [["발자국이 분실물 보관소 앞에서 끊겼어요", "보관소 쪽에서 대답이 들려요", "상자 안에 보관소 열쇠가 있어요"], ["지도 구석에 사다리 표시가 있어요", "깃발을 흔드니 친구가 손을 흔들어요", "꽥 소리에 놀란 친구가 고개를 내밀어요"], ["사다리 밑에서 젖은 표 한 장을 주웠어요", "쿠션 사이에 구겨진 표가 있었어요", "둘이 같이 굴러 내려오다 표를 한 장 잃어버렸어요"], ["작은 글씨를 읽은 보람이 있네요", "친구 가방 속 영수증에 2인권이라고 적혀 있어요", "역무원이 접힌 표를 펴서 뒷면을 보여 줬어요"]];
+replies.forEach((choices, index) => {
+  questions[index + 1].ctx = answers => choices[answers[index].data];
+});
+quickTest({
+  id: "gaming",
+  limit: 0,
+  shuffle: true,
+  questions,
+  friend() {
+    if (!friendResult) return null;
+    return ["친구의 결과는 ‘" + friendResult[0] + "’", "같은 팀이면 무슨 역할일까요?"];
+  },
+  compute(answers) {
+    const picks = answers.map(answer => answer.data);
+    const counts = outcomes.map(() => 0);
+    for (const pick of picks) counts[pick]++;
+    const best = Math.max(...counts);
+    const result = picks.slice().reverse().find(choice => counts[choice] === best);
+    const opening = ["따라가던 발자국 중 반은 방금 지나간 역장님 거였어요", "보관소에서 대답이 들렸어요, 친구가 장난으로 남긴 녹음이었어요", "상자를 열자 지붕 위에서 친구가 외쳤어요, “그거 내 건데!”"];
+    const personal = [opening[picks[0]]];
+    const [title, ...details] = outcomes[result];
+    const lines = [...personal, ...details];
+    return {
+      hit: "오늘 우리 팀에서 맡은 역할은" + "<br><u>" + title + "</u>",
+      lines,
+      q: "?r=" + result,
+      share: "나 오늘 게임에서 ‘{title}’래 ㅋㅋ 우리 셋이 기차 탈 수 있겠냐".replace("{title}", title),
+      img: [
+        {t: "협동 게임 취향 테스트", size: 46, color: "#9af8c5"},
+        {t: title, size: 82, gap: 48},
+        {t: lines[0], size: 46, weight: 600, gap: 58, color: "#eee"},
+        {t: "같은 팀이면 무슨 역할일까요?", size: 43, weight: 600, gap: 72, color: "#9af8c5"}
+      ]
+    };
+  }
+});
+
+</script>
+</body>
+</html>

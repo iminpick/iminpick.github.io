@@ -2,10 +2,12 @@
 <html lang="ko">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<title>썸 7일: 사귈 수 있을까</title>
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-7L8IZ8H2kmPoNgmhx6sN+adnoy22vm7SWTVZ2ZV00HE='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>썸 7일, 사귈 수 있을까요?</title>
 <meta name="description" content="지우랑 카톡 7일, 너무 들이대도 너무 무심해도 끝나요, 엔딩은 8개예요">
-<meta property="og:title" content="썸 7일: 사귈 수 있을까">
+<meta property="og:title" content="썸 7일, 사귈 수 있을까요?">
 <meta property="og:description" content="너무 들이대도 너무 무심해도 끝나요, 엔딩은 8개예요">
 <link rel="stylesheet" href="../assets/core.css">
 <style>
@@ -57,6 +59,7 @@ body{overflow-x:hidden}
 .col li.got{color:#fff;background:#2a1018;border:1px solid #5a1a2a}
 .col li.now{border-color:var(--a);color:#fff}
 </style>
+<link rel="stylesheet" href="../assets/pick.css">
 </head>
 <body>
 <div class="app">
@@ -83,7 +86,7 @@ body{overflow-x:hidden}
   <div class="stats" id="stats"></div>
   <div class="col" id="col"></div>
   <div><button class="go" id="retry" style="margin-top:24px">다른 엔딩 보러 가기</button></div>
-  <div class="ad"></div>
+
   <div><button class="sub" id="share">엔딩 자랑하기</button><div class="row"><button class="sub" id="save">이미지 저장</button><button class="sub" id="copy">링크 복사</button></div></div>
   <div class="next" id="next"></div>
   <p class="foot">지우와의 대화는 전부 지어낸 거예요<br>재미로 하는 게임이에요</p>
@@ -93,7 +96,7 @@ body{overflow-x:hidden}
 <script src="../assets/core.js"></script>
 <script>
 const P=PICK,$=P.$;P.init({id:"some7"});
-/* 이벤트: [일, 시간, 지우 메시지(null이면 상황 문구 sys), [[답장, 변화, 유형(G좋음/E들이댐/C무심), 지우 반응]], 시간초과시 [변화,유형,반응,내 표시]] */
+
 const EV=[
  [1,"오후 8:12","오늘 같이 수업 들은 지우야 ㅎㅎ 아까 필기 보여줘서 고마웠어",[["별거 아니야 ㅋㅋ 다음에 커피 사",10,"G","ㅋㅋㅋ 콜 커피 살게"],["언제든지!! 필기 매일 보내줄까?",-6,"E","아 ㅋㅋ 괜찮아 고마워"],["ㅇㅇ",-8,"C","...아 넵"]]],
  [1,"오후 9:40","근데 아까 이어폰으로 뭐 듣고 있었어?",[["맞혀봐 ㅋㅋ 힌트 줌",10,"G","오 뭔데 궁금하게"],["내 플리 통째로 보내줄게!! 최애 30곡",-5,"E","오… 많다 ㅋㅋ 천천히 들어볼게"],["그냥 아무거나",-7,"C","아 그렇구나"]]],
@@ -130,7 +133,8 @@ const ORDER=["couple","herconf","friend","limbo","rejected","drift","tooeager","
 let k=0,g=50,raf=0,t0=0,lim=6000,lock=true,st={G:0,E:0,C:0,miss:0,fast:0},got=[];
 try{got=JSON.parse(localStorage.getItem("some7_end")||"[]")}catch(e){}
 const fe=P.param("e");
-if(fe&&END[fe]){$("pre").textContent="친구 엔딩 도착";$("hook").innerHTML="친구는 '"+END[fe][0]+"' 엔딩을 봤대요<br>당신은 사귈 수 있을까요?";$("go").textContent="도전하기"}
+got=Array.isArray(got)?ORDER.filter(x=>got.includes(x)):[];
+if(ORDER.includes(fe)){$("pre").textContent="친구 엔딩 도착";$("hook").innerHTML="친구는 '"+END[fe][0]+"' 엔딩을 봤대요<br>당신은 사귈 수 있을까요?";$("go").textContent="도전하기"}
 if(got.length)$("colline").textContent="모은 엔딩 "+got.length+"/8";
 const wait=ms=>new Promise(r=>setTimeout(r,ms));
 function bub(cls,txt){const d=document.createElement("div");d.className="b "+cls;d.textContent=txt;$("chat").appendChild(d);requestAnimationFrame(()=>d.classList.add("in"));window.scrollTo(0,document.body.scrollHeight);return d}
@@ -153,7 +157,7 @@ async function run(){
   if(msg){const ty=note("typing","");ty.innerHTML="<i></i><i></i><i></i>";await wait(500+Math.min(900,msg.length*25));ty.remove();bub("them",msg);P.buzz(14)}
   else{await wait(400);note("sys",sys)}
   lim=Math.max(3200,6800-d*500);
-  const sh=opts.slice().sort(()=>Math.random()-.5);
+  const sh=P.shuffle(opts);
   $("opts").innerHTML="";sh.forEach(o=>{const b=document.createElement("button");b.className="op";b.textContent=o[0];b.onclick=()=>answer(o,false);$("opts").appendChild(b)});
   lock=false;t0=performance.now();
 }

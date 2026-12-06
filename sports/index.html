@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-oSniUZS4r+ITYO5Da9z+YqiETKCQMOVr2OES3PHBnOI='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>나를 운동하러 나오게 하는 건 뭘까요?</title>
+<meta name="description" content="기록, 같이 갈 사람, 끝나고 먹는 간식 중 하나를 고르라면요?">
+<meta property="og:title" content="나를 운동하러 나오게 하는 건 뭘까요?">
+<meta property="og:description" content="기록, 같이 갈 사람, 끝나고 먹는 간식 중 하나를 고르라면요?">
+<link rel="stylesheet" href="../assets/core.css">
+<style>
+:root{--a:#deff62;--aon:#101010}
+.q{margin:36px 0 6px}
+#ctx{font-size:14px;color:#666;margin-bottom:auto;min-height:20px}
+.tname{font-size:24px;font-weight:800;margin-top:30px}
+
+.hobby-art{display:block;position:relative;isolation:isolate;overflow:hidden;aspect-ratio:2.5;
+  width:100%;max-height:175px;margin:28px 0;border-radius:16px}
+.hobby-art::before,.hobby-art::after{content:"";position:absolute}
+#ctx{color:#bcbcbc;margin:6px 0 auto;padding-bottom:22px}
+#count{color:var(--a);letter-spacing:1px}
+#s-start .small{color:#bcbcbc}
+#s-start #pre{color:var(--a);font-weight:700}
+#s-result .list p{word-break:keep-all;overflow-wrap:anywhere}
+@media(max-height:590px){.hobby-art{max-height:100px;margin:18px 0}}
+
+.hobby-art{background:#bc4e3c}
+.hobby-art::before{width:125%;height:260%;left:-41%;top:28%;border-radius:50%;
+  border:3px solid #fff6dc;background:#3c875e;transform:rotate(-18deg);
+  box-shadow:0 0 0 19px #bd503c,0 0 0 22px #ffeed3,0 0 0 41px #bd503c,0 0 0 44px #ffeed3,
+  0 0 0 63px #bd503c,0 0 0 66px #ffeed3}
+.hobby-art::after{width:18%;aspect-ratio:1;border-radius:50%;right:13%;top:24%;
+  background:radial-gradient(ellipse 62% 58% at 88% 16%,transparent 0 93%,#fff 94% 102%,transparent 103%),
+  radial-gradient(ellipse 63% 59% at 11% 95%,transparent 0 91%,#fff 92% 100%,transparent 101%),#daff50;
+  box-shadow:5px 9px 0 #14281355;transform:rotate(22deg)}
+
+</style>
+<link rel="stylesheet" href="../assets/pick.css">
+</head>
+<body class="hobby">
+<div class="tline" id="tl" style="display:none"></div>
+<div class="app">
+<section class="screen on" id="s-start">
+  <p class="small" id="pre">운동 취향 테스트</p>
+  <h1 class="big" id="hook" style="margin-top:14px">비 오는데도 운동 가방을<br>챙긴 이유가 뭘까요?</h1>
+  <p class="small" style="margin-top:16px">기록, 같이 갈 사람, 끝나고 먹는 간식 중 하나를 고르라면요?<span class="hobby-art" aria-hidden="true"></span></p>
+  <div style="margin-top:auto"><button class="go" id="go">시작</button></div>
+</section>
+<section class="screen" id="s-quiz">
+  <span class="count" id="count"></span>
+  <h2 class="big q" id="q"></h2>
+  <p id="ctx"></p>
+  <div class="choices" id="choices"></div>
+</section>
+<section class="screen" id="s-wait"><div class="dots"><i></i><i></i><i></i></div></section>
+<section class="screen reveal" id="s-result">
+  <p class="small">결과</p>
+  <p class="hit" id="hit"></p>
+  <div id="extra"></div>
+  <p class="tname" id="tname"></p>
+  <div class="list" id="list"></div>
+
+  <div><button class="go" id="share">운동 친구에게 보내기</button><div class="row"><button class="sub" id="save">이미지 저장</button><button class="sub" id="copy">링크 복사</button></div></div>
+  <div class="next" id="next"></div>
+  <button class="again" id="again">다시 하기</button>
+  <p class="foot">취향에 따라 달라지는 가벼운 테스트예요</p>
+</section>
+</div>
+<script src="../assets/core.js"></script>
+<script src="../assets/quick.js"></script>
+<script>
+
+const outcomes = [["숫자 하나의 재미", "남들이 못 알아채도 어제보다 한 번 더 한 건 기억해요", "다음엔 가장 뿌듯했던 기록 하나에만 동그라미를 쳐 보세요"], ["약속의 힘", "단체 사진을 보면 운동보다 누가 늦었는지부터 떠올라요", "같이 운동하고 싶은 친구에게 다음 번 장소를 골라 달라고 해 보세요"], ["끝나고 누리는 한때", "운동이 끝난 뒤에만 만나는 나만의 단골 코스가 있어요", "이번 주엔 해 질 무렵 풍경이 예쁜 길을 지나가 보세요"]];
+const shared = PICK.param("r");
+const friendResult = /^[0-9]{1,2}$/.test(shared) ? outcomes[Number(shared)] : null;
+
+const questions = [{"q": "비가 오기 시작했어요\u003cbr>가방에서 먼저 꺼낸 건요?", "ctx": "", "o": [["지난주 기록을 적은 수첩이요", 0], ["친구랑 같이 쓸 큰 우산이요", 1], ["운동 끝나고 갈 빵집 쿠폰이요", 2]]}, {"q": "오늘 체육관은 휴관이래요", "ctx": "", "o": [["다른 곳에서 지난번 기록에 도전해요", 0], ["다 같이 할 만한 걸 물어봐요", 1], ["비 그치면 걷고 싶은 길을 찾아요", 2]]}, {"q": "새 운동을 배워요\u003cbr>첫날 제일 기분 좋은 순간은요?", "ctx": "", "o": [["드디어 한 번 성공했을 때요", 0], ["두 사람이 동시에 실수하고 빵 터졌을 때요", 1], ["집에 가는 길에 콧노래가 나올 때요", 2]]}, {"q": "운동 사진에 한 줄을 붙인다면요?", "ctx": "", "o": [["지난달보다 딱 하나 더 했어요", 0], ["결국 오늘도 다 모였어요", 1], ["이 풍경을 보려고 나왔어요", 2]]}, {"q": "내일 또 나올 이유를 하나 고르세요", "ctx": "", "o": [["오늘 놓친 마지막 한 번이 아쉬워요", 0], ["제가 공을 들고 집에 왔어요", 1], ["운동 끝나고 먹는 첫입이 기다려져요", 2]]}];
+const replies = [["수첩에 오늘 날짜까지 적었는데 말이에요", "친구가 우산 밑에서 다른 장소를 찾고 있어요", "마침 빵집은 정상 영업한대요"], ["근처에 한 번도 안 해 본 종목이 있어요", "다 같이 체험 수업에 가 보기로 했어요", "산책길에서 동네 체육 교실을 발견했어요"], ["친구가 그 한 번을 사진으로 남겼어요", "둘 다 웃느라 눈을 감았네요", "집에 오는 길에 찍은 사진이 마음에 들어요"], ["사진 밑에 지난 기록도 붙여 뒀어요", "사진 올리자마자 친구들이 내일도 보재요", "사진을 보니 내일도 같은 길을 지나고 싶어요"]];
+replies.forEach((choices, index) => {
+  questions[index + 1].ctx = answers => choices[answers[index].data];
+});
+quickTest({
+  id: "sports",
+  limit: 0,
+  shuffle: true,
+  questions,
+  friend() {
+    if (!friendResult) return null;
+    return ["친구의 결과는 ‘" + friendResult[0] + "’", "나를 밖으로 부르는 건 뭘까요?"];
+  },
+  compute(answers) {
+    const picks = answers.map(answer => answer.data);
+    const counts = outcomes.map(() => 0);
+    for (const pick of picks) counts[pick]++;
+    const best = Math.max(...counts);
+    const result = picks.slice().reverse().find(choice => counts[choice] === best);
+    const opening = ["비 오는 날에도 챙긴 수첩엔 어제의 나와 겨룰 종목이 적혀 있어요", "우산 한쪽을 비워 둔 덕에 오늘도 같이 걸을 사람이 생겼어요", "지갑에 꽂힌 쿠폰 한 장이 현관문을 열게 했어요"];
+    const personal = [opening[picks[0]]];
+    const [title, ...details] = outcomes[result];
+    const lines = [...personal, ...details];
+    return {
+      hit: "운동 가방을 챙기게 한 건" + "<br><u>" + title + "</u>",
+      lines,
+      q: "?r=" + result,
+      share: "나 운동하러 가는 이유가 ‘{title}’래 ㅋㅋ 넌 뭐 나와?".replace("{title}", title),
+      img: [
+        {t: "운동 취향 테스트", size: 46, color: "#deff62"},
+        {t: title, size: 82, gap: 48},
+        {t: lines[0], size: 46, weight: 600, gap: 58, color: "#eee"},
+        {t: "나를 밖으로 부르는 건 뭘까요?", size: 43, weight: 600, gap: 72, color: "#deff62"}
+      ]
+    };
+  }
+});
+
+</script>
+</body>
+</html>

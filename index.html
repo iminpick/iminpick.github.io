@@ -1,35 +1,68 @@
-<!DOCTYPE html>
-<html lang="ko">
-<head>
-<meta charset="UTF-8">
+<!doctype html>
+<html lang="ko"><head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-2TJaC7qjFI2j9ZUjlmSs7LLdRWVE0OAW6jYgG5ZPs68='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<meta property="og:image" content="https://iminpick.github.io/assets/coast.webp">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>아임인픽 — 1분짜리 테스트랑 게임</title>
-<meta name="description" content="연애 직감, 썸 7일, 카톡 분석, 맞춤법 퀴즈까지 1분이면 끝나는 것만 모았어요">
-<meta property="og:title" content="아임인픽 — 1분짜리 테스트랑 게임">
-<meta property="og:description" content="1분이면 끝나는 것만 모았어요">
-<link rel="stylesheet" href="assets/core.css">
+<title>아임인픽 | 취향 테스트와 퀴즈</title>
+<meta name="description" content="막차 전 바닷마을 산책부터 친구들과 하는 협동 게임까지, 내 취향을 골라 보고 친구와 비교해 보세요">
+<meta property="og:title" content="아임인픽 | 취향 테스트와 퀴즈">
+<meta property="og:description" content="막차까지 두 시간, 어디로 갈까요? 바닷마을에서 네 번 고르면 나만의 여행 코스가 완성돼요">
 <style>
-.hd{margin:8px 0 26px}
-.it{display:block;padding:20px 0;border-top:1px solid #222}
-.it b{display:block;font-size:20px;line-height:1.4}
-.it span{display:block;font-size:14px;color:#777;margin-top:4px}
-.tag{display:inline-block;font-size:11px;font-weight:800;color:#000;background:#fff;border-radius:4px;padding:2px 5px;margin-right:6px;vertical-align:2px}
-</style>
-</head>
+*{box-sizing:border-box}html{background:#faf9f5;color:#17242b;font-family:-apple-system,BlinkMacSystemFont,"Malgun Gothic",sans-serif;word-break:keep-all}body,h1,h2,p{margin:0}body{max-width:1060px;padding:0 32px;margin:auto}a,button{color:inherit;text-decoration:none;-webkit-tap-highlight-color:transparent}button{cursor:pointer;background:none;border:0;font:inherit}
+header,footer,.section,nav,.logo,.random,.card,.ticket{display:flex;align-items:center}
+header,footer,.section{justify-content:space-between}header{height:88px}
+.logo{font-size:24px;font-weight:1000;letter-spacing:-1.55px;gap:9px}.mark{width:29px;height:29px;background:#ff582e;display:grid;place-items:center;border-radius:50% 50% 50% 12%;transform:rotate(-10deg)}.mark:before{content:"";width:12px;height:6px;border:solid white;border-width:0 0 4px 4px;transform:translateY(-2px) rotate(-35deg)}
+.random{font-size:14px;font-weight:700;gap:7px;padding:9px 0 9px 12px;letter-spacing:-.45px}.random svg{width:19px;stroke:currentColor;stroke-linecap:round;stroke-linejoin:round;stroke-width:1.9;fill:none}
+.hero{display:grid;grid-template-columns:43fr 57fr;background:#ffedcc;border-radius:25px;overflow:hidden;position:relative;isolation:isolate}
+.hero img{width:100%;height:100%;object-fit:cover;position:absolute;inset:0}
+.photo{position:relative;min-height:338px}
+.copy{padding:clamp(26px,4vw,50px) 14px clamp(26px,4vw,50px) clamp(26px,4vw,48px);align-self:center}
+.tag{font-weight:800;font-size:14px;color:#98391d;letter-spacing:-.4px}.tag b{padding-right:8px}.tag:before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;margin:0 7px 2px 0;background:#ed542d}
+h1{font-size:clamp(29px,4vw,43px);letter-spacing:-.065em;line-height:1.21;margin:17px 0 14px;font-weight:900}
+.copy p{color:#5b5041;font-size:16px;line-height:1.6;letter-spacing:-.6px}.ticket{margin-top:28px;display:inline-flex;gap:19px;font-size:16px;font-weight:800;background:#17242b;color:white;padding:14px 21px;border-radius:100px}.ticket b,.arr{font-size:20px;line-height:1}
+.section{margin:42px 0 18px}h2{font-size:25px;letter-spacing:-1.1px}#total{font-size:16px;color:#777b7c;margin-left:7px;font-weight:600}
+nav{gap:7px;flex-wrap:wrap;margin-bottom:14px}nav button{font-size:15px;font-weight:700;padding:10px 17px;border-radius:30px;border:1px solid #dedfd9;background:white;white-space:nowrap}nav button[aria-pressed=true]{background:#17242b;color:white;border-color:#17242b}
+.grid{display:grid;grid-template-columns:1fr 1fr;column-gap:36px}.card{gap:16px;padding:21px 2px;border-bottom:1px solid #dedfd9;min-width:0}.badge{display:grid;place-items:center;height:54px;width:54px;background:var(--tone);border-radius:17px;flex:none;font-size:29px;line-height:1}.card strong{font-size:18px;letter-spacing:-.65px;line-height:1.4;display:block}.arr{margin-left:auto;color:#747978;transition:transform .2s}.card small{font-size:14px;color:#626866;display:block;line-height:1.48;margin-top:4px;letter-spacing:-.4px}.card:hover .arr{transform:translateX(4px);color:#e3542c}.hero:hover .ticket{background:#294353}
+footer{padding:42px 0 50px;gap:18px;flex-wrap:wrap;font-size:13px;color:#525d61}footer a{text-decoration:underline;text-underline-offset:4px}
+@media(max-width:830px){.grid{grid-template-columns:1fr}.photo{min-height:310px}.copy p{font-size:14px}.hero{grid-template-columns:47fr 53fr}}
+@media(max-width:640px){body{padding:0 18px}header{height:69px}.logo{font-size:21px}.mark{width:26px;height:26px}.hero{display:flex;flex-direction:column-reverse;border-radius:20px}.photo{min-height:0;aspect-ratio:2.08}.photo img{object-position:center 57%}.copy{padding:19px 21px 22px;align-self:stretch}.tag{font-size:12px}h1{font-size:29px;line-height:1.16;margin:9px 0}.copy p{font-size:14px}.ticket{margin-top:16px;font-size:14px;padding:12px 17px;gap:16px}.section{margin:30px 0 13px}h2{font-size:21px}nav{gap:5px;margin:0 -18px 3px;flex-wrap:nowrap;overflow:auto;padding:2px 18px 7px;scrollbar-width:none}nav button{padding:10px clamp(6px,2vw,12px);font-size:14px}.card{gap:12px;padding:17px 0}.card strong{font-size:16px}.card small{font-size:13px}.badge{height:45px;width:45px;border-radius:14px;font-size:24px}.arr{font-size:17px}footer{padding:28px 0 34px}}
+</style></head>
 <body>
-<div class="app">
-  <p class="small">아임인픽</p>
-  <h1 class="big hd">1분이면 끝나는 것만<br>모아뒀어요</h1>
-  <div id="list"></div>
-  <div class="ad"></div>
-  <p class="foot">결과는 재미로만 봐주세요<br>입력한 내용은 저장하지 않아요<br>© 2026 아임인픽</p>
-</div>
+<header><a class="logo" href="./"><span class="mark" aria-hidden="true"></span>아임인픽</a>
+<button class="random" id="random"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h3c5 0 7 12 12 12h3m-3-3 3 3-3 3M3 18h3c2 0 3-2 4-3.5M14 9c1-2 2-3 4-3h3m-3-3 3 3-3 3"/></svg>랜덤으로 하나</button></header>
+<main>
+<a href="travel/?from=hub" class="hero">
+<div class="copy"><span class="tag">여행 취향 · 네 번의 선택</span>
+<h1>막차까지 두 시간,<br>어디로 갈까요?</h1>
+<p>처음 온 바닷마을에서 내 코스를 골라 보세요</p>
+<span class="ticket">여행 시작하기 <b>→</b></span></div>
+<div class="photo"><img src="assets/coast.webp" fetchpriority="high" alt="바닷가 철길을 달리는 주황색 열차"></div></a>
+<div class="section"><h2>골라서 해 보세요<span id="total" aria-live="polite"></span></h2></div>
+<nav id="filters" aria-label="주제"></nav><div class="grid" id="list"></div>
+<noscript>테스트를 하려면 브라우저에서 자바스크립트를 켜 주세요</noscript>
+</main><footer><span>아임인픽 · 재미로 보는 취향과 퀴즈</span><a href="privacy/">개인정보 처리방침 · 문의</a></footer>
 <script src="assets/core.js"></script>
 <script>
-PICK.init({id:"hub"});
-const order=["some7","quit","work","love","food","family","money","battery","campus","kakao","receipt","unpicked","groupchat","spell","proverb"];
-PICK.$("list").innerHTML=order.map(id=>PICK.CATALOG.find(c=>c.id===id)).map(c=>'<a class="it" href="'+c.id+'/?from=hub" data-id="'+c.id+'"><b>'+(c.game?'<i class="tag">게임</i>':'')+(c.season?'<i class="tag">12월</i>':'')+c.t+'</b><span>'+c.s+'</span></a>').join("");
-document.querySelectorAll(".it").forEach(a=>a.addEventListener("click",()=>PICK.track("next:"+a.dataset.id)));
-</script>
-</body>
-</html>
+const topics={all:"전체",hobby:"취미",love:"연애",self:"일상",work:"학교·직장",quiz:"퀴즈"};
+const marks={travel:"🚃",gaming:"🎮",sports:"👟",photo:"📷",cooking:"🍳",groupchat:"💬",love:"💌",spell:"✏️",work:"💼",receipt:"🧾",unpicked:"🃏",quit:"🗓️",money:"👛",family:"🏠",campus:"🎓",food:"🍜",battery:"🔋",proverb:"📚",kakao:"🔍",some7:"💞"};
+const tones={hobby:"#e3eff9",love:"#fce2e3",work:"#e6e7fa",quiz:"#ffedc6",self:"#deefdf"};
+const $=x=>document.getElementById(x);
+let shown=[];
+function draw(cat){
+ shown=PICK.CATALOG.filter(c=>cat==="all"||c.cat===cat);
+ if(cat==="all")shown.push(shown.shift());
+ $("total").textContent=shown.length+"개";
+ for(const b of $("filters").children)b.setAttribute("aria-pressed",b.dataset.cat===cat);
+ $("list").replaceChildren(...shown.map(c=>{
+  const a=document.createElement("a");a.className="card";a.href=c.id+"/?from=hub";a.style.setProperty("--tone",tones[c.cat]);
+  a.innerHTML='<span class="badge" aria-hidden="true">'+marks[c.id]+'</span><span><strong>'+c.t+'</strong><small>'+c.s+'</small></span><span class="arr" aria-hidden="true">→</span>';return a;
+ }));
+}
+for(const [id,label] of Object.entries(topics)){
+ const b=document.createElement("button");b.textContent=label;b.dataset.cat=id;b.onclick=()=>{draw(id);b.scrollIntoView({block:"nearest",inline:"nearest"})};$("filters").append(b);
+}
+$("random").onclick=()=>{location.href=PICK.shuffle(shown.filter(x=>!x.manual))[0].id+"/?from=hub"};
+draw("all");
+</script></body></html>

@@ -2,7 +2,9 @@
 <html lang="ko">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-+ccdpxRsftbrxPpwoF3Buoqn9JTf5pbw1E7UaKP8DK8='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <title>연애 직감 테스트</title>
 <meta name="description" content="생각나는 대로 골라주세요, 몇 초 고민했는지까지 보여드려요">
 <meta property="og:title" content="연애 직감 테스트">
@@ -46,22 +48,20 @@ button{font:inherit;border:0;background:none;color:inherit;cursor:pointer}
 .toast.on{opacity:1}
 .screen{display:none}.screen.on{display:block}
 </style>
+<link rel="stylesheet" href="../assets/pick.css">
 </head>
 <body>
 <div class="wrap">
-  <div class="hd"><div class="av">친</div><div><b>제일 친한 친구</b><span id="st">지금 활동 중</span></div></div>
+  <div class="hd"><div class="av">친</div><div><b>제일 친한 친구</b><span id="st">가상 대화</span></div></div>
   <div class="chat" id="chat"></div>
 </div>
 <div class="dock" id="dock"><div class="tb" id="tb" style="visibility:hidden"><i id="ti"></i></div><div id="choices"></div></div>
 <div class="toast" id="toast"></div>
-<!-- 테스트 스크립트 호환용 화면 표시 -->
 <div class="screen on" id="s-start"></div><div class="screen" id="s-quiz"></div><div class="screen" id="s-result"></div>
+<script src="../assets/core.js"></script>
 <script>
-const V="c";
-// 기록: 구글 폼(pick 방문기록) → 시트. 형식 "버전|이벤트|세션ID|유입"
-const SID=Math.random().toString(36).slice(2,9);let FR="direct";try{FR=new URLSearchParams(location.search).get("r")?"friend":(document.referrer?new URL(document.referrer).hostname:"direct")}catch(x){}
-function track(e){try{if(!location.protocol.startsWith("http"))return;const b=new URLSearchParams();b.append("entry.1016624779",[V,e,SID,FR].join("|"));fetch("https://docs.google.com/forms/d/e/1FAIpQLSf04nq87oC420sNEfEuP0wFoM3ye-Hga7sYIeD989DrfIBKuA/formResponse",{method:"POST",mode:"no-cors",body:b,keepalive:true}).catch(()=>{})}catch(x){}}
-track("view");
+const track = window.PICK?.track || (() => {});
+window.PICK?.init({id:"love", v:"c"});
 const TEST={
   id:"love-gut",
   limit:0,
@@ -79,36 +79,30 @@ const TEST={
     {q:"싸운 다음 날",ax:"a",o:[["내가 먼저 연락","A"],["걔가 먼저 해야 됨","W"]]},
     {q:"새벽 2시에 생각남",ax:"d",o:[["보냄","D"],["썼다 지움","I"]]}
   ],
-  passive:{a:"W",d:"I"}, // 시간 초과 = 소극적인 쪽으로 계산
+  passive:{a:"W",d:"I"},
   key:(c)=>(c.A>=c.W?"A":"W")+(c.D>=c.I?"D":"I"),
   results:{
     AD:{n:"일단 말하고 보는 쪽",l:["읽씹 당해도 '바쁜가 보다' 하고 하나 더 보냄","밀당하다 답답해서 그냥 전화함","차여도 사흘이면 멀쩡함"],g:"WD",b:"WI"},
     AI:{n:"말 대신 몸이 먼저 가는 쪽",l:["'밥 먹었어?'가 너한텐 고백임","'지나가다 샀어' 자주 씀 근데 안 지나감","상대가 눈치 없으면 혼자 서운해함"],g:"WD",b:"AD"},
     WD:{n:"시작만 누가 해주면 되는 쪽",l:["썸 땐 조용한데 사귀면 사람 바뀜","'먼저 연락 좀 해주지' 생각만 백 번 함","한번 정 주면 오래 감"],g:"AD",b:"WI"},
     WI:{n:"혼자 시작해서 혼자 끝내는 쪽",l:["답장 한 줄 30분 고쳐 씀","스토리는 제일 먼저 봄 좋아요는 안 누름","'그때 말할걸'이 몇 개 있음"],g:"AI",b:"AD"}
-  },
-  next:[
-    {t:"그 사람 카톡을 넣으면 나한테 관심 있는지 보여요",s:"답장 속도랑 ㅋ 개수로 봐요",u:"../kakao/?from=love"},
-    {t:"'안 고른' 답으로 보는 진짜 성격",s:"고른 것보다 이게 더 잘 맞아요",u:"../unpicked/?from=love"},
-    {t:"썸 7일: 사귈 수 있을까",s:"카톡으로 7일, 엔딩 8개 모으는 게임",u:"../some7/?from=love"},{t:"2026 연애 정산서",s:"12월 한정",u:"../receipt/?from=love"}
-  ]
+  }
 };
-// 친구 말투로 바꾼 질문 (판정 데이터는 TEST와 동일)
 const CQ=["썸 타는 사람한테 카톡 오면 바로 답장해?","좋아하는 사람 생기면 티 내?","첫 데이트 장소는 누가 정해?","서운한 거 생기면 말해?","걔가 사흘째 연락 없으면?","보고 싶다는 말 잘 해?","고백은 니가 해? 받아?","질투 나면 티 내?","싸운 다음 날엔 어떻게 해?","새벽 2시에 그 사람 생각나면?"];
 const $=id=>document.getElementById(id),wait=ms=>new Promise(r=>setTimeout(r,ms));
 let i=0,ans=[],t0=0,raf=0,lock=true,curKey="";
-function setUrl(q){try{history.replaceState(null,"",location.pathname+q)}catch(e){}}
+function setUrl(q){try{history.replaceState(null,"",location.pathname)}catch(e){}}
 function shareUrl(){try{if(location.protocol.startsWith("http"))return location.origin+location.pathname.replace(/[^/]*$/,"")+"?r="+curKey}catch(e){}return ""}
 function toast(m){$("toast").textContent=m;$("toast").classList.add("on");setTimeout(()=>$("toast").classList.remove("on"),1800)}
 function buzz(p){try{navigator.vibrate&&navigator.vibrate(p)}catch(e){}}
 function scr(id){document.querySelectorAll(".screen").forEach(s=>s.classList.toggle("on",s.id===id))}
 function bub(cls,html){const d=document.createElement("div");d.className="b "+cls;d.innerHTML=html;$("chat").appendChild(d);requestAnimationFrame(()=>d.classList.add("in"));window.scrollTo(0,document.body.scrollHeight);return d}
-async function say(html,ms){$("st").textContent="입력 중…";const t=document.createElement("div");t.className="typing";t.innerHTML="<i></i><i></i><i></i>";$("chat").appendChild(t);window.scrollTo(0,document.body.scrollHeight);await wait(ms||650);t.remove();$("st").textContent="지금 활동 중";buzz(12);return bub("them",html)}
+async function say(html,ms){$("st").textContent="입력 중…";const t=document.createElement("div");t.className="typing";t.innerHTML="<i></i><i></i><i></i>";$("chat").appendChild(t);window.scrollTo(0,document.body.scrollHeight);await wait(ms||650);t.remove();$("st").textContent="가상 대화";buzz(12);return bub("them",html)}
 function opts(list){$("choices").innerHTML="";list.forEach(([tx,fn])=>{const b=document.createElement("button");b.className="ch";b.textContent=tx;b.onclick=()=>fn(b);$("choices").appendChild(b)})}
 async function intro(){
   const p=new URLSearchParams(location.search).get("r");
   const d=new Date();$("chat").innerHTML='<p class="time">오늘 '+(d.getHours()<12?"오전 ":"오후 ")+((d.getHours()%12)||12)+":"+String(d.getMinutes()).padStart(2,"0")+'</p>';
-  if(p&&TEST.results[p]){await say("야 이거 해봐 ㅋㅋ");await say("나 이거 했는데 <b>'"+TEST.results[p].n+"'</b> 나옴");await say("너도 해야 우리 맞는지 나옴")}
+  if(Object.hasOwn(TEST.results,p)){await say("야 이거 해봐 ㅋㅋ");await say("나 이거 했는데 <b>'"+TEST.results[p].n+"'</b> 나옴");await say("너도 해야 우리 맞는지 나옴")}
   else{await say("야 나 질문 10개만 할게");await say("생각나는 대로 답해 ㅋㅋ");await say("몇 초 멈췄는지 다 보임")}
   opts([["ㅇㅋ 해봐",b=>{track("start");b.classList.add("pick");scr("s-quiz");setTimeout(()=>{bub("me","ㅇㅋ 해봐");ask()},200)}]]);
 }
@@ -134,7 +128,7 @@ async function next(){await wait(350);i++;if(i<TEST.questions.length)ask();else 
 function hitLine(slow,misses){
   if(misses.length>=3)return "10개 중에 <b>"+misses.length+"개</b>를 대답 못 했어 ㅋㅋ 연애에선 그게 제일 큰 답이야";
   if(misses.length)return "<b>'"+misses[0].q+"'</b>에서 아무 말도 못 하더라"+(slow&&slow.ms>1500?"<br>그리고 <b>'"+slow.q+"'</b>에선 "+(slow.ms/1000).toFixed(1)+"초 멈췄고":"");
-  if(slow&&slow.ms>1800)return "너 <b>'"+slow.q+"'</b>에서 "+(slow.ms/1000).toFixed(1)+"초 멈췄어<br>거기가 너 제일 약한 데야";
+  if(slow&&slow.ms>1800)return "너 <b>'"+slow.q+"'</b>에서 "+(slow.ms/1000).toFixed(1)+"초 멈췄어<br>여기서 제일 오래 고민했네";
   return "10개 다 1.8초 안에 답했네<br>고민 같은 거 별로 안 하는구나";
 }
 async function finish(){
@@ -148,13 +142,13 @@ async function finish(){
   await say("너랑 잘 맞는 사람은 <b>"+TEST.results[r.g].n+"</b>",700);
   scr("s-result");document.title="나는 '"+r.n+"' | 연애 직감 테스트";
   const res=document.createElement("div");res.className="res";
-  res.innerHTML='<div class="ad"></div><button class="btn" id="share">이거 그 사람한테 보내기</button><div class="row"><button class="sub" id="save">대화 캡처 저장</button><button class="sub" id="copy">링크 복사</button></div><div style="margin-top:22px;color:#777;font-size:13px">이거 한 분들이 다음에 많이 누른 것</div>'+TEST.next.map((n,k)=>'<button class="nx" data-k="'+k+'">'+n.t+'<span>'+n.s+'</span></button>').join("")+'<button class="sub" id="again" style="margin-top:14px">다시 하기</button>';
+  res.innerHTML='<button class="btn" id="share">내 결과 공유하기</button><div class="row"><button class="sub" id="save">대화 캡처 저장</button><button class="sub" id="copy">링크 복사</button></div><div id="nexts"></div><button class="sub" id="again" style="margin-top:14px">다시 하기</button>';
   $("chat").appendChild(res);$("dock").style.display="none";window.scrollTo(0,document.body.scrollHeight);
   $("share").onclick=()=>{track("share");const url=shareUrl(),txt=TEST.share(r.n);if(!url)return toast("공유는 사이트에서 열었을 때 돼요");try{navigator.share?navigator.share({text:txt,url}).catch(()=>{}):copy(txt+" "+url)}catch(e){toast("여기서는 공유가 막혀 있어요")}};
   $("copy").onclick=()=>{track("copy");const url=shareUrl();if(!url)return toast("링크는 사이트에서 열었을 때 돼요");copy(url)};
   $("save").onclick=()=>{track("save");saveImg(slow,misses,r)};
-  document.querySelectorAll(".nx").forEach(b=>b.onclick=()=>{track("next");const n=TEST.next[b.dataset.k];if(n.u)location.href=n.u;else toast("준비 중이에요")});
-  $("again").onclick=()=>{location.href=location.pathname};
+  PICK.renderNext($("nexts"));
+  $("again").onclick=()=>{track("retry");location.href=location.pathname};
 }
 function copy(t){try{navigator.clipboard.writeText(t).then(()=>toast("복사됐어요"),()=>toast("여기서는 복사가 막혀 있어요"))}catch(e){toast("여기서는 복사가 막혀 있어요")}}
 function saveImg(slow,misses,r){

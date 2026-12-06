@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-x2uoBluMSsjYwyzS9rrpaGj4YNgDyjiBTjvHGPje/YA='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<meta property="og:image" content="https://iminpick.github.io/assets/coast.webp">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>막차까지 두 시간, 어디로 갈까요?</title>
+<meta name="description" content="기차역에서 출발해 네 번 고르면 여행 코스가 완성돼요, 천천히 골라도 돼요">
+<meta property="og:title" content="막차까지 두 시간, 어디로 갈까요?">
+<meta property="og:description" content="기차역에서 출발해 네 번 고르면 여행 코스가 완성돼요, 천천히 골라도 돼요">
+<link rel="stylesheet" href="../assets/core.css">
+<style>
+:root{--a:#8ad9ff;--aon:#101010}
+.q{margin:36px 0 6px}
+#ctx{font-size:14px;color:#666;margin-bottom:auto;min-height:20px}
+.tname{font-size:24px;font-weight:800;margin-top:30px}
+
+.hobby-art{display:block;position:relative;isolation:isolate;overflow:hidden;aspect-ratio:2.5;
+  width:100%;max-height:175px;margin:28px 0;border-radius:16px}
+.hobby-art::before,.hobby-art::after{content:"";position:absolute}
+#ctx{color:#bcbcbc;margin:6px 0 auto;padding-bottom:22px}
+#count{color:var(--a);letter-spacing:1px}
+#s-start .small{color:#bcbcbc}
+#s-start #pre{color:var(--a);font-weight:700}
+#s-result .list p{word-break:keep-all;overflow-wrap:anywhere}
+@media(max-height:590px){.hobby-art{max-height:100px;margin:18px 0}}
+
+.hobby-art{background:#294861 url("../assets/coast.webp") center 55% / cover no-repeat}
+
+</style>
+<link rel="stylesheet" href="../assets/pick.css">
+</head>
+<body class="hobby">
+<div class="tline" id="tl" style="display:none"></div>
+<div class="app">
+<section class="screen on" id="s-start">
+  <p class="small" id="pre">바닷마을 당일치기</p>
+  <h1 class="big" id="hook" style="margin-top:14px">저녁 7시가 막차예요<br>지금은 5시예요</h1>
+  <p class="small" style="margin-top:16px">기차역에서 출발해 네 번 고르면 여행 코스가 완성돼요, 천천히 골라도 돼요<span class="hobby-art" aria-hidden="true"></span></p>
+  <div style="margin-top:auto"><button class="go" id="go">시작</button></div>
+</section>
+<section class="screen" id="s-quiz">
+  <span class="count" id="count"></span>
+  <h2 class="big q" id="q"></h2>
+  <p id="ctx"></p>
+  <div class="choices" id="choices"></div>
+</section>
+<section class="screen" id="s-wait"><div class="dots"><i></i><i></i><i></i></div></section>
+<section class="screen reveal" id="s-result">
+  <p class="small">결과</p>
+  <p class="hit" id="hit"></p>
+  <div id="extra"></div>
+  <p class="tname" id="tname"></p>
+  <div class="list" id="list"></div>
+
+  <div><button class="go" id="share">여행 친구에게 결말 보내기</button><div class="row"><button class="sub" id="save">이미지 저장</button><button class="sub" id="copy">링크 복사</button></div></div>
+  <div class="next" id="next"></div>
+  <button class="again" id="again">다시 하기</button>
+  <p class="foot">취향에 따라 달라지는 가벼운 테스트예요</p>
+</section>
+</div>
+<script src="../assets/core.js"></script>
+<script src="../assets/quick.js"></script>
+<script>
+
+const outcomes = [["승강장 벤치에서 노을 한 번 더", "여행 가방을 내려놓고 바다가 보이는 벤치에 앉았어요, 마지막 사진을 남길 시간도 충분해요"], ["한 바퀴 꽉 채운 당일치기", "역에 도착하니 전광판에 마지막 열차가 떴어요, 한 곳이라도 더 들렀다면 아슬아슬했겠어요"], ["뜻밖의 하룻밤", "플랫폼에는 기차 대신 갈매기 한 마리만 서 있어요, 내일 아침 첫차로 돌아갈까요?"]];
+const shared = PICK.param("r");
+const friendResult = /^[0-9]{1,2}$/.test(shared) ? outcomes[Number(shared)] : null;
+
+const questions = [{"q": "바닷마을 역에 내렸어요\u003cbr>맨 먼저 어디로 갈까요?", "ctx": "", "o": [["방파제 산책 · 15분", ["방파제 산책", 15]], ["수산시장 구경 · 25분", ["수산시장 구경", 25]], ["언덕 위 전망대 · 40분", ["언덕 위 전망대", 40]]]}, {"q": "출출해졌어요\u003cbr>어디서 드실래요?", "ctx": "", "o": [["갓 구운 어묵 한 꼬치 · 10분", ["갓 구운 어묵 한 꼬치", 10]], ["항구 앞 칼국수 · 30분", ["항구 앞 칼국수", 30]], ["마당 있는 생선구이집 · 35분", ["마당 있는 생선구이집", 35]]]}, {"q": "돌담길 갈림길이에요\u003cbr>어디로 들어가실래요?", "ctx": "", "o": [["골목 사진관 · 15분", ["골목 사진관", 15]], ["바닷가 헌책방 · 30분", ["바닷가 헌책방", 30]], ["유리 공방 체험 · 35분", ["유리 공방 체험", 35]]]}, {"q": "노을이 졌어요\u003cbr>기차역까지 어떻게 갈까요?", "ctx": "", "o": [["골목 지름길 · 10분", ["골목 지름길", 10]], ["등대 한 바퀴 · 30분", ["등대 한 바퀴", 30]], ["모래사장 산책길 · 60분", ["모래사장 산책길", 60]]]}];
+for (const stop of questions) {
+  stop.ctx = answers => {
+    const elapsed = answers.reduce((sum, answer) => sum + answer.data[1], 0);
+    const previous = answers.length ? answers[answers.length - 1].data[0] + " · " : "";
+    return previous + "막차까지 " + (120 - elapsed) + "분 · 이동 시간 포함";
+  };
+}
+quickTest({
+  id: "travel",
+  limit: 0,
+  shuffle: true,
+  questions,
+  friend() {
+    if (!friendResult) return null;
+    return ["친구의 결과는 ‘" + friendResult[0] + "’", "막차 시간에 맞출 수 있을까요?"];
+  },
+  compute(answers) {
+    const picks = answers.map(answer => answer.data);
+    const minutes = picks.reduce((sum, stop) => sum + stop[1], 0);
+    const remaining = 120 - minutes;
+    const result = remaining < 0 ? 2 : remaining <= 20 ? 1 : 0;
+    const personal = [picks.map(stop => stop[0]).join(" → ")];
+    if (remaining === 0) {
+      personal.push("딱 120분을 쓰고 저녁 7시 정각에 도착했어요");
+    } else if (remaining < 0) {
+      personal.push("총 " + minutes + "분이 걸려서 " + Math.abs(remaining) + "분 늦었어요");
+    } else {
+      personal.push("총 " + minutes + "분이 걸려서 " + remaining + "분 남았어요");
+    }
+    const [title, ...details] = outcomes[result];
+    const lines = [...personal, ...details];
+    return {
+      hit: "바닷마을 여행의 결말은" + "<br><u>" + title + "</u>",
+      lines,
+      q: "?r=" + result,
+      share: "나 바닷마을 여행 갔다가 ‘{title}’ ㅋㅋ 넌 막차 탈 수 있어?".replace("{title}", title),
+      img: [
+        {t: "바닷마을 당일치기", size: 46, color: "#8ad9ff"},
+        {t: title, size: 82, gap: 48},
+        {t: lines[0], size: 46, weight: 600, gap: 58, color: "#eee"},
+        {t: "막차 시간에 맞출 수 있을까요?", size: 43, weight: 600, gap: 72, color: "#8ad9ff"}
+      ]
+    };
+  }
+});
+
+</script>
+</body>
+</html>

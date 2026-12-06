@@ -2,13 +2,14 @@
 <html lang="ko">
 <head>
 <meta charset="UTF-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-2gze7tNzCD2FPfoNfXSKFX9jk8YmGHAdxjyn8kJnNNE='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>연애 직감 테스트</title>
 <meta property="og:title" content="연애 직감 테스트">
 <meta property="og:description" content="고민하면 다 티가 나요, 몇 초 멈췄는지까지 기록돼요">
 <style>html,body{background:#000;margin:0}</style>
 <script>
-// 같은 사람은 계속 같은 버전을 보게 하고, 처음 온 사람은 4개 중 무작위
 (function(){
   var V=["b","c"],v=null;
   try{v=localStorage.getItem("love_v")}catch(e){}
@@ -16,6 +17,8 @@
   if(force&&V.indexOf(force)>-1)v=force;
   if(!v||V.indexOf(v)<0){v=V[Math.floor(Math.random()*V.length)];try{localStorage.setItem("love_v",v)}catch(e){}}
   var q="";try{var r=new URLSearchParams(location.search).get("r");if(r)q="?r="+encodeURIComponent(r)}catch(e){}
+  var from=new URLSearchParams(location.search).get("from");
+  if(from&&/^[a-z0-9-]{1,40}$/.test(from))q+=(q?"&":"?")+"from="+from;
   location.replace(v+".html"+q);
 })();
 </script>

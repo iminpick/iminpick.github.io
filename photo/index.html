@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-CB78BbW4/Em2/3n5p4Huy+2HPC/a9VkFRrOImpyFhQc='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>사진첩에 딱 한 장만 남긴다면?</title>
+<meta name="description" content="누구와 언제 셔터를 누를지 여섯 번 골라 보세요, 사진 파일은 필요 없어요">
+<meta property="og:title" content="사진첩에 딱 한 장만 남긴다면?">
+<meta property="og:description" content="누구와 언제 셔터를 누를지 여섯 번 골라 보세요, 사진 파일은 필요 없어요">
+<link rel="stylesheet" href="../assets/core.css">
+<style>
+:root{--a:#ffc1d9;--aon:#101010}
+.q{margin:36px 0 6px}
+#ctx{font-size:14px;color:#666;margin-bottom:auto;min-height:20px}
+.tname{font-size:24px;font-weight:800;margin-top:30px}
+
+.hobby-art{display:block;position:relative;isolation:isolate;overflow:hidden;aspect-ratio:2.5;
+  width:100%;max-height:175px;margin:28px 0;border-radius:16px}
+.hobby-art::before,.hobby-art::after{content:"";position:absolute}
+#ctx{color:#bcbcbc;margin:6px 0 auto;padding-bottom:22px}
+#count{color:var(--a);letter-spacing:1px}
+#s-start .small{color:#bcbcbc}
+#s-start #pre{color:var(--a);font-weight:700}
+#s-result .list p{word-break:keep-all;overflow-wrap:anywhere}
+@media(max-height:590px){.hobby-art{max-height:100px;margin:18px 0}}
+
+.hobby-art{background:linear-gradient(#382964,#cb6790 75%,#ffb898)}
+.hobby-art::before{width:43%;aspect-ratio:1;left:11%;top:9%;border-radius:50%;
+  border:3px solid #ffdfa4;box-shadow:0 0 16px #faa1c588,inset 0 0 14px #ffb4a074;
+  background:radial-gradient(circle,#fff1b8 0 6%,transparent 7%),
+  repeating-conic-gradient(from 0deg,#ffeec5 0deg 1.6deg,transparent 2deg 30deg)}
+.hobby-art::after{inset:0;background:radial-gradient(circle at 78% 26%,#fffad5 0 6%,transparent 6.3%),
+ linear-gradient(70deg,transparent 31%,#2c2044 31% 32%,transparent 32%),
+ linear-gradient(-70deg,transparent 61%,#2c2044 61% 62%,transparent 62%),
+ linear-gradient(transparent 87%,#281e3d 87%)}
+
+</style>
+<link rel="stylesheet" href="../assets/pick.css">
+</head>
+<body class="hobby">
+<div class="tline" id="tl" style="display:none"></div>
+<div class="app">
+<section class="screen on" id="s-start">
+  <p class="small" id="pre">축제 사진 취향 테스트</p>
+  <h1 class="big" id="hook" style="margin-top:14px">축제에서 찍은 사진을<br>한 장만 남긴다면요?</h1>
+  <p class="small" style="margin-top:16px">누구와 언제 셔터를 누를지 여섯 번 골라 보세요, 사진 파일은 필요 없어요<span class="hobby-art" aria-hidden="true"></span></p>
+  <div style="margin-top:auto"><button class="go" id="go">시작</button></div>
+</section>
+<section class="screen" id="s-quiz">
+  <span class="count" id="count"></span>
+  <h2 class="big q" id="q"></h2>
+  <p id="ctx"></p>
+  <div class="choices" id="choices"></div>
+</section>
+<section class="screen" id="s-wait"><div class="dots"><i></i><i></i><i></i></div></section>
+<section class="screen reveal" id="s-result">
+  <p class="small">결과</p>
+  <p class="hit" id="hit"></p>
+  <div id="extra"></div>
+  <p class="tname" id="tname"></p>
+  <div class="list" id="list"></div>
+
+  <div><button class="go" id="share">같이 사진 찍을 친구에게 보내기</button><div class="row"><button class="sub" id="save">이미지 저장</button><button class="sub" id="copy">링크 복사</button></div></div>
+  <div class="next" id="next"></div>
+  <button class="again" id="again">다시 하기</button>
+  <p class="foot">취향에 따라 달라지는 가벼운 테스트예요</p>
+</section>
+</div>
+<script src="../assets/core.js"></script>
+<script src="../assets/quick.js"></script>
+<script>
+
+const outcomes = [["웃다가 흔들린 얼굴", "사진 끝에 잘린 손 하나만 봐도 누가 무슨 농담을 했는지 기억나요", "친구와 이 사진에 어울리는 한마디를 따로 적어 비교해 보세요"], ["조명 아래 우리 둘", "조명이 가장 예쁜 자리까지 친구를 데려와서 드디어 마음에 드는 한 장을 건졌어요", "다음에는 같은 자리에서 서로의 사진을 한 장씩 찍어 보세요"], ["비에 번진 불빛", "젖은 바닥 위에서 관람차가 한 번 더 돌았어요, 발걸음이 멈춘 딱 그 순간이 남았어요", "다음엔 축제에서 제일 조용했던 곳도 한 장 남겨 보세요"], ["엽서가 된 관람차", "관람차 칸 사이에 달이 쏙 들어왔어요, 한 바퀴를 기다린 보람이 있네요", "지금 찍은 풍경에 동네 이름을 붙이면 축제 포스터가 되겠어요"]];
+const shared = PICK.param("r");
+const friendResult = /^[0-9]{1,2}$/.test(shared) ? outcomes[Number(shared)] : null;
+
+const questions = [{"q": "매표소 앞에서 카메라를 켰어요", "ctx": "", "o": [["팔찌를 채워 주는 친구의 손을 담아요", 0], ["입구에 걸린 알록달록한 깃발을 담아요", 1]]}, {"q": "회전목마가 한 바퀴 돌아와요", "ctx": "", "o": [["머리카락이 흩날릴 때 바로 찍어요", 0], ["흰 말이 정가운데 올 때까지 기다려요", 1]]}, {"q": "비가 살짝 내리기 시작해요", "ctx": "", "o": [["우산 하나를 같이 쓰는 친구들을 불러요", 0], ["물웅덩이에 비친 관람차를 찾아요", 1]]}, {"q": "줄지어 선 전구가 켜졌어요", "ctx": "", "o": [["켜지는 순간부터 연달아 찍어요", 0], ["빛이 별처럼 퍼지는 각도를 찾아요", 1]]}, {"q": "친구가 방금 찍은 사진을 보여 달래요", "ctx": "", "o": [["웃다가 눈을 꼭 감은 사진부터 보여 줘요", 0], ["아까 같이 타고 온 놀이기구를 보여 줘요", 1]]}, {"q": "출구 앞에서 마지막 한 장을 찍어요", "ctx": "", "o": [["걸으면서 뒤를 돌아 바로 찍어요", 0], ["간판이랑 달이 나란히 놓일 때 찍어요", 1]]}];
+questions[1].ctx = answers => answers[0].data ? "깃발 너머로 흰 말이 보여요" : "친구가 팔찌를 흔들며 지나가요";
+questions[5].ctx = answers => answers[4].data ? "관람차 불이 하나씩 꺼져요" : "친구가 출구에서 기다리고 있어요";
+quickTest({
+  id: "photo",
+  limit: 0,
+  shuffle: true,
+  questions,
+  friend() {
+    if (!friendResult) return null;
+    return ["친구의 결과는 ‘" + friendResult[0] + "’", "같은 축제에서 어떤 장면을 찍을까요?"];
+  },
+  compute(answers) {
+    const picks = answers.map(answer => answer.data);
+    const scenery = picks[0] + picks[2] + picks[4];
+    const posed = picks[1] + picks[3] + picks[5];
+    const result = (scenery >= 2 ? 2 : 0) + (posed >= 2 ? 1 : 0);
+    const personal = [];
+    const [title, ...details] = outcomes[result];
+    const lines = [...personal, ...details];
+    return {
+      hit: "사진첩에 남은 한 장은" + "<br><u>" + title + "</u>",
+      lines,
+      q: "?r=" + result,
+      share: "난 축제 사진 중에 ‘{title}’ 남겼어, 너는 뭘 골랐어?".replace("{title}", title),
+      img: [
+        {t: "축제 사진 취향 테스트", size: 46, color: "#ffc1d9"},
+        {t: title, size: 82, gap: 48},
+        {t: lines[0], size: 46, weight: 600, gap: 58, color: "#eee"},
+        {t: "같은 축제에서 어떤 장면을 찍을까요?", size: 43, weight: 600, gap: 72, color: "#ffc1d9"}
+      ]
+    };
+  }
+});
+
+</script>
+</body>
+</html>

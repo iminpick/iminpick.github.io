@@ -2,11 +2,13 @@
 <html lang="ko">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-fxd5XLpsrqYX+jTPqaJO9FJFUACevzXU5Kwe747YC9E='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <title>돈 쓰는 스타일 테스트</title>
-<meta name="description" content="월급날, 세일 문자, 택배 오는 날에 다 보여요">
+<meta name="description" content="택배를 뜯을 때 설레는 건 물건일까요, 할인받은 금액일까요?">
 <meta property="og:title" content="돈 쓰는 스타일 테스트">
-<meta property="og:description" content="월급날, 세일 문자, 택배 오는 날에 다 보여요">
+<meta property="og:description" content="택배를 뜯을 때 설레는 건 물건일까요, 할인받은 금액일까요?">
 <link rel="stylesheet" href="../assets/core.css">
 <style>
 :root{--a:#30d158;--aon:#000}
@@ -15,6 +17,7 @@
 .tname{font-size:24px;font-weight:800;margin-top:30px}
 
 </style>
+<link rel="stylesheet" href="../assets/pick.css">
 </head>
 <body class="">
 <div class="tline" id="tl" style="display:none"></div>
@@ -38,7 +41,7 @@
   <div id="extra"></div>
   <p class="tname" id="tname"></p>
   <div class="list" id="list"></div>
-  <div class="ad"></div>
+
   <div><button class="go" id="share">친구한테 보내기</button><div class="row"><button class="sub" id="save">이미지 저장</button><button class="sub" id="copy">링크 복사</button></div></div>
   <div class="next" id="next"></div>
   <button class="again" id="again">다시 하기</button>
@@ -49,14 +52,27 @@
 <script src="../assets/quick.js"></script>
 <script>
 
-const R={"mood": ["기분 따라 쓰는 사람", ["스트레스 받은 날 장바구니가 차요", "택배가 오면 뭘 시켰는지 기억이 안 나요", "기분 좋은 날 쓰는 돈은 아깝지 않아요"]], "plan": ["가계부 쓰는 사람", ["고정 지출을 외우고 있어요", "할인 쿠폰 기한을 놓친 적이 없어요", "가끔은 그냥 써도 괜찮아요"]], "exp": ["경험에 쓰는 사람", ["물건보다 여행, 공연, 맛집이에요", "통장은 비어도 사진첩은 꽉 차 있어요", "추억 얘기할 때 제일 신나요"]], "saver": ["모으는 게 재밌는 사람", ["통장 잔고 보는 게 취미예요", "커피값도 한 번 더 생각해요", "목표 금액을 채울 때 제일 행복해요"]], "gift": ["남한테 더 쓰는 사람", ["친구 생일 선물은 제일 먼저 챙겨요", "내 건 아끼면서 남의 건 좋은 걸로 사요", "가끔은 나한테도 선물해주세요"]], "regret": ["사고 나서 후회하는 사람", ["결제하고 바로 후회해요", "반품 신청 화면이 익숙해요", "장바구니에 넣고 하루 재우는 습관이 필요해요"]]};
+function winningType(votes) {
+  const counts = new Map();
+  for (const vote of votes) counts.set(vote, (counts.get(vote) || 0) + 1);
+  const high = Math.max(...counts.values());
+  const tied = [...counts.keys()].filter(key => counts.get(key) === high);
+  if (tied.length === 1) return tied[0];
+
+  let hash = 2166136261;
+  for (const char of votes.join("|")) {
+    hash = Math.imul(hash ^ char.charCodeAt(0), 16777619);
+  }
+  return tied[(hash >>> 0) % tied.length];
+}
+
+const R={"mood": ["기분 따라 쓰는 사람", ["스트레스 받은 날 장바구니가 차요", "택배가 오면 뭘 시켰는지 기억이 안 나요", "기분 좋은 날 쓰는 돈은 아깝지 않아요"]], "plan": ["가계부 쓰는 사람", ["고정 지출을 외우고 있어요", "할인 쿠폰 기한을 놓친 적이 없어요", "무료 배송까지 얼마 남았는지 보고 배송비와 비교해요"]], "exp": ["경험에 쓰는 사람", ["물건보다 여행, 공연, 맛집이에요", "카드 내역을 보면 가 본 동네가 떠올라요", "추억 얘기할 때 제일 신나요"]], "saver": ["모으는 게 재밌는 사람", ["통장 잔고 보는 게 취미예요", "커피값도 한 번 더 생각해요", "목표 금액을 채울 때 제일 행복해요"]], "gift": ["남한테 더 쓰는 사람", ["친구 생일 선물은 제일 먼저 챙겨요", "내 건 아끼면서 남의 건 좋은 걸로 사요", "선물 받은 사람이 보낸 사진도 따로 저장해 둬요"]], "regret": ["결제 후 재심사형", ["결제 직후에야 다른 가게 가격이 눈에 들어와요", "배송을 기다리는 동안 후기를 한 번 더 읽어요", "상자를 뜯고 마음에 쏙 들면 그제야 검색을 멈춰요"]]};
 const fk=PICK.param("r");
 quickTest({id:"money",limit:0,shuffle:true,
- friend:()=>fk&&R[fk]?["친구는 '{n}'래요".replace("{n}",R[fk][0]),"나는 돈을 어떻게 쓸까요?"]:null,
- questions:[{"q": "월급 들어온 날", "o": [["치킨부터 시킴", "mood"], ["적금 먼저 이체", "saver"], ["가계부 정리", "plan"]]}, {"q": "세일 문자가 왔다", "o": [["일단 들어가 봄", "regret"], ["바로 지움", "saver"], ["필요한 것만 체크", "plan"]]}, {"q": "보너스 50만 원이 생기면", "o": [["여행 예약", "exp"], ["통장에 그대로", "saver"], ["가족 선물", "gift"]]}, {"q": "친구 생일", "o": [["선물 고르는 데 일주일", "gift"], ["기프티콘 바로 전송", "mood"], ["만나서 밥 사줌", "exp"]]}, {"q": "택배가 도착했다", "o": [["뭘 시켰더라", "regret"], ["기다리던 거 왔다", "plan"], ["가족 거 대신 산 것", "gift"]]}, {"q": "스트레스 받은 날", "o": [["쇼핑앱 켬", "mood"], ["맛있는 거 먹으러 감", "exp"], ["돈 안 쓰고 잠", "saver"]]}, {"q": "비싼 물건 살 때", "o": [["리뷰 100개 읽음", "plan"], ["꽂히면 바로 삼", "regret"], ["한 달 고민하다 안 삼", "saver"]]}, {"q": "돈 쓰고 제일 행복했던 순간", "o": [["여행 갔을 때", "exp"], ["선물 받은 사람이 좋아할 때", "gift"], ["갖고 싶던 걸 샀을 때", "mood"]]}],
+ friend:()=>Object.prototype.hasOwnProperty.call(R,fk)?["친구는 '{n}'래요".replace("{n}",R[fk][0]),"나는 돈을 어떻게 쓸까요?"]:null,
+ questions:[{"q": "월급이나 용돈이 들어온 날", "o": [["치킨부터 시킴", "mood"], ["적금 먼저 이체", "saver"], ["가계부 정리", "plan"]]}, {"q": "오늘까지만 반값이라는 문자가 왔어요", "o": [["일단 들어가 봄", "regret"], ["바로 지움", "saver"], ["필요한 것만 체크", "plan"]]}, {"q": "뜻밖에 50만 원이 생기면", "o": [["여행 예약", "exp"], ["통장에 그대로", "saver"], ["가족 선물", "gift"]]}, {"q": "친구 생일", "o": [["선물 고르는 데 일주일", "gift"], ["기프티콘 바로 전송", "mood"], ["만나서 밥 사줌", "exp"]]}, {"q": "현관 앞에 택배 상자가 놓여 있어요", "o": [["뭘 시켰더라", "regret"], ["기다리던 거 왔다", "plan"], ["가족 거 대신 산 것", "gift"]]}, {"q": "스트레스 받은 날", "o": [["쇼핑앱 켬", "mood"], ["맛있는 거 먹으러 감", "exp"], ["어제 산 물건 가격을 다시 확인", "regret"]]}, {"q": "비싼 물건 살 때", "o": [["리뷰 100개 읽음", "plan"], ["꽂히면 바로 삼", "regret"], ["한 달 고민하다 안 삼", "saver"]]}, {"q": "돈 쓰고 제일 행복했던 순간", "o": [["여행 갔을 때", "exp"], ["선물 받은 사람이 좋아할 때", "gift"], ["갖고 싶던 걸 샀을 때", "mood"]]}],
  compute(a){
-  const c={};a.forEach(x=>{if(x.data)c[x.data]=(c[x.data]||0)+1});
-  const k=Object.keys(c).sort((p,q)=>c[q]-c[p]||Math.random()-.5)[0],r=R[k];
+  const k=winningType(a.map(x=>x.data)),r=R[k];
   return {hit:"돈 쓰는 스타일"+"<br><u>"+r[0]+"</u>",name:"",lines:r[1],q:"?r="+k,
    share:"나 돈 쓰는 스타일 '{n}'래 ㅋㅋ 너는?".replace("{n}",r[0]),
    img:[{t:"나는 돈을 쓸 때",size:46,weight:700,color:"#888"},{t:r[0],size:100,gap:40},{t:r[1][0],size:48,weight:600,color:"#ccc",gap:60},{t:"너는 어떤 스타일이야?",size:46,weight:700,color:"#30d158",gap:80}]};
